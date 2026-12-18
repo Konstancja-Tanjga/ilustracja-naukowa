@@ -1,0 +1,128 @@
+{
+  "sciezki": [
+    { "id": "A", "nazwa": "Warsztat", "opis": "Techniki: patrzenie, grafit, tusz, kolor, akwarela, kredki, tekstury i kompozycja planszy." },
+    { "id": "B", "nazwa": "Działy", "opis": "Techniki zastosowane do grup organizmów: rośliny, morze, ptaki, owady, gady i płazy, szkicownik terenowy." },
+    { "id": "P", "nazwa": "Projekt końcowy", "opis": "Jedna pełna plansza naukowa z własnego okazu." }
+  ],
+  "moduly": [
+    {
+      "id": "A1", "sciezka": "A", "slug": "patrzec-i-mierzyc", "tytul": "Patrzeć i mierzyć",
+      "krotko": "Obserwacja, proporcje, kontur i przestrzeń negatywna.",
+      "praca": "20 szkiców liści po 2 minuty i jeden liść zmierzony w skali 1:1.",
+      "roslina": "babka-lancetowata", "odznaka": "Oko i miara", "patron": "durer",
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-czym-jest-ilustracja-naukowa", "tytul": "Czym jest ilustracja naukowa" },
+        { "slug": "02-patrzenie", "tytul": "Patrzenie zamiast zgadywania" },
+        { "slug": "03-mierzenie", "tytul": "Mierzenie ołówkiem i skala" },
+        { "slug": "04-kontur-i-przestrzen-negatywna", "tytul": "Kontur i przestrzeń negatywna" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: arkusz liści" }
+      ]
+    },
+    {
+      "id": "A2", "sciezka": "A", "slug": "grafit-i-walor", "tytul": "Grafit i walor",
+      "krotko": "Skala tonów, światło i cień, bryła.",
+      "praca": "Owoc albo szyszka w pełnym walorze.",
+      "roslina": "sosna-zwyczajna", "odznaka": "Dziewięć tonów", "patron": "bauer",
+      "gotowy": false
+    },
+    {
+      "id": "A3", "sciezka": "A", "slug": "tusz", "tytul": "Tusz",
+      "krotko": "Linia, kreskowanie, puentylizm, folia kreślarska.",
+      "praca": "Ten sam okaz w trzech technikach tuszu.",
+      "roslina": "paproc-orlica", "odznaka": "Kropka i kreska", "patron": "hooker",
+      "gotowy": false
+    },
+    {
+      "id": "A4", "sciezka": "A", "slug": "kolor", "tytul": "Kolor",
+      "krotko": "Koło barw, paleta sześciu farb, ton, nasycenie, walor.",
+      "praca": "Koło barw i siatka mieszanin 6 × 6.",
+      "roslina": "chaber-blawatek", "odznaka": "Paleta", "patron": "north",
+      "gotowy": false
+    },
+    {
+      "id": "A5", "sciezka": "A", "slug": "akwarela", "tytul": "Akwarela",
+      "krotko": "Laserunki, mokre na mokrym, gradienty, krawędzie.",
+      "praca": "Liść w trzech laserunkach.",
+      "roslina": "mak-polny", "odznaka": "Laserunek", "patron": "redoute",
+      "gotowy": false
+    },
+    {
+      "id": "A6", "sciezka": "A", "slug": "kredki", "tytul": "Kredki",
+      "krotko": "Warstwy, nacisk, rozpuszczalnik, kredki akwarelowe.",
+      "praca": "Kwiat kredkami na gładkim papierze.",
+      "roslina": "fiolek-trojbarwny", "odznaka": "Warstwa po warstwie", "patron": "blackwell",
+      "gotowy": false
+    },
+    {
+      "id": "A7", "sciezka": "A", "slug": "tekstury", "tytul": "Tekstury",
+      "krotko": "Połysk, krople, włoski, nerwy liści, przejrzystość.",
+      "praca": "Arkusz sześciu tekstur na jednym okazie.",
+      "roslina": "dziewanna", "odznaka": "Faktura", "patron": "ehret",
+      "gotowy": false
+    },
+    {
+      "id": "A8", "sciezka": "A", "slug": "kompozycja-i-skan", "tytul": "Kompozycja i skan",
+      "krotko": "Układ planszy, skala, podpisy, skan i przygotowanie do druku.",
+      "praca": "Plansza złożona z wcześniejszych prac.",
+      "roslina": "rumianek", "odznaka": "Plansza", "patron": "sowerby",
+      "gotowy": false
+    },
+    {
+      "id": "B1", "sciezka": "B", "slug": "morfologia-roslin", "tytul": "Morfologia roślin",
+      "krotko": "Części kwiatu, sekcja, widoki, zielnik.",
+      "praca": "Arkusz sekcji kwiatu z widokami.",
+      "roslina": "tulipan", "odznaka": "Sekcja", "patron": "merian",
+      "gotowy": false
+    },
+    {
+      "id": "B2", "sciezka": "B", "slug": "plansza-botaniczna", "tytul": "Plansza botaniczna",
+      "krotko": "Archetyp gatunku, okaz główny i detale.",
+      "praca": "Pełna plansza jednego gatunku.",
+      "roslina": "naparstnica", "odznaka": "Botaniczka", "patron": "bauer",
+      "gotowy": false
+    },
+    {
+      "id": "B3", "sciezka": "B", "slug": "flora-i-fauna-morza", "tytul": "Flora i fauna morza",
+      "krotko": "Glony, trawy morskie, meduzy, korale.",
+      "praca": "Glon w akwareli.",
+      "roslina": "morszczyn", "odznaka": "Pod wodą", "patron": "haeckel",
+      "gotowy": false
+    },
+    {
+      "id": "B4", "sciezka": "B", "slug": "ptaki", "tytul": "Ptaki",
+      "krotko": "Budowa, pióra, oko i dziób, archetyp gatunku.",
+      "praca": "Ptak drapieżny z World of Raptors.",
+      "roslina": "wrzos", "odznaka": "Pióro", "patron": "audubon",
+      "gotowy": false
+    },
+    {
+      "id": "B5", "sciezka": "B", "slug": "owady", "tytul": "Owady",
+      "krotko": "Okaz, lupa, konwencje ułożenia, grafit i tusz.",
+      "praca": "Chrząszcz w puentylizmie.",
+      "roslina": "koniczyna-czerwona", "odznaka": "Pod lupą", "patron": "merian",
+      "gotowy": false
+    },
+    {
+      "id": "B6", "sciezka": "B", "slug": "gady-i-plazy", "tytul": "Gady i płazy",
+      "krotko": "Łuski, wilgotna skóra, kredki.",
+      "praca": "Żaba albo jaszczurka kredkami.",
+      "roslina": "kosaciec-zolty", "odznaka": "Łuska", "patron": "seba",
+      "gotowy": false
+    },
+    {
+      "id": "B7", "sciezka": "B", "slug": "szkicownik-terenowy", "tytul": "Szkicownik terenowy",
+      "krotko": "Szybkie notatki, lettering, mapki, dane.",
+      "praca": "Osiem stron szkicownika.",
+      "roslina": "krwawnik", "odznaka": "W terenie", "patron": "holden",
+      "gotowy": false
+    },
+    {
+      "id": "P", "sciezka": "P", "slug": "projekt-koncowy", "tytul": "Projekt końcowy",
+      "krotko": "Jedna plansza naukowa z własnego okazu.",
+      "praca": "Plansza: dokumentacja, szkic, archetyp, wykonanie, podpisy i skan.",
+      "roslina": "storczyk", "odznaka": "Ilustratorka naukowa", "patron": "north",
+      "gotowy": false
+    }
+  ]
+}

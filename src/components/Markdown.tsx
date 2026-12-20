@@ -5,7 +5,9 @@ import rehypeRaw from 'rehype-raw';
 import remarkGfm from 'remark-gfm';
 import { resolveContentHref } from '@/lib/links';
 import { idNaglowkow } from '@/lib/naglowki';
+import { znajdzRycine } from '@/lib/ryciny';
 import { ArticleMargin } from './ds';
+import { RycinaView } from './RycinaView';
 
 type Attrs = Record<string, unknown> & { children?: ReactNode };
 type HastNode = { type: string; tagName?: string; value?: string; properties?: Record<string, unknown>; children?: HastNode[] };
@@ -41,8 +43,21 @@ function rehypeIdNaglowkow() {
  *   <zadanie data-czas="20 min">   an exercise box: what to do, with a time
  *   <paleta data-kolory="#f2d43d Żółta cytrynowa;#c22e2e Karmin">   colour swatches
  *   <mistrz data-id="durer">       a link card to an illustrator of the gallery
+ *   <rycina data-id="…">           a historic plate from content/ryciny.json, with its credit
+ *   <ryciny data-id="… …">         several plates side by side (ids separated by spaces)
  */
 const lessonTags = {
+  rycina: (props: Attrs) => <RycinaView r={znajdzRycine(attr(props, 'data-id'))} rozmiar="mala" />,
+  ryciny: (props: Attrs) => (
+    <div className="ryciny ryciny--lekcja">
+      {attr(props, 'data-id')
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((id) => (
+          <RycinaView key={id} r={znajdzRycine(id)} rozmiar="mala" />
+        ))}
+    </div>
+  ),
   margines: ({ children }: { children?: ReactNode }) => (
     <ArticleMargin>
       <div className="margines">{children}</div>

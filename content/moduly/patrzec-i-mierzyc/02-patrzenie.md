@@ -16,6 +16,15 @@ Prawdziwy liść jest asymetryczny. Nerw główny bywa wygięty, połówki blasz
 
 ## Co oglądać po kolei
 
+<margines>
+
+<rycina data-id="sowerby-deren">
+</rycina>
+
+Sowerby rysuje liście derenia każdy inaczej: widać wygięte nerwy, nierówne połówki blaszki i kąt ogonka.
+
+</margines>
+
 1. **Obrys:** cały kształt, jakbyś patrzyła na sylwetkę pod światło.
 2. **Oś:** linia nerwu głównego i jej wygięcie.
 3. **Najszersze miejsce:** gdzie jest względem długości liścia. Bliżej nasady, środka czy wierzchołka?

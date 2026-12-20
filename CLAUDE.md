@@ -27,6 +27,7 @@ Verify changes with `tsc`, `lint`, `npm test` and `npm run build`, then check th
 - `content/moduly/<slug>/README.md` (overview: the first `> ` block is the hook) and `NN-*.md` lessons. `src/lib/content.ts` (server-only) is the single entry point.
 - Lesson pages are Big Hat `Article`s (`przygotujStroneLekcji()`): the `#` title is dropped, the paragraph under it is the lead, `##` headings make the table of contents (keep them plain text).
 - Custom tags in lessons (`src/components/Markdown.tsx`), each with its opening tag on its own line and blank lines around: `<margines>` (side note, written before its paragraph), `<zadanie data-czas="20 min">` (exercise), `<paleta data-kolory="#hex,…">`, `<mistrz data-id="durer">`.
+- Plates: `<rycina data-id="besler-irysy">` (one, as a side figure) and `<ryciny data-id="id id id">` (a row). Entries live in `content/ryciny.json` (checked in `src/lib/ryciny.ts`): only public domain or CC0 scans from Wikimedia Commons, each with author, work, year and its Commons page, shown under every plate. Never copy plates from modern books.
 - `## … Quiz (próg zaliczenia: N%)`: numbered questions with an indented `a) … b) … c) …` line, the correct option in **bold**; becomes `QuizKrokowy`. Passing marks the lesson finished.
 - `## Lista kontrolna`: bullet list of what a good piece of work shows. It is taken out of the text and shown at the end of the lesson, and the assistant grades photos against it.
 

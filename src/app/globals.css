@@ -1417,3 +1417,70 @@ li {
 .o-projekcie {
   max-width: 48rem;
 }
+
+/* ---------- Ryciny ---------- */
+.ryciny {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--bh-gap-loose);
+  align-items: start;
+  margin-block: var(--bh-gap-loose);
+}
+.ryciny--lekcja {
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+}
+.rycina {
+  display: grid;
+  gap: var(--bh-gap-snug);
+  margin: 0;
+}
+.rycina__przycisk {
+  display: block;
+  padding: 0;
+  border: 1px solid var(--in-linia);
+  border-radius: var(--in-radius);
+  overflow: hidden;
+  background: var(--in-papier);
+  cursor: zoom-in;
+}
+.rycina__przycisk img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 22rem;
+  object-fit: contain;
+}
+.rycina--mala .rycina__przycisk img {
+  max-height: 16rem;
+}
+.rycina__przycisk:hover {
+  border-color: var(--in-akcent);
+}
+.rycina__podpis {
+  display: grid;
+  gap: 0.15rem;
+  font-family: var(--in-font-ui);
+  font-size: var(--bh-text-size-caption);
+  line-height: 1.4;
+}
+.rycina__co {
+  font-weight: var(--bh-text-weight-emphasis);
+}
+.rycina__zrodlo {
+  color: var(--bh-text-secondary);
+}
+.rycina-duza {
+  display: grid;
+  gap: var(--bh-gap-normal);
+  margin: 0;
+}
+.rycina-duza img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 75vh;
+  object-fit: contain;
+}
+.rycina-duza figcaption {
+  font-size: var(--bh-text-size-caption);
+}

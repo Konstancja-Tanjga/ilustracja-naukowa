@@ -1426,8 +1426,71 @@ li {
   align-items: start;
   margin-block: var(--bh-gap-loose);
 }
+/* In a lesson: two columns on a phone, all plates in one row from a tablet up. */
 .ryciny--lekcja {
-  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bh-gap-normal);
+}
+@media (min-width: 48rem) {
+  .ryciny--lekcja {
+    grid-template-columns: repeat(var(--ile, 4), minmax(0, 1fr));
+  }
+}
+.ryciny--lekcja .rycina__przycisk,
+.karuzela .rycina__przycisk {
+  aspect-ratio: 3 / 4;
+}
+.ryciny--lekcja .rycina__przycisk img,
+.karuzela .rycina__przycisk img {
+  height: 100%;
+  max-height: none;
+}
+.ryciny--lekcja .rycina__zrodlo,
+.karuzela .rycina__zrodlo {
+  font-size: 0.75rem;
+}
+
+/* A horizontal carousel of examples: swipe on a phone, arrows on a laptop. */
+.karuzela {
+  position: relative;
+  margin-block: var(--bh-gap-loose);
+}
+.karuzela__tasma {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(11rem, 42%);
+  gap: var(--bh-gap-normal);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  padding-bottom: var(--bh-gap-snug);
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+@media (min-width: 48rem) {
+  .karuzela__tasma {
+    grid-auto-columns: minmax(11rem, 24%);
+  }
+}
+.karuzela__tasma > * {
+  scroll-snap-align: start;
+}
+.karuzela__naglowek {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bh-gap-normal);
+  margin-bottom: var(--bh-gap-snug);
+}
+.karuzela__tytul {
+  font-family: var(--in-font-ui);
+  font-size: var(--bh-text-size-caption);
+  color: var(--bh-text-secondary);
+  margin: 0;
+}
+.karuzela__strzalki {
+  display: flex;
+  gap: var(--bh-gap-snug);
 }
 .rycina {
   display: grid;
@@ -1484,3 +1547,127 @@ li {
 .rycina-duza figcaption {
   font-size: var(--bh-text-size-caption);
 }
+
+/* ---------- World of Sketches: instructional drawings (Schematy.tsx) ---------- */
+.schemat {
+  margin: var(--bh-gap-loose) 0;
+  display: grid;
+  gap: var(--bh-gap-snug);
+}
+.schemat > svg {
+  width: 100%;
+  height: auto;
+  background: var(--in-papier);
+  border: 1px solid var(--in-linia);
+  border-radius: var(--in-radius);
+  color: var(--in-tusz);
+}
+.schemat__podpis {
+  color: var(--bh-text-secondary);
+  font-family: var(--in-font-ui);
+  font-size: var(--bh-text-size-caption);
+}
+.sch__kontur,
+.sch__cienka,
+.sch__pomoc,
+.sch__olowek path,
+.sch__kciuk,
+.sch__lisc,
+.sch__podzialka {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sch__kontur { stroke-width: 1.6; }
+.sch__kontur--gruby { stroke-width: 5; }
+.sch__kontur--cien { stroke-width: 3.2; }
+.sch__kontur--lisc { stroke: var(--in-ziel); stroke-width: 3; }
+.sch__cienka { stroke-width: 0.8; opacity: 0.75; }
+.sch__lisc {
+  fill: color-mix(in srgb, var(--in-ziel) 22%, transparent);
+  stroke-width: 1.4;
+}
+.sch__lisc--bez-obrysu { stroke: none; }
+.sch__pomoc {
+  stroke: var(--in-zloto);
+  stroke-width: 1.1;
+  stroke-dasharray: 4 4;
+}
+.sch__pomoc--ciagla { stroke-dasharray: none; }
+.sch__olowek-drewno { fill: color-mix(in srgb, var(--in-zloto) 30%, transparent) !important; stroke-width: 1.2; }
+.sch__olowek-stozek { fill: var(--in-papier) !important; stroke-width: 1.2; }
+.sch__grafit { fill: currentColor !important; }
+.sch__kciuk { fill: var(--in-papier); stroke-width: 1.4; }
+.sch__podzialka { stroke-width: 4; stroke-linecap: butt; }
+.sch__kreska { stroke: var(--in-zloto); stroke-width: 1.2; }
+.sch__luka { stroke: var(--in-zloto); stroke-width: 1; }
+.sch__tekst {
+  fill: currentColor;
+  font-family: var(--in-font-ui);
+  font-size: 13px;
+}
+.sch__tekst--akcent { fill: var(--in-zloto); }
+.sch__tekst--kursywa { font-family: var(--in-font-text); font-style: italic; font-size: 15px; }
+.sch__numer { font-family: var(--in-font-display); font-size: 22px; fill: var(--in-zloto); }
+.sch__tekst--duzy { font-family: var(--in-font-display); font-size: 26px; }
+.sch__luka--bez-obrysu { stroke: none; }
+
+/* Pencil measuring: the stalk first, then three steps up the blade. */
+@media (prefers-reduced-motion: no-preference) {
+  .sch__anim-olowek {
+    animation: sch-olowek 9s infinite;
+  }
+  .sch__anim-liczba {
+    animation: sch-liczba 9s infinite;
+  }
+  .sch__anim-liczba--2 { animation-name: sch-liczba-2; }
+  .sch__anim-liczba--3 { animation-name: sch-liczba-3; }
+}
+@keyframes sch-olowek {
+  0%, 18% { transform: translateY(0); }
+  24%, 38% { transform: translateY(-50px); }
+  44%, 58% { transform: translateY(-100px); }
+  64%, 86% { transform: translateY(-150px); }
+  94%, 100% { transform: translateY(0); }
+}
+@keyframes sch-liczba { 0%, 23% { opacity: 0; } 26%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes sch-liczba-2 { 0%, 43% { opacity: 0; } 46%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes sch-liczba-3 { 0%, 63% { opacity: 0; } 66%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+
+.interaktywny {
+  display: grid;
+  gap: var(--bh-gap-normal);
+}
+.interaktywny svg {
+  width: 100%;
+  height: auto;
+  background: var(--in-papier);
+  border: 1px solid var(--in-linia);
+  border-radius: var(--in-radius);
+  color: var(--in-tusz);
+}
+.interaktywny__sterowanie {
+  display: grid;
+  gap: var(--bh-gap-normal);
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  font-family: var(--in-font-ui);
+}
+.sch__kartka {
+  fill: var(--bh-surface-raised, #fffdf6);
+  stroke: var(--in-linia);
+  stroke-width: 1;
+}
+/* 1:1 transfer: the marks appear one by one, then the outline is drawn between them. */
+@media (prefers-reduced-motion: no-preference) {
+  .sch__anim-punkt {
+    animation: sch-punkt 9s infinite backwards;
+  }
+  .sch__anim-rysuj {
+    stroke-dasharray: 1;
+    animation: sch-rysuj 9s infinite;
+  }
+}
+@keyframes sch-punkt { 0% { opacity: 0; } 4%, 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes sch-rysuj { 0%, 38% { stroke-dashoffset: 1; } 72%, 92% { stroke-dashoffset: 0; } 98%, 100% { stroke-dashoffset: 1; } }
+.sch__szkic { opacity: 0.9; stroke-width: 1.1; }

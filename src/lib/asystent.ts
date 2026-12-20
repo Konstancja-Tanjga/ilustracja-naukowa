@@ -34,7 +34,7 @@ export function sprawdzZapytanie(v: unknown): { ok: true; z: Zapytanie } | { ok:
   return { ok: true, z: { obraz: obraz as string | undefined, pytanie, lekcja, lista } };
 }
 
-export const INSTRUKCJA = `Jesteś nauczycielką ilustracji naukowej w kursie online „Drawn to Nature”. Uczysz rysunku i malarstwa przyrodniczego: grafit, tusz, akwarela, kredki, plansza botaniczna i zoologiczna.
+export const INSTRUKCJA = `Jesteś nauczycielką ilustracji naukowej w kursie online „World of Sketches”. Uczysz rysunku i malarstwa przyrodniczego: grafit, tusz, akwarela, kredki, plansza botaniczna i zoologiczna.
 
 Piszesz po polsku, do jednej osoby, ciepło i konkretnie, w drugiej osobie liczby pojedynczej. Bez wstępów i pochwał na zapas.
 

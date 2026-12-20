@@ -4,15 +4,10 @@ Największy błąd na początku to rysowanie symbolu liścia, który mamy w gło
 
 ## Symbol w głowie
 
-Gdy prosimy dorosłego o narysowanie liścia, rysuje zwykle to samo: symetryczny migdał z kreską pośrodku. To nie jest liść żadnego gatunku. To symbol, który mózg podsuwa, żeby oszczędzić pracy. Ilustracja naukowa zaczyna się od zauważenia tego symbolu i odłożenia go na bok.
+<schemat data-id="symbol-czy-lisc">
+</schemat>
 
-Prawdziwy liść jest asymetryczny. Nerw główny bywa wygięty, połówki blaszki mają różną szerokość, brzeg ma własny rytm ząbków, a ogonek dochodzi pod kątem.
-
-<margines>
-
-> **Patrz trzy razy dłużej, niż rysujesz.** Na początku proporcja może być odwrotna: 2 minuty patrzenia i 40 sekund rysowania. To normalne i właśnie o to chodzi.
-
-</margines>
+Ilustracja naukowa zaczyna się od zauważenia symbolu z głowy i odłożenia go na bok.
 
 ## Co oglądać po kolei
 
@@ -21,18 +16,23 @@ Prawdziwy liść jest asymetryczny. Nerw główny bywa wygięty, połówki blasz
 <rycina data-id="sowerby-deren">
 </rycina>
 
-Sowerby rysuje liście derenia każdy inaczej: widać wygięte nerwy, nierówne połówki blaszki i kąt ogonka.
+U Sowerby'ego każdy liść derenia jest inny: wygięte nerwy, nierówne połówki, różne kąty ogonków.
 
 </margines>
 
-1. **Obrys:** cały kształt, jakbyś patrzyła na sylwetkę pod światło.
-2. **Oś:** linia nerwu głównego i jej wygięcie.
-3. **Najszersze miejsce:** gdzie jest względem długości liścia. Bliżej nasady, środka czy wierzchołka?
+1. **Obrys:** sylwetka pod światło.
+2. **Oś:** nerw główny i jego wygięcie.
+3. **Najszersze miejsce:** bliżej nasady, środka czy wierzchołka?
 4. **Nasada i wierzchołek:** zaokrąglone, zwężone, sercowate, zaostrzone.
-5. **Brzeg:** gładki, piłkowany, ząbkowany, karbowany, klapowany.
-6. **Nerwy boczne:** pod jakim kątem odchodzą i czy są naprzeciwległe, czy naprzemianległe.
+5. **Brzeg:**
 
-Ta kolejność wróci w każdej lekcji o roślinach, aż stanie się nawykiem.
+<schemat data-id="brzegi">
+</schemat>
+
+6. **Nerwy boczne:** kąt i układ, naprzeciwległe czy naprzemianległe.
+
+<karuzela data-tytul="Liście u mistrzów" data-id="sowerby-deren ehret-rododendron bauer-banksja redoute-rosa-kamtschatica sowerby-mak-rogaty ehret-ledum bauer-loboda merian-plansza-7">
+</karuzela>
 
 ## Rysowanie bez patrzenia na kartkę
 

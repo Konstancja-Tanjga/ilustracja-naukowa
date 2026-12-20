@@ -4,15 +4,10 @@ Kształt łatwiej zobaczyć, gdy patrzy się nie na niego, tylko na to, co go ot
 
 ## Czym jest przestrzeń negatywna
 
-Przestrzeń negatywna to kształty tła między częściami okazu: luka między dwoma klapami liścia klonu, trójkąt między ogonkiem a gałązką, prześwit między listkami pierzastego liścia. Mózg nie ma dla nich gotowych symboli, więc rysujesz je tak, jak naprawdę wyglądają.
+<schemat data-id="przestrzen-negatywna">
+</schemat>
 
-Kiedy przestrzenie negatywne się zgadzają, zgadza się też kształt okazu. To najprostsze narzędzie do sprawdzania rysunku.
-
-<margines>
-
-> **Zmruż oczy.** Przy zmrużonych oczach detale znikają, a zostają duże plamy: okaz i tło. Łatwiej wtedy zobaczyć przestrzenie negatywne i ogólny kształt.
-
-</margines>
+Mózg nie ma gotowych symboli dla luk między klapami, więc rysujesz je takimi, jakie są. Kiedy luki się zgadzają, zgadza się cały liść.
 
 ## Kontur, który żyje
 
@@ -21,26 +16,26 @@ Kiedy przestrzenie negatywne się zgadzają, zgadza się też kształt okazu. To
 <rycina data-id="besler-irysy-2">
 </rycina>
 
-U Beslera nie ma koloru ani cieniowania plamą. Kształt i bryłę niesie sama linia, grubsza po stronie cienia.
+U Beslera kształt i bryłę niesie sama linia, grubsza po stronie cienia.
 
 </margines>
 
-Linia konturu w ilustracji naukowej nie musi mieć wszędzie tej samej grubości. Grubsza linia po stronie cienia i cieńsza po stronie światła daje wrażenie bryły jeszcze przed cieniowaniem. Linia przerywa się tam, gdzie krawędź znika, i nachodzi tam, gdzie jedna część zasłania drugą.
+<schemat data-id="grubosc-linii">
+</schemat>
 
-Na razie wystarczy jedna zasada: nie obrysowuj wszystkiego jedną grubą kreską jak w kolorowance. Prowadź lekką linię, a dociśnij ją dopiero tam, gdzie jesteś pewna kształtu.
+Prowadź lekką linię i dociskaj ją dopiero tam, gdzie jesteś pewna kształtu.
+
+<karuzela data-tytul="Sama linia u mistrzów" data-id="besler-irysy besler-narcyzy besler-paciorecznik fitch-victoria haeckel-stephoidea seba-tab-72">
+</karuzela>
 
 ## Liście złożone
 
-Liście klapowane (dąb, klon) i złożone (jesion, jarzębina, róża) są trudniejsze, bo mają wiele części. Tu przestrzeń negatywna pomaga najbardziej.
-
-1. Zaznacz punkty skrajne całego liścia.
-2. Narysuj oś i miejsca, gdzie odchodzą listki albo wcięcia.
-3. Narysuj luki między częściami jako osobne kształty.
-4. Dopiero teraz dodaj obrysy samych listków.
+<schemat data-id="lisc-zlozony">
+</schemat>
 
 <zadanie data-czas="30 min">
 
-Narysuj liść klapowany albo złożony, np. klonu, dębu, jarzębiny albo róży. Najpierw narysuj tylko przestrzenie negatywne, czyli luki między częściami, ołówkiem 2B. Potem dodaj kontur liścia ołówkiem HB, cieniej po stronie światła, grubiej po stronie cienia.
+Liść klapowany albo złożony: klon, dąb, jarzębina, róża. Najpierw same luki ołówkiem 2B, potem kontur ołówkiem HB, cieniej po stronie światła, grubiej po stronie cienia.
 
 </zadanie>
 

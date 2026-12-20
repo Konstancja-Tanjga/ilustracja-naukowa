@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { blaszka, nerwy, polowa, zabkowany, type Punkt } from '@/lib/geometria';
 import { KsztaltLiscia, PrzestrzenNegatywna } from './Interaktywne';
+import { DopasujTon, KulaSwiatlo, SzyszkaSpirale } from './InteraktywneGrafit';
+import { schematyGrafit } from './SchematyGrafit';
 import { Strzalka, Tekst } from './rysunek';
 
 /**
@@ -457,6 +459,10 @@ function LiscZlozony() {
 }
 
 export const schematy: Record<string, { rysunek: () => ReactNode; podpis: string }> = {
+  ...schematyGrafit,
+  'kula-swiatlo': { rysunek: KulaSwiatlo, podpis: 'Przesuń światło. Strefy na kuli i cień rzucony idą za nim.' },
+  'dopasuj-ton': { rysunek: DopasujTon, podpis: 'Ćwiczenie oka: dopasuj plamę do tonu ze skali.' },
+  'szyszka-spirale': { rysunek: SzyszkaSpirale, podpis: 'Spód szyszki: łuski układają się w spirale, zwykle 8 w jedną stronę i 13 w drugą.' },
   'olowek-miarka': { rysunek: OlowekMiarka, podpis: 'Ołówek jako miarka: ręka prosta, jedno oko zamknięte, kciuk wyznacza jednostkę.' },
   'najszersze-miejsce': { rysunek: NajszerszeMiejsce, podpis: 'Gdzie wypada najszersze miejsce blaszki, licząc od nasady.' },
   'przenoszenie-wymiarow': { rysunek: PrzenoszenieWymiarow, podpis: 'Skala 1:1: liść obok kartki, wymiary przenosisz cyrklem albo linijką.' },

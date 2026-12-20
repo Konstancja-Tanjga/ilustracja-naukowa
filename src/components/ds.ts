@@ -35,6 +35,7 @@ export {
   SkipLink,
   Slider,
   StateBlock,
+  Switch,
   Table,
   Textarea,
   ToastProvider,

@@ -24,7 +24,14 @@
       "krotko": "Skala tonów, światło i cień, bryła.",
       "praca": "Owoc albo szyszka w pełnym walorze.",
       "roslina": "sosna-zwyczajna", "odznaka": "Dziewięć tonów", "patron": "bauer",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-olowki-i-skala-tonow", "tytul": "Ołówki i skala tonów" },
+        { "slug": "02-swiatlo-i-cien", "tytul": "Światło i cień na bryle" },
+        { "slug": "03-kreskowanie", "tytul": "Kreskowanie i roztarcie" },
+        { "slug": "04-od-bryly-do-owocu", "tytul": "Od bryły do owocu" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: owoc w pełnym walorze" }
+      ]
     },
     {
       "id": "A3", "sciezka": "A", "slug": "tusz", "tytul": "Tusz",

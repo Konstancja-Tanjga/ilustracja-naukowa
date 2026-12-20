@@ -1671,3 +1671,88 @@ li {
 @keyframes sch-punkt { 0% { opacity: 0; } 4%, 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
 @keyframes sch-rysuj { 0%, 38% { stroke-dashoffset: 1; } 72%, 92% { stroke-dashoffset: 0; } 98%, 100% { stroke-dashoffset: 1; } }
 .sch__szkic { opacity: 0.9; stroke-width: 1.1; }
+
+/* ---------- Graphite drawings (module A2): always light paper, like a photo of a sheet ---------- */
+:root {
+  --in-ton-1: #f4efe2;
+  --in-ton-2: #ddd8cc;
+  --in-ton-3: #c4bfb4;
+  --in-ton-4: #aba69c;
+  --in-ton-5: #918d85;
+  --in-ton-6: #77746e;
+  --in-ton-7: #5c5a56;
+  --in-ton-8: #43423f;
+  --in-ton-9: #2b2a28;
+}
+.schemat > svg.sch--papier,
+.interaktywny svg.sch--papier {
+  background: var(--in-ton-1);
+  color: #2b2a28;
+  --in-papier: var(--in-ton-1);
+  --in-zloto: #8a5f12;
+}
+.sch__obwodka { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.sch__obwodka--gruba { stroke-width: 1.8; }
+.sch__grafit-linia { fill: none; stroke: #4b4945; stroke-width: 1; stroke-linecap: round; opacity: 0.85; }
+.sch__grafit-linia--gruba { stroke-width: 2.4; }
+.sch__slonce { fill: #e9c46a; stroke: #8a5f12; stroke-width: 1.2; }
+.sch__kropka { fill: #8a5f12; }
+.sch__tekst--obwodka { paint-order: stroke; stroke: var(--in-ton-1); stroke-width: 4px; stroke-linejoin: round; }
+.sch__tekst--dobrze { fill: #2f5d3a; }
+.sch__luska { fill: #b9a98c; stroke: #4b4945; stroke-width: 0.9; }
+.sch__spirala { fill: none; stroke: #8a5f12; stroke-width: 2.2; stroke-linecap: round; opacity: 0.85; }
+.sch__spirala--druga { stroke: #2f5d3a; }
+.sch__krok-kolo { fill: var(--in-ton-1); stroke: #8a5f12; stroke-width: 1.2; }
+
+/* Layers of a value drawing appear one after another. */
+@media (prefers-reduced-motion: no-preference) {
+  .sch__warstwa--2, .sch__krok--2 { animation: sch-warstwa-2 10s infinite; }
+  .sch__warstwa--3, .sch__krok--3 { animation: sch-warstwa-3 10s infinite; }
+  .sch__warstwa--4, .sch__krok--4 { animation: sch-warstwa-4 10s infinite; }
+}
+@keyframes sch-warstwa-2 { 0%, 18% { opacity: 0; } 26%, 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes sch-warstwa-3 { 0%, 40% { opacity: 0; } 48%, 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes sch-warstwa-4 { 0%, 62% { opacity: 0; } 70%, 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
+
+.skala-przyciski {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 4px;
+}
+.skala-przyciski__ton {
+  aspect-ratio: 1;
+  border: 1px solid var(--in-linia);
+  border-radius: 6px;
+  cursor: pointer;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 2px;
+  font-family: var(--in-font-ui);
+  font-size: 0.75rem;
+}
+.skala-przyciski__ton span {
+  background: rgba(255, 255, 255, 0.85);
+  color: #2b2a28;
+  border-radius: 4px;
+  padding: 0 4px;
+}
+.skala-przyciski__ton--cel {
+  outline: 3px solid var(--in-akcent);
+  outline-offset: 2px;
+}
+.interaktywny__wynik {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--in-font-ui);
+  font-size: var(--bh-text-size-caption);
+  color: var(--bh-text-secondary);
+}
+.interaktywny__dalej {
+  border: 0;
+  background: none;
+  color: var(--in-akcent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

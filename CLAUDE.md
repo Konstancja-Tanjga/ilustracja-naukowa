@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A personal online course in scientific illustration: drawing and painting nature (plants, the sea, birds, insects, reptiles) the way scientific illustrators do. Built like World of Raptors (same stack, same Big Hat design system, Półtawski Nowy for titles). The owner writes and reads in Polish: all course content and UI copy are Polish; code, comments and commit messages are English; PR descriptions are Polish. The course name lives in one place, `src/lib/marka.ts` (`NAZWA`).
+A personal online course in scientific illustration: drawing and painting nature (plants, the sea, birds, insects, reptiles) the way scientific illustrators do. Built like World of Raptors (same stack, same Big Hat design system, Półtawski Nowy for titles, Brygada 1918 for reading text). The owner writes and reads in Polish: all course content and UI copy are Polish; code, comments and commit messages are English; PR descriptions are Polish. The course name lives in one place, `src/lib/marka.ts` (`NAZWA`).
 
 ## Commands
 

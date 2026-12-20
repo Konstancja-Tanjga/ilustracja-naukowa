@@ -1417,3 +1417,38 @@ li {
 .o-projekcie {
   max-width: 48rem;
 }
+
+/* ---------- Konto ---------- */
+.stack {
+  display: grid;
+  gap: var(--bh-gap-normal);
+}
+.konto {
+  display: grid;
+  gap: var(--bh-gap-loose);
+  max-width: 40rem;
+}
+.konto p {
+  margin: 0;
+}
+.konto__drobne,
+.konto__stan {
+  color: var(--bh-text-secondary);
+  font-size: var(--bh-text-size-caption);
+}
+.konto__dane {
+  display: grid;
+  gap: var(--bh-gap-snug);
+  margin: 0;
+}
+.konto__dane div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: var(--bh-gap-normal);
+}
+.konto__dane dt {
+  color: var(--bh-text-muted);
+}
+.konto__dane dd {
+  margin: 0;
+}

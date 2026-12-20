@@ -1,6 +1,6 @@
 # World of Sketches
 
-Kurs online rysunku i malarstwa naukowego: jak rysować i malować przyrodę tak, jak robią to ilustratorzy naukowi, od uważnego patrzenia, przez grafit, tusz i akwarelę, do planszy, którą sprawdziłby botanik. Robię go do własnej nauki, na wzór [World of Raptors](https://www.worldofraptors.com): po polsku, na design systemie Big Hat, z tytułami w Półtawskim Nowym.
+Kurs online rysunku i malarstwa naukowego: jak rysować i malować przyrodę tak, jak robią to ilustratorzy naukowi, od uważnego patrzenia, przez grafit, tusz i akwarelę, do planszy, którą sprawdziłby botanik. Robię go do własnej nauki, na wzór [World of Raptors](https://www.worldofraptors.com): po polsku, na design systemie Big Hat, z tytułami w Półtawskim Nowym i tekstem w Brygadzie 1918.
 
 > Nazwa siedzi w jednym miejscu: `src/lib/marka.ts`. Docelowa domena: worldofsketches.com (jeszcze niekupiona).
 

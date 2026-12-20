@@ -32,7 +32,7 @@ export function Stopka() {
           <p className="stopka__naglowek">Kolofon</p>
           <p>
             Tytuły: Półtawski Nowy, współczesna wersja Antykwy Półtawskiego, kroju zaprojektowanego dla polszczyzny.
-            Tekst: Newsreader. Interfejs: Big Hat.
+            Tekst: Brygada 1918, odtworzony polski krój z 1918 roku. Interfejs: Big Hat.
           </p>
           <p>Program wzorowany na kursach ilustracji naukowej Illustraciencia i na dawnych mistrzach z domeny publicznej.</p>
         </div>

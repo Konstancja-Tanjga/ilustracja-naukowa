@@ -31,6 +31,11 @@ W kursie spotkasz dwa sposoby pracy i oba są potrzebne.
 
 W tym module zaczniesz od jednego i drugiego: od szybkich szkiców liści i od jednego liścia zmierzonego dokładnie.
 
+Trzy plansze z trzech stuleci. Besler rysuje samą kreską, razem z cebulą pod ziemią. Ehret przecina owoc, żeby pokazać wnętrze. Haeckel ustawia mikroskopijne szkielety jak ornament, ale każdy jest wierny okazowi. Kliknij, żeby obejrzeć je z bliska.
+
+<ryciny data-id="besler-narcyzy ehret-gujawa haeckel-stephoidea">
+</ryciny>
+
 <mistrz data-id="durer">
 Albrecht Dürer, „Wielki kawałek darni” (1503): zobacz w galerii mistrzów
 </mistrz>

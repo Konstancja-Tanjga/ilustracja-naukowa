@@ -23,6 +23,15 @@ Ręka musi być zawsze wyprostowana do końca. Jeśli raz zegniesz łokieć, wsz
 
 ## Skala 1:1
 
+<margines>
+
+<rycina data-id="bauer-banksja">
+</rycina>
+
+Bauer rysuje cały kwiatostan w naturalnej wielkości, a obok części kwiatu w powiększeniu, każdą osobno.
+
+</margines>
+
 W ilustracji botanicznej często rysuje się w naturalnej wielkości. Wtedy nie potrzeba ołówka w ręce: liść kładziesz obok kartki i przenosisz wymiary cyrklem albo linijką. Zaznacz lekko punkty skrajne, długość, najszersze miejsce i nasadę ogonka, i dopiero między nimi prowadź linię.
 
 Każdy rysunek naukowy ma skalę. Na planszy rysuje się podziałkę, odcinek z podpisem „1 cm” albo „10 mm”. Dzięki niej rysunek zachowuje sens po pomniejszeniu w druku, inaczej niż zapis „1:1”.

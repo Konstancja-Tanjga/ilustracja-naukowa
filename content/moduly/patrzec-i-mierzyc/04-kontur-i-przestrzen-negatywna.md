@@ -16,6 +16,15 @@ Kiedy przestrzenie negatywne się zgadzają, zgadza się też kształt okazu. To
 
 ## Kontur, który żyje
 
+<margines>
+
+<rycina data-id="besler-irysy-2">
+</rycina>
+
+U Beslera nie ma koloru ani cieniowania plamą. Kształt i bryłę niesie sama linia, grubsza po stronie cienia.
+
+</margines>
+
 Linia konturu w ilustracji naukowej nie musi mieć wszędzie tej samej grubości. Grubsza linia po stronie cienia i cieńsza po stronie światła daje wrażenie bryły jeszcze przed cieniowaniem. Linia przerywa się tam, gdzie krawędź znika, i nachodzi tam, gdzie jedna część zasłania drugą.
 
 Na razie wystarczy jedna zasada: nie obrysowuj wszystkiego jedną grubą kreską jak w kolorowance. Prowadź lekką linię, a dociśnij ją dopiero tam, gdzie jesteś pewna kształtu.

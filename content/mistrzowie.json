@@ -1,0 +1,95 @@
+{
+  "mistrzowie": [
+    {
+      "id": "durer", "imie": "Albrecht Dürer", "lata": "1471–1528", "kraj": "Niemcy",
+      "technika": "akwarela i gwasz",
+      "opis": "Malarz i grafik, który jako jeden z pierwszych malował rośliny i zwierzęta prosto z natury, z uwagą badacza. „Wielki kawałek darni” z 1503 roku to kępa traw i ziół widziana z poziomu ziemi, bez upiększeń.",
+      "czego_sie_uczyc": "Patrzenia na zwykłe rzeczy i rysowania tego, co widać, a nie tego, co się wie.",
+      "szukaj": "Albrecht Dürer Large Piece of Turf"
+    },
+    {
+      "id": "merian", "imie": "Maria Sibylla Merian", "lata": "1647–1717", "kraj": "Niemcy i Niderlandy",
+      "technika": "akwarela na welinie, miedzioryt",
+      "opis": "Przyrodniczka i ilustratorka, która w Surinamie badała przeobrażenie owadów. Na jej planszach roślina żywicielska, gąsienica, poczwarka i motyl są na jednym arkuszu: ilustracja pokazuje cykl życia, a nie tylko wygląd.",
+      "czego_sie_uczyc": "Kompozycji, która opowiada biologię: kilka stadiów i zależności na jednej planszy.",
+      "szukaj": "Maria Sibylla Merian Metamorphosis insectorum Surinamensium"
+    },
+    {
+      "id": "blackwell", "imie": "Elizabeth Blackwell", "lata": "1707–1758", "kraj": "Szkocja i Anglia",
+      "technika": "rysunek, miedzioryt, ręczne kolorowanie",
+      "opis": "Sama narysowała, wyryła i pokolorowała 500 roślin leczniczych do „A Curious Herbal”, żeby wykupić męża z więzienia za długi. Rysowała okazy z Chelsea Physic Garden.",
+      "czego_sie_uczyc": "Jasnej, czytelnej planszy użytkowej: roślina, owoc i kwiat rozpoznawalne od razu.",
+      "szukaj": "Elizabeth Blackwell A Curious Herbal"
+    },
+    {
+      "id": "ehret", "imie": "Georg Dionysius Ehret", "lata": "1708–1770", "kraj": "Niemcy i Anglia",
+      "technika": "gwasz i akwarela na welinie",
+      "opis": "Współpracował z Linneuszem i pokazał na rysunku jego system płciowy roślin. Jego plansze łączą okaz w całości z rozbitymi na części kwiatami w rzędzie pod spodem.",
+      "czego_sie_uczyc": "Rozkładu kwiatu na części i porządku detali obok głównego okazu.",
+      "szukaj": "Georg Dionysius Ehret botanical"
+    },
+    {
+      "id": "bauer", "imie": "Ferdinand Bauer", "lata": "1760–1826", "kraj": "Austria",
+      "technika": "grafit z kodem kolorów, potem akwarela",
+      "opis": "Uznawany za jednego z najdokładniejszych ilustratorów botanicznych. W terenie rysował grafitem i zapisywał kolory numerami z własnej skali barw, a malował dopiero w pracowni. Ilustrował „Flora Graeca” i rośliny Australii.",
+      "czego_sie_uczyc": "Szkicu terenowego z notatką koloru i precyzji, która wytrzymuje sprawdzenie botanika.",
+      "szukaj": "Ferdinand Bauer Flora Graeca"
+    },
+    {
+      "id": "redoute", "imie": "Pierre-Joseph Redouté", "lata": "1759–1840", "kraj": "Belgia i Francja",
+      "technika": "akwarela na welinie, punktowy miedzioryt barwny",
+      "opis": "Malarz róż i lilii, rysownik ogrodu cesarzowej Józefiny w Malmaison. Jego przejścia tonów w akwareli są tak gładkie, że trudno w nich zobaczyć pociągnięcia pędzla.",
+      "czego_sie_uczyc": "Laserunków i miękkiego modelowania bryły kolorem.",
+      "szukaj": "Pierre-Joseph Redouté Les Liliacées"
+    },
+    {
+      "id": "sowerby", "imie": "James Sowerby", "lata": "1757–1822", "kraj": "Anglia",
+      "technika": "akwaforta, ręczne kolorowanie",
+      "opis": "Autor ilustracji do „English Botany”, ponad 2500 plansz roślin Wysp Brytyjskich, a także plansz grzybów i skamieniałości. Dla serii liczyła się powtarzalność: ten sam układ, skala i podpis.",
+      "czego_sie_uczyc": "Spójnej serii plansz w jednym układzie.",
+      "szukaj": "James Sowerby English Botany"
+    },
+    {
+      "id": "hooker", "imie": "Walter Hood Fitch", "lata": "1817–1892", "kraj": "Szkocja i Anglia",
+      "technika": "litografia, rysunek piórkiem",
+      "opis": "Przez ponad 40 lat rysował dla Kew Gardens i „Curtis's Botanical Magazine”, prawie 10 000 plansz. Rysował szybko, często od razu na kamieniu litograficznym, z suszonych okazów zielnikowych.",
+      "czego_sie_uczyc": "Pewnej linii i rysowania z okazu zielnikowego.",
+      "szukaj": "Walter Hood Fitch Curtis's Botanical Magazine"
+    },
+    {
+      "id": "north", "imie": "Marianne North", "lata": "1830–1890", "kraj": "Anglia",
+      "technika": "olej na papierze",
+      "opis": "Podróżniczka, która malowała rośliny w ich środowisku na pięciu kontynentach. 832 jej obrazy wiszą w osobnej galerii w Kew. Kilka roślin nazwano jej imieniem.",
+      "czego_sie_uczyc": "Pokazywania rośliny w siedlisku i odważnego koloru.",
+      "szukaj": "Marianne North painting Kew"
+    },
+    {
+      "id": "haeckel", "imie": "Ernst Haeckel", "lata": "1834–1919", "kraj": "Niemcy",
+      "technika": "rysunek, litografia barwna",
+      "opis": "Biolog, który narysował meduzy, promienice i okrzemki do „Kunstformen der Natur”. Jego plansze z symetrycznym układem wielu organizmów wpłynęły na secesję.",
+      "czego_sie_uczyc": "Przejrzystości, symetrii i układania wielu okazów na jednej planszy.",
+      "szukaj": "Ernst Haeckel Kunstformen der Natur"
+    },
+    {
+      "id": "audubon", "imie": "John James Audubon", "lata": "1785–1851", "kraj": "Stany Zjednoczone",
+      "technika": "akwarela, pastel, gwasz",
+      "opis": "Autor „The Birds of America”, 435 plansz ptaków naturalnej wielkości. Ptaki pokazywał w ruchu i w scenach z roślinami, co było nowe w jego czasach.",
+      "czego_sie_uczyc": "Ruchu i postawy ptaka oraz łączenia go z rośliną.",
+      "szukaj": "Audubon Birds of America plate"
+    },
+    {
+      "id": "seba", "imie": "Albertus Seba", "lata": "1665–1736", "kraj": "Niderlandy",
+      "technika": "miedzioryt, ręczne kolorowanie",
+      "opis": "Aptekarz i kolekcjoner, którego gabinet osobliwości opisano w czterech tomach „Thesaurus”. Znane są jego plansze węży, jaszczurek i płazów, ułożone ornamentalnie.",
+      "czego_sie_uczyc": "Łusek i skóry gadów oraz układu wielu okazów.",
+      "szukaj": "Albertus Seba Thesaurus snakes"
+    },
+    {
+      "id": "holden", "imie": "Edith Holden", "lata": "1871–1920", "kraj": "Anglia",
+      "technika": "akwarela w szkicowniku",
+      "opis": "Jej „Country Diary of an Edwardian Lady”, prowadzony przez rok w 1906, łączy akwarele roślin i ptaków z notatkami, cytatami i datami. To wzór szkicownika przyrodniczego.",
+      "czego_sie_uczyc": "Szkicownika, w którym obraz, data i notatka tworzą jedną stronę.",
+      "szukaj": "Edith Holden Country Diary"
+    }
+  ]
+}

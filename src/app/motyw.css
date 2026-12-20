@@ -1,0 +1,173 @@
+/*
+ * The course's look: Big Hat's semantic roles get this product's values,
+ * "Zielnik" (herbarium paper, ink, leaf green) in light mode and "Pracownia
+ * nocą" in dark mode. Only roles change, never class rules, so every Big Hat
+ * component follows. `--in-*` tokens are for what Big Hat does not have:
+ * editorial type, the plate's inks and the layout rhythm.
+ */
+:root {
+  --bh-surface-base: #fbf8f1;
+  --bh-surface-sunken: #f0ebdf;
+  --bh-surface-raised: #fffdf8;
+  --bh-surface-overlay: #fffdf8;
+  --bh-surface-inverse: #18201a;
+  --bh-text-primary: #1f2620;
+  --bh-text-secondary: #3f4a41;
+  --bh-text-muted: #5a645b;
+  --bh-text-inverse: #f7f3ea;
+  --bh-text-on-accent: #fbf8f1;
+  --bh-text-link: #2f5d3a;
+  --bh-border-subtle: #ddd6c6;
+  --bh-border-strong: #7d867c;
+  --bh-border-hover: #3f4a41;
+  --bh-border-focus: #7a4a8c;
+  --bh-border-hairline: rgba(31,38,32,0.08);
+  --bh-action-primary-bg: #2f5d3a;
+  --bh-action-primary-bg-hover: #264d30;
+  --bh-action-primary-bg-active: #1f4028;
+  --bh-action-primary-fg: #fbf8f1;
+  --bh-action-secondary-bg: #fbf8f1;
+  --bh-action-secondary-bg-hover: #f0ebdf;
+  --bh-action-secondary-fg: #1f2620;
+  --bh-action-secondary-border: #7d867c;
+  --bh-selection-bg: #dbe7d6;
+  --bh-selection-fg: #1f2620;
+  --bh-selection-mark: #2f5d3a;
+  --bh-fill-hover: rgba(31,38,32,0.06);
+  --bh-material-chrome-bg: rgba(247,243,234,0.72);
+  --bh-material-regular-bg: rgba(251,248,241,0.6);
+  --bh-material-thick-bg: rgba(251,248,241,0.76);
+  --bh-material-thin-bg: rgba(251,248,241,0.42);
+  --in-tusz: #28332a;
+  --in-olowek: #a7a99c;
+  --in-ziel: #6f9a5e;
+  --in-papier: #f4eedf;
+  --in-linia: rgba(31,38,32,0.14);
+  --in-akcent: #2f5d3a;
+  --in-akcent-miekki: #e3ecdd;
+  --in-zloto: #a8741a;
+
+  /* Big Hat is sized for dense applications; this is a course for reading. */
+  --bh-text-size-dense: 12px;
+  --bh-text-size-label: 12px;
+  --bh-text-size-body: 15px;
+  --bh-text-size-caption: 14px;
+  --bh-text-size-heading: 18px;
+  --bh-text-size-display: 22px;
+
+  --in-font-display: var(--font-poltawski), 'Iowan Old Style', Georgia, serif;
+  --in-font-text: var(--font-newsreader), 'Iowan Old Style', Georgia, serif;
+  --in-font-ui: var(--bh-font-family-sans);
+  --in-size-hero: clamp(3rem, 1.6rem + 6.4vw, 8rem);
+  --in-size-title: clamp(2.1rem, 1.6rem + 2.2vw, 3.6rem);
+  --in-size-subtitle: clamp(1.45rem, 1.25rem + 0.9vw, 2rem);
+  --in-size-lead: clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem);
+  --in-size-reading: clamp(1.075rem, 1.03rem + 0.2vw, 1.2rem);
+  --in-size-eyebrow: 0.8125rem;
+  --in-leading-display: 1;
+  --in-leading-reading: 1.65;
+  --in-measure: 40rem;
+  --in-gutter: clamp(1rem, 0.4rem + 3vw, 3rem);
+  --in-space-block: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem);
+  --in-space-section: clamp(3.5rem, 2rem + 6vw, 8rem);
+  --in-width: 78rem;
+  --in-radius: 1rem;
+  --in-leading-title: 1.08;
+  --in-tracking-display: -0.02em;
+  --in-tracking-eyebrow: 0.015em;
+  --in-size-display: clamp(2.6rem, 1.7rem + 4vw, 5.5rem);
+  --in-size-karta: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem);
+  --in-nav-height: 3.25rem;
+  --in-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --in-dur-quick: 160ms;
+  --in-dur-base: 260ms;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bh-surface-base: #121612;
+  --bh-surface-sunken: #0c0f0c;
+  --bh-surface-raised: #181d18;
+  --bh-surface-overlay: #1e241e;
+  --bh-surface-inverse: #efeadf;
+  --bh-text-primary: #efeadf;
+  --bh-text-secondary: #cfd3c6;
+  --bh-text-muted: #a9b0a3;
+  --bh-text-inverse: #121612;
+  --bh-text-on-accent: #0c0f0c;
+  --bh-text-link: #a8cf9a;
+  --bh-border-subtle: #2a322a;
+  --bh-border-strong: #7d867c;
+  --bh-border-hover: #a9b0a3;
+  --bh-border-focus: #d4a7e0;
+  --bh-border-hairline: rgba(239,234,223,0.08);
+  --bh-action-primary-bg: #a8cf9a;
+  --bh-action-primary-bg-hover: #bcdcb0;
+  --bh-action-primary-bg-active: #cfe6c6;
+  --bh-action-primary-fg: #0c0f0c;
+  --bh-action-secondary-bg: #181d18;
+  --bh-action-secondary-bg-hover: #222922;
+  --bh-action-secondary-fg: #efeadf;
+  --bh-action-secondary-border: #7d867c;
+  --bh-selection-bg: #2a3826;
+  --bh-selection-fg: #efeadf;
+  --bh-selection-mark: #a8cf9a;
+  --bh-fill-hover: rgba(239,234,223,0.07);
+  --bh-material-chrome-bg: rgba(12,15,12,0.7);
+  --bh-material-regular-bg: rgba(18,22,18,0.58);
+  --bh-material-thick-bg: rgba(18,22,18,0.74);
+  --bh-material-thin-bg: rgba(18,22,18,0.42);
+  --in-tusz: #dfe3d4;
+  --in-olowek: #56604f;
+  --in-ziel: #7fae6c;
+  --in-papier: #1a1f19;
+  --in-linia: rgba(239,234,223,0.12);
+  --in-akcent: #a8cf9a;
+  --in-akcent-miekki: #223020;
+  --in-zloto: #e3b55c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+  --bh-surface-base: #121612;
+  --bh-surface-sunken: #0c0f0c;
+  --bh-surface-raised: #181d18;
+  --bh-surface-overlay: #1e241e;
+  --bh-surface-inverse: #efeadf;
+  --bh-text-primary: #efeadf;
+  --bh-text-secondary: #cfd3c6;
+  --bh-text-muted: #a9b0a3;
+  --bh-text-inverse: #121612;
+  --bh-text-on-accent: #0c0f0c;
+  --bh-text-link: #a8cf9a;
+  --bh-border-subtle: #2a322a;
+  --bh-border-strong: #7d867c;
+  --bh-border-hover: #a9b0a3;
+  --bh-border-focus: #d4a7e0;
+  --bh-border-hairline: rgba(239,234,223,0.08);
+  --bh-action-primary-bg: #a8cf9a;
+  --bh-action-primary-bg-hover: #bcdcb0;
+  --bh-action-primary-bg-active: #cfe6c6;
+  --bh-action-primary-fg: #0c0f0c;
+  --bh-action-secondary-bg: #181d18;
+  --bh-action-secondary-bg-hover: #222922;
+  --bh-action-secondary-fg: #efeadf;
+  --bh-action-secondary-border: #7d867c;
+  --bh-selection-bg: #2a3826;
+  --bh-selection-fg: #efeadf;
+  --bh-selection-mark: #a8cf9a;
+  --bh-fill-hover: rgba(239,234,223,0.07);
+  --bh-material-chrome-bg: rgba(12,15,12,0.7);
+  --bh-material-regular-bg: rgba(18,22,18,0.58);
+  --bh-material-thick-bg: rgba(18,22,18,0.74);
+  --bh-material-thin-bg: rgba(18,22,18,0.42);
+  --in-tusz: #dfe3d4;
+  --in-olowek: #56604f;
+  --in-ziel: #7fae6c;
+  --in-papier: #1a1f19;
+  --in-linia: rgba(239,234,223,0.12);
+  --in-akcent: #a8cf9a;
+  --in-akcent-miekki: #223020;
+  --in-zloto: #e3b55c;
+  }
+}

@@ -1,0 +1,39 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+@AGENTS.md
+
+## Project
+
+A personal online course in scientific illustration: drawing and painting nature (plants, the sea, birds, insects, reptiles) the way scientific illustrators do. Built like World of Raptors (same stack, same Big Hat design system, Półtawski Nowy for titles). The owner writes and reads in Polish: all course content and UI copy are Polish; code, comments and commit messages are English; PR descriptions are Polish. The course name lives in one place, `src/lib/marka.ts` (`NAZWA`).
+
+## Commands
+
+```bash
+npm run dev          # http://localhost:3000
+npm run build        # production build; prerenders every module and lesson
+npm run lint         # eslint
+npm test             # node --test over src/lib/*.test.ts (badges, assistant input checks)
+npx tsc --noEmit     # type-check (run after a build: Next generates the route types)
+```
+
+Verify changes with `tsc`, `lint`, `npm test` and `npm run build`, then check the page in a browser.
+
+## Architecture
+
+**Content is data, the app is a renderer.**
+- `content/moduly.json`: paths A (Warsztat, techniques), B (Działy, groups of organisms) and P (final project), and each module's `slug`, `krotko`, `praca` (the module's piece of work), `roslina` (the plant it adds to the herbarium, ids in `src/lib/rosliny.ts`), `odznaka` and `patron` (a master from `content/mistrzowie.json`). A module has pages only with `gotowy: true` and a `lekcje` list; the others show on the plan as "W przygotowaniu".
+- `content/moduly/<slug>/README.md` (overview: the first `> ` block is the hook) and `NN-*.md` lessons. `src/lib/content.ts` (server-only) is the single entry point.
+- Lesson pages are Big Hat `Article`s (`przygotujStroneLekcji()`): the `#` title is dropped, the paragraph under it is the lead, `##` headings make the table of contents (keep them plain text).
+- Custom tags in lessons (`src/components/Markdown.tsx`), each with its opening tag on its own line and blank lines around: `<margines>` (side note, written before its paragraph), `<zadanie data-czas="20 min">` (exercise), `<paleta data-kolory="#hex,…">`, `<mistrz data-id="durer">`.
+- `## … Quiz (próg zaliczenia: N%)`: numbered questions with an indented `a) … b) … c) …` line, the correct option in **bold**; becomes `QuizKrokowy`. Passing marks the lesson finished.
+- `## Lista kontrolna`: bullet list of what a good piece of work shows. It is taken out of the text and shown at the end of the lesson, and the assistant grades photos against it.
+
+**State is local-first.** Progress is in localStorage (`src/lib/postep.ts`, key `in:postep:v1`), the works gallery ("Moje prace") in IndexedDB (`src/lib/prace.ts`; photos re-encoded to JPEG, max 1600 px, which drops EXIF/GPS). Accounts (Supabase, Google login, sync) are planned as in World of Raptors.
+
+**Gamification** (`src/lib/odznaki.ts`, pure and tested): a finished module makes its plant bloom in the herbarium (`/zielnik`); its technique badge needs a work from that module in the gallery too; weekly streaks count weeks with at least one work; achievements are in `wyroznienia()`.
+
+**Assistant** (`/asystent`, `src/app/api/asystent/route.ts`): a photo of a work plus the lesson's checklist go to Claude through the Vercel AI Gateway (AI SDK `streamText`). Off unless `ASYSTENT_WLACZONY=true`; model from `ASYSTENT_MODEL` (default `anthropic/claude-sonnet-5.5`). Input is checked in `src/lib/asystent.ts` (tested), with a simple per-IP hourly limit. The key stays on the server; the photo is not stored.
+
+**Styling:** Big Hat components re-exported from `src/components/ds.ts`; theme in `src/app/motyw.css` (light "Zielnik" and dark "Pracownia nocą" palettes, AA-checked), product tokens `--in-*`, page styles in `src/app/globals.css`.

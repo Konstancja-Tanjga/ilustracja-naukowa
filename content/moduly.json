@@ -38,7 +38,14 @@
       "krotko": "Linia, kreskowanie, puentylizm, folia kreślarska.",
       "praca": "Ten sam okaz w trzech technikach tuszu.",
       "roslina": "paproc-orlica", "odznaka": "Kropka i kreska", "patron": "hooker",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-narzedzia-i-linia", "tytul": "Narzędzia i pewna linia" },
+        { "slug": "02-kreskowanie-tuszem", "tytul": "Kreskowanie tuszem" },
+        { "slug": "03-puentylizm", "tytul": "Puentylizm" },
+        { "slug": "04-folia-i-paproc", "tytul": "Folia, przenoszenie i liść paproci" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: jeden okaz, trzy techniki" }
+      ]
     },
     {
       "id": "A4", "sciezka": "A", "slug": "kolor", "tytul": "Kolor",

@@ -487,6 +487,34 @@
       "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Aspidium_filix-mas_%28K%C3%B6hler%29.jpg/960px-Aspidium_filix-mas_%28K%C3%B6hler%29.jpg",
       "szer": 1568,
       "wys": 2022
+    },
+    {
+      "id": "durer-darn",
+      "mistrz": "durer",
+      "podpis": "Wielka kępa darni",
+      "alt": "Akwarela: gęsta kępa traw, mniszka i babki z korzeniami w wilgotnej ziemi, na jasnym tle",
+      "autor": "Albrecht Dürer",
+      "dzielo": "Wielka kępa darni (Das große Rasenstück), akwarela i gwasz",
+      "rok": "1503",
+      "licencja": "Public domain",
+      "strona": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_The_Large_Piece_of_Turf,_1503_-_Google_Art_Project.jpg",
+      "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Albrecht_D%C3%BCrer_-_The_Large_Piece_of_Turf%2C_1503_-_Google_Art_Project.jpg/960px-Albrecht_D%C3%BCrer_-_The_Large_Piece_of_Turf%2C_1503_-_Google_Art_Project.jpg",
+      "szer": 3037,
+      "wys": 3901
+    },
+    {
+      "id": "durer-zajac",
+      "mistrz": "durer",
+      "podpis": "Młody zając",
+      "alt": "Akwarela: siedzący zając z bliska, każdy włos sierści malowany osobno cienkim pędzlem",
+      "autor": "Albrecht Dürer",
+      "dzielo": "Młody zając (Feldhase), akwarela i gwasz",
+      "rok": "1502",
+      "licencja": "Public domain",
+      "strona": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Hare,_1502_-_Google_Art_Project.jpg",
+      "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Albrecht_D%C3%BCrer_-_Hare%2C_1502_-_Google_Art_Project.jpg/960px-Albrecht_D%C3%BCrer_-_Hare%2C_1502_-_Google_Art_Project.jpg",
+      "szer": 3731,
+      "wys": 4123
     }
   ]
 }

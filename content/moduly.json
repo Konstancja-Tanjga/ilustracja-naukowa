@@ -66,7 +66,14 @@
       "krotko": "Laserunki, mokre na mokrym, gradienty, krawędzie.",
       "praca": "Liść w trzech laserunkach.",
       "roslina": "mak-polny", "odznaka": "Laserunek", "patron": "redoute",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-woda-i-pigment", "tytul": "Woda i pigment" },
+        { "slug": "02-laserunek", "tytul": "Laserunek" },
+        { "slug": "03-mokre-na-mokrym", "tytul": "Mokre na mokrym i krawędzie" },
+        { "slug": "04-gradienty-i-mak", "tytul": "Gradienty i płatek maku" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: liść w trzech laserunkach" }
+      ]
     },
     {
       "id": "A6", "sciezka": "A", "slug": "kredki", "tytul": "Kredki",

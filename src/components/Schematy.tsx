@@ -5,6 +5,8 @@ import { DopasujTon, KulaSwiatlo, SzyszkaSpirale } from './InteraktywneGrafit';
 import { schematyGrafit } from './SchematyGrafit';
 import { GestoscKreskowania, Puentylizm } from './InteraktywneTusz';
 import { schematyTusz } from './SchematyTusz';
+import { KoloBarw, Mieszalnik, WalorKoloru } from './InteraktywneKolor';
+import { schematyKolor } from './SchematyKolor';
 import { Strzalka, Tekst } from './rysunek';
 
 /**
@@ -463,6 +465,10 @@ function LiscZlozony() {
 export const schematy: Record<string, { rysunek: () => ReactNode; podpis: string }> = {
   ...schematyGrafit,
   ...schematyTusz,
+  ...schematyKolor,
+  'kolo-barw': { rysunek: KoloBarw, podpis: 'Kliknij barwę na kole i wybierz harmonię: zobaczysz jej pary.' },
+  mieszalnik: { rysunek: Mieszalnik, podpis: 'Wybierz dwie farby z palety, ich proporcję i ilość wody.' },
+  'walor-koloru': { rysunek: WalorKoloru, podpis: 'Każdy kolor ma też walor. Włącz przełącznik i sprawdź, który to ton.' },
   'gestosc-kreskowania': { rysunek: GestoscKreskowania, podpis: 'Zmień warstwy, odstęp i cienkopis. Z daleka kreski zlewają się w jeden ton.' },
   puentylizm: { rysunek: Puentylizm, podpis: 'Przesuń suwak: kropek przybywa tam, gdzie kula odwraca się od światła.' },
   'kula-swiatlo': { rysunek: KulaSwiatlo, podpis: 'Przesuń światło. Strefy na kuli i cień rzucony idą za nim.' },

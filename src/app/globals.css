@@ -1772,3 +1772,12 @@ li {
   .sch__anim-tusz { animation: sch-warstwa-4 10s infinite; }
 }
 .sch__obrys-kropki { fill: none; stroke: #9c978c; stroke-width: 0.8; stroke-dasharray: 1 5; stroke-linecap: round; }
+
+/* A4 colour */
+.sch__plama { stroke: rgb(43 42 40 / 0.18); stroke-width: 1; }
+.sch__wycinek { stroke: var(--in-ton-1); stroke-width: 2; cursor: pointer; transition: transform 0.2s ease; transform-origin: 220px 170px; }
+.sch__wycinek--wybrany { stroke: #2b2a28; stroke-width: 3; }
+.sch__wycinek:focus-visible { outline: none; stroke: var(--in-zloto); stroke-width: 4; }
+.sch__wybor { cursor: pointer; }
+.sch__wybor--zajety { cursor: not-allowed; opacity: 0.3; }
+.sch__platek { stroke: rgb(43 42 40 / 0.35); stroke-width: 1; }

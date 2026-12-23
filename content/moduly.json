@@ -52,7 +52,14 @@
       "krotko": "Koło barw, paleta sześciu farb, ton, nasycenie, walor.",
       "praca": "Koło barw i siatka mieszanin 6 × 6.",
       "roslina": "chaber-blawatek", "odznaka": "Paleta", "patron": "north",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-kolo-barw", "tytul": "Koło barw" },
+        { "slug": "02-paleta-szesciu-farb", "tytul": "Paleta sześciu farb" },
+        { "slug": "03-mieszanie", "tytul": "Mieszanie: siatka 6 × 6" },
+        { "slug": "04-ton-nasycenie-walor", "tytul": "Barwa, nasycenie, walor" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: koło barw i siatka mieszanin" }
+      ]
     },
     {
       "id": "A5", "sciezka": "A", "slug": "akwarela", "tytul": "Akwarela",

@@ -95,3 +95,76 @@ export function dab(x: number, y: number, dl: number, szer: number, klapy = 4) {
   const luki = [0, 1].map((s) => `M${linia(obw[s])} L${linia([...obr[s]].reverse())}Z`);
   return { obrys, obwiednia, luki };
 }
+
+export type Listek = { cx: number; cy: number; rx: number; ry: number; kat: number };
+export type Odcinek = { x0: number; y0: number; x1: number; y1: number; kat: number; dl: number; listki: Listek[] };
+
+const zaokr = (v: number) => Math.round(v * 10) / 10;
+
+/**
+ * A once-pinnate fern frond standing on its base: a gently curved rachis,
+ * pinnae alternating left and right (longest a third of the way up), and on
+ * each pinna its pinnules as small ovals. Numbers are rounded so the server
+ * and the browser print the same paths.
+ */
+export function paproc(x: number, y: number, dl: number, szer: number, pary = 9, wygiecie = 14) {
+  const os = (t: number): Punkt => [x + wygiecie * Math.sin(Math.PI * t * 0.9), y - dl * t];
+  const rachis = Array.from({ length: 21 }, (_, i) => os(i / 20));
+  const odcinki: Odcinek[] = [];
+  const ile = pary * 2;
+  for (let i = 0; i < ile; i++) {
+    const t = 0.12 + (0.8 * i) / ile;
+    const strona = i % 2 === 0 ? 1 : -1;
+    const [x0, y0] = os(t);
+    // Longest a third of the way up, shorter towards the base and much shorter towards the tip.
+    const ksztalt = t < 0.3 ? 0.72 + 0.28 * (t / 0.3) : Math.max(0.16, 1 - ((t - 0.3) / 0.72) ** 2);
+    const dlug = szer * ksztalt;
+    const kat = strona === 1 ? -32 : 212;
+    const a = (kat * Math.PI) / 180;
+    const x1 = x0 + Math.cos(a) * dlug;
+    const y1 = y0 + Math.sin(a) * dlug;
+    const listki: Listek[] = [];
+    const n = Math.max(2, Math.round(dlug / 10));
+    const krok = dlug / (n + 0.5);
+    for (let j = 0; j < n; j++) {
+      const s = (j + 0.5) / (n + 0.5);
+      const px = x0 + (x1 - x0) * s;
+      const py = y0 + (y1 - y0) * s;
+      const rozmiar = krok * 0.62 * (1 - s * 0.45);
+      for (const bok of [1, -1]) {
+        const katL = kat + bok * 58;
+        const b = (katL * Math.PI) / 180;
+        listki.push({
+          cx: zaokr(px + Math.cos(b) * rozmiar * 1.05),
+          cy: zaokr(py + Math.sin(b) * rozmiar * 1.05),
+          rx: zaokr(rozmiar * 1.15),
+          ry: zaokr(rozmiar * 0.62),
+          kat: zaokr(katL),
+        });
+      }
+    }
+    odcinki.push({ x0: zaokr(x0), y0: zaokr(y0), x1: zaokr(x1), y1: zaokr(y1), kat, dl: zaokr(dlug), listki });
+  }
+  const sciezkaOsi = 'M' + rachis.map(([a, b]) => `${zaokr(a)},${zaokr(b)}`).join(' L');
+  return { sciezkaOsi, odcinki, punktOsi: os };
+}
+
+/**
+ * A line of varying width along a path of points, like a dip pen pressed
+ * harder in the middle: `szer(t)` gives the width at 0…1 along the line.
+ */
+export function liniaZmienna(pkt: Punkt[], szer: (t: number) => number) {
+  const lewa: Punkt[] = [];
+  const prawa: Punkt[] = [];
+  pkt.forEach(([px, py], i) => {
+    const [ax, ay] = pkt[Math.max(0, i - 1)];
+    const [bx, by] = pkt[Math.min(pkt.length - 1, i + 1)];
+    const d = Math.hypot(bx - ax, by - ay) || 1;
+    const nx = -(by - ay) / d;
+    const ny = (bx - ax) / d;
+    const w = szer(i / (pkt.length - 1)) / 2;
+    lewa.push([zaokr(px + nx * w), zaokr(py + ny * w)]);
+    prawa.push([zaokr(px - nx * w), zaokr(py - ny * w)]);
+  });
+  return 'M' + [...lewa, ...prawa.reverse()].map(([a, b]) => `${a},${b}`).join(' L') + 'Z';
+}

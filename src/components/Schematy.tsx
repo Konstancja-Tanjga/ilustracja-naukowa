@@ -3,6 +3,8 @@ import { blaszka, nerwy, polowa, zabkowany, type Punkt } from '@/lib/geometria';
 import { KsztaltLiscia, PrzestrzenNegatywna } from './Interaktywne';
 import { DopasujTon, KulaSwiatlo, SzyszkaSpirale } from './InteraktywneGrafit';
 import { schematyGrafit } from './SchematyGrafit';
+import { GestoscKreskowania, Puentylizm } from './InteraktywneTusz';
+import { schematyTusz } from './SchematyTusz';
 import { Strzalka, Tekst } from './rysunek';
 
 /**
@@ -460,6 +462,9 @@ function LiscZlozony() {
 
 export const schematy: Record<string, { rysunek: () => ReactNode; podpis: string }> = {
   ...schematyGrafit,
+  ...schematyTusz,
+  'gestosc-kreskowania': { rysunek: GestoscKreskowania, podpis: 'Zmień warstwy, odstęp i cienkopis. Z daleka kreski zlewają się w jeden ton.' },
+  puentylizm: { rysunek: Puentylizm, podpis: 'Przesuń suwak: kropek przybywa tam, gdzie kula odwraca się od światła.' },
   'kula-swiatlo': { rysunek: KulaSwiatlo, podpis: 'Przesuń światło. Strefy na kuli i cień rzucony idą za nim.' },
   'dopasuj-ton': { rysunek: DopasujTon, podpis: 'Ćwiczenie oka: dopasuj plamę do tonu ze skali.' },
   'szyszka-spirale': { rysunek: SzyszkaSpirale, podpis: 'Spód szyszki: łuski układają się w spirale, zwykle 8 w jedną stronę i 13 w drugą.' },

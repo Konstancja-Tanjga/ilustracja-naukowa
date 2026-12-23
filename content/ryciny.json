@@ -474,6 +474,19 @@
       "miniatura": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Pinus_sylvestris_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-106.jpg",
       "szer": 447,
       "wys": 564
+    },
+    {
+      "id": "kohler-nerecznica",
+      "podpis": "Nerecznica samcza, liść, kłącze i zarodnie",
+      "alt": "Barwna litografia: pierzaste liście paproci, zwinięte młode liście, kłącze z korzeniami i powiększony odcinek z kupkami zarodni",
+      "autor": "Hermann Adolf Köhler",
+      "dzielo": "Köhler's Medizinal-Pflanzen",
+      "rok": "1887",
+      "licencja": "Public domain",
+      "strona": "https://commons.wikimedia.org/wiki/File:Aspidium_filix-mas_(K%C3%B6hler).jpg",
+      "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Aspidium_filix-mas_%28K%C3%B6hler%29.jpg/960px-Aspidium_filix-mas_%28K%C3%B6hler%29.jpg",
+      "szer": 1568,
+      "wys": 2022
     }
   ]
 }

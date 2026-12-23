@@ -1756,3 +1756,19 @@ li {
   font-weight: 600;
   cursor: pointer;
 }
+
+/* ---------- Ink drawings (module A3) ---------- */
+.sch__tusz { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.sch__tusz--gruby { stroke-width: 1.8; }
+.sch__tusz-listek { fill: var(--in-ton-1); stroke: currentColor; stroke-width: 0.9; }
+.sch__olowkowy path { fill: none; stroke: #9c978c; stroke-width: 1.4; stroke-linecap: round; }
+.sch__folia { fill: rgba(235, 240, 238, 0.55); stroke: #9fb1ab; stroke-width: 1; }
+.sch__zle { fill: none; stroke: #a23b2a; stroke-width: 3; stroke-linecap: round; }
+.sch__dobrze { fill: none; stroke: #2f5d3a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sch__wybrany { stroke: #8a5f12; stroke-width: 3; }
+.sch__cien-kropki { fill: #77746e; opacity: 0.35; }
+@media (prefers-reduced-motion: no-preference) {
+  .sch__anim-folia { animation: sch-warstwa-3 10s infinite; }
+  .sch__anim-tusz { animation: sch-warstwa-4 10s infinite; }
+}
+.sch__obrys-kropki { fill: none; stroke: #9c978c; stroke-width: 0.8; stroke-dasharray: 1 5; stroke-linecap: round; }

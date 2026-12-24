@@ -7,6 +7,8 @@ import { GestoscKreskowania, Puentylizm } from './InteraktywneTusz';
 import { schematyTusz } from './SchematyTusz';
 import { KoloBarw, Mieszalnik, WalorKoloru } from './InteraktywneKolor';
 import { schematyKolor } from './SchematyKolor';
+import { Laserunki, MokreNaMokrym } from './InteraktywneAkwarela';
+import { schematyAkwarela } from './SchematyAkwarela';
 import { Strzalka, Tekst } from './rysunek';
 
 /**
@@ -466,6 +468,9 @@ export const schematy: Record<string, { rysunek: () => ReactNode; podpis: string
   ...schematyGrafit,
   ...schematyTusz,
   ...schematyKolor,
+  ...schematyAkwarela,
+  laserunki: { rysunek: Laserunki, podpis: 'Każdy stopień w prawo leży pod jedną warstwą więcej. Zmień farbę, liczbę warstw i wodę.' },
+  'mokre-na-mokrym': { rysunek: MokreNaMokrym, podpis: 'Przesuń suwak: ta sama kropla farby na coraz mokrzejszym papierze.' },
   'kolo-barw': { rysunek: KoloBarw, podpis: 'Kliknij barwę na kole i wybierz harmonię: zobaczysz jej pary.' },
   mieszalnik: { rysunek: Mieszalnik, podpis: 'Wybierz dwie farby z palety, ich proporcję i ilość wody.' },
   'walor-koloru': { rysunek: WalorKoloru, podpis: 'Każdy kolor ma też walor. Włącz przełącznik i sprawdź, który to ton.' },

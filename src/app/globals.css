@@ -1781,3 +1781,11 @@ li {
 .sch__wybor { cursor: pointer; }
 .sch__wybor--zajety { cursor: not-allowed; opacity: 0.3; }
 .sch__platek { stroke: rgb(43 42 40 / 0.35); stroke-width: 1; }
+
+/* A5 watercolour: glazes multiply like transparent layers */
+.sch__akw { mix-blend-mode: multiply; }
+@media (prefers-reduced-motion: no-preference) {
+  .sch-laserunek-2 { animation: sch-warstwa-2 10s infinite; }
+  .sch-laserunek-3 { animation: sch-warstwa-3 10s infinite; }
+}
+path.sch__olowkowy { fill: none; stroke: #9c978c; stroke-width: 1.4; stroke-linecap: round; }

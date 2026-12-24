@@ -9,6 +9,8 @@ import { KoloBarw, Mieszalnik, WalorKoloru } from './InteraktywneKolor';
 import { schematyKolor } from './SchematyKolor';
 import { Laserunki, MokreNaMokrym } from './InteraktywneAkwarela';
 import { schematyAkwarela } from './SchematyAkwarela';
+import { NaciskKredki, WarstwyKredek } from './InteraktywneKredki';
+import { schematyKredki } from './SchematyKredki';
 import { Strzalka, Tekst } from './rysunek';
 
 /**
@@ -469,6 +471,9 @@ export const schematy: Record<string, { rysunek: () => ReactNode; podpis: string
   ...schematyTusz,
   ...schematyKolor,
   ...schematyAkwarela,
+  ...schematyKredki,
+  'nacisk-kredki': { rysunek: NaciskKredki, podpis: 'Przesuń suwak nacisku i zmień papier: kredka dotyka tylko wierzchołków ziarna.' },
+  'warstwy-kredek': { rysunek: WarstwyKredek, podpis: 'Dokładaj warstwy i na końcu wypoleruj. Biel papieru znika krok po kroku.' },
   laserunki: { rysunek: Laserunki, podpis: 'Każdy stopień w prawo leży pod jedną warstwą więcej. Zmień farbę, liczbę warstw i wodę.' },
   'mokre-na-mokrym': { rysunek: MokreNaMokrym, podpis: 'Przesuń suwak: ta sama kropla farby na coraz mokrzejszym papierze.' },
   'kolo-barw': { rysunek: KoloBarw, podpis: 'Kliknij barwę na kole i wybierz harmonię: zobaczysz jej pary.' },

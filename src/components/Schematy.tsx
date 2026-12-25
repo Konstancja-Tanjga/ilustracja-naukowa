@@ -13,6 +13,8 @@ import { NaciskKredki, WarstwyKredek } from './InteraktywneKredki';
 import { schematyKredki } from './SchematyKredki';
 import { KroplaSwiatlo, NerwyLiscia, Wloski } from './InteraktywneTekstury';
 import { schematyTekstury } from './SchematyTekstury';
+import { RozdzielczoscSkanu, SkalaRysunku, UkladPlanszy } from './InteraktywnePlansza';
+import { schematyPlansza } from './SchematyPlansza';
 import { Strzalka, Tekst } from './rysunek';
 
 /**
@@ -475,6 +477,10 @@ export const schematy: Record<string, { rysunek: () => ReactNode; podpis: string
   ...schematyAkwarela,
   ...schematyKredki,
   ...schematyTekstury,
+  ...schematyPlansza,
+  'uklad-planszy': { rysunek: UkladPlanszy, podpis: 'Zmień układ i włącz siatkę: ta sama roślina, trzy plansze.' },
+  'skala-rysunku': { rysunek: SkalaRysunku, podpis: 'Przesuń suwak: skala i podziałka zawsze idą razem z rysunkiem.' },
+  'rozdzielczosc-skanu': { rysunek: RozdzielczoscSkanu, podpis: 'Ta sama kreska cienkopisu 0,1 w czterech rozdzielczościach skanu.' },
   'kropla-swiatlo': { rysunek: KroplaSwiatlo, podpis: 'Przesuń światło: blask i jasny sierp zawsze leżą po przeciwnych stronach kropli.' },
   'nerwy-liscia': { rysunek: NerwyLiscia, podpis: 'Trzy rzędy nerwów: każdy cieńszy od poprzedniego.' },
   wloski: { rysunek: Wloski, podpis: 'Zmień gęstość i odwróć światło: te same włoski raz ciemne, raz jasne.' },

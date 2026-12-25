@@ -11,6 +11,8 @@ import { Laserunki, MokreNaMokrym } from './InteraktywneAkwarela';
 import { schematyAkwarela } from './SchematyAkwarela';
 import { NaciskKredki, WarstwyKredek } from './InteraktywneKredki';
 import { schematyKredki } from './SchematyKredki';
+import { KroplaSwiatlo, NerwyLiscia, Wloski } from './InteraktywneTekstury';
+import { schematyTekstury } from './SchematyTekstury';
 import { Strzalka, Tekst } from './rysunek';
 
 /**
@@ -472,6 +474,10 @@ export const schematy: Record<string, { rysunek: () => ReactNode; podpis: string
   ...schematyKolor,
   ...schematyAkwarela,
   ...schematyKredki,
+  ...schematyTekstury,
+  'kropla-swiatlo': { rysunek: KroplaSwiatlo, podpis: 'Przesuń światło: blask i jasny sierp zawsze leżą po przeciwnych stronach kropli.' },
+  'nerwy-liscia': { rysunek: NerwyLiscia, podpis: 'Trzy rzędy nerwów: każdy cieńszy od poprzedniego.' },
+  wloski: { rysunek: Wloski, podpis: 'Zmień gęstość i odwróć światło: te same włoski raz ciemne, raz jasne.' },
   'nacisk-kredki': { rysunek: NaciskKredki, podpis: 'Przesuń suwak nacisku i zmień papier: kredka dotyka tylko wierzchołków ziarna.' },
   'warstwy-kredek': { rysunek: WarstwyKredek, podpis: 'Dokładaj warstwy i na końcu wypoleruj. Biel papieru znika krok po kroku.' },
   laserunki: { rysunek: Laserunki, podpis: 'Każdy stopień w prawo leży pod jedną warstwą więcej. Zmień farbę, liczbę warstw i wodę.' },

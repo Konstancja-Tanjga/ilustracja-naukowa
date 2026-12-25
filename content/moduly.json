@@ -94,7 +94,14 @@
       "krotko": "Połysk, krople, włoski, nerwy liści, przejrzystość.",
       "praca": "Arkusz sześciu tekstur na jednym okazie.",
       "roslina": "dziewanna", "odznaka": "Faktura", "patron": "ehret",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-polysk-i-krople", "tytul": "Połysk i krople" },
+        { "slug": "02-wloski-i-meszek", "tytul": "Włoski i meszek" },
+        { "slug": "03-nerwy-lisci", "tytul": "Nerwy liści" },
+        { "slug": "04-przejrzystosc", "tytul": "Przejrzystość" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: arkusz sześciu tekstur" }
+      ]
     },
     {
       "id": "A8", "sciezka": "A", "slug": "kompozycja-i-skan", "tytul": "Kompozycja i skan",

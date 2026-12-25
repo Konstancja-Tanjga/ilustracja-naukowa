@@ -80,7 +80,14 @@
       "krotko": "Warstwy, nacisk, rozpuszczalnik, kredki akwarelowe.",
       "praca": "Kwiat kredkami na gładkim papierze.",
       "roslina": "fiolek-trojbarwny", "odznaka": "Warstwa po warstwie", "patron": "blackwell",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-nacisk-i-papier", "tytul": "Nacisk i papier" },
+        { "slug": "02-warstwy", "tytul": "Warstwy" },
+        { "slug": "03-polerowanie-i-wglobienia", "tytul": "Polerowanie i wgłobienia" },
+        { "slug": "04-kredki-akwarelowe-i-bratek", "tytul": "Kredki akwarelowe i bratek" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: kwiat kredkami" }
+      ]
     },
     {
       "id": "A7", "sciezka": "A", "slug": "tekstury", "tytul": "Tekstury",

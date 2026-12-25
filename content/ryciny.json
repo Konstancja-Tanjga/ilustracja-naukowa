@@ -515,6 +515,34 @@
       "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Albrecht_D%C3%BCrer_-_Hare%2C_1502_-_Google_Art_Project.jpg/960px-Albrecht_D%C3%BCrer_-_Hare%2C_1502_-_Google_Art_Project.jpg",
       "szer": 3731,
       "wys": 4123
+    },
+    {
+      "id": "blackwell-tojesc",
+      "mistrz": "blackwell",
+      "podpis": "Tojeść pospolita (Lysimachia)",
+      "alt": "Ręcznie kolorowany miedzioryt: łodyga tojeści z żółtymi kwiatami w gronach i parami liści, obok osobny kwiat i nasiona",
+      "autor": "Elizabeth Blackwell",
+      "dzielo": "A Curious Herbal, t. II, plansza 278",
+      "rok": "1737",
+      "licencja": "CC0",
+      "strona": "https://commons.wikimedia.org/wiki/File:Elizabeth_Blackwell_-_Lysimachia_(Loosestrife),_Plate_278_from_%5EA_Curious_Herbal%5E,_volume_II,_London,_1737_-_B2011.20.10_-_Yale_Center_for_British_Art.jpg",
+      "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Elizabeth_Blackwell_-_Lysimachia_%28Loosestrife%29%2C_Plate_278_from_%5EA_Curious_Herbal%5E%2C_volume_II%2C_London%2C_1737_-_B2011.20.10_-_Yale_Center_for_British_Art.jpg/960px-Elizabeth_Blackwell_-_Lysimachia_%28Loosestrife%29%2C_Plate_278_from_%5EA_Curious_Herbal%5E%2C_volume_II%2C_London%2C_1737_-_B2011.20.10_-_Yale_Center_for_British_Art.jpg",
+      "szer": 1180,
+      "wys": 1920
+    },
+    {
+      "id": "blackwell-pallenis",
+      "mistrz": "blackwell",
+      "podpis": "Pallenis kolczasta",
+      "alt": "Ręcznie kolorowany miedzioryt: rozgałęziona łodyga z żółtymi koszyczkami kwiatów otoczonymi wąskimi listkami, obok kwiat i nasiona",
+      "autor": "Elizabeth Blackwell",
+      "dzielo": "A Curious Herbal, t. II, plansza 272",
+      "rok": "1739",
+      "licencja": "Public domain",
+      "strona": "https://commons.wikimedia.org/wiki/File:Pallenis_spinosa_-_A_curious_herbal_-_vol._2_-_t._272_-_clean.jpg",
+      "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Pallenis_spinosa_-_A_curious_herbal_-_vol._2_-_t._272_-_clean.jpg/960px-Pallenis_spinosa_-_A_curious_herbal_-_vol._2_-_t._272_-_clean.jpg",
+      "szer": 3112,
+      "wys": 4560
     }
   ]
 }

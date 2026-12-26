@@ -108,7 +108,14 @@
       "krotko": "Układ planszy, skala, podpisy, skan i przygotowanie do druku.",
       "praca": "Plansza złożona z wcześniejszych prac.",
       "roslina": "rumianek", "odznaka": "Plansza", "patron": "sowerby",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-uklad-planszy", "tytul": "Układ planszy" },
+        { "slug": "02-skala-i-podzialka", "tytul": "Skala i podziałka" },
+        { "slug": "03-podpisy-i-numeracja", "tytul": "Podpisy i numeracja" },
+        { "slug": "04-skan-i-druk", "tytul": "Skan i przygotowanie do druku" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: plansza z wcześniejszych prac" }
+      ]
     },
     {
       "id": "B1", "sciezka": "B", "slug": "morfologia-roslin", "tytul": "Morfologia roślin",

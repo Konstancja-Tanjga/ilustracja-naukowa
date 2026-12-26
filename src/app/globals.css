@@ -1789,3 +1789,7 @@ li {
   .sch-laserunek-3 { animation: sch-warstwa-3 10s infinite; }
 }
 path.sch__olowkowy { fill: none; stroke: #9c978c; stroke-width: 1.4; stroke-linecap: round; }
+
+/* B1 morphology: one part lit, the rest faded */
+.sch__wygaszone { opacity: 0.3; filter: grayscale(0.7); transition: opacity 0.25s ease; }
+.sch__wyroznione { opacity: 1; transition: opacity 0.25s ease; }

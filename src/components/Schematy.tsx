@@ -15,6 +15,8 @@ import { KroplaSwiatlo, NerwyLiscia, Wloski } from './InteraktywneTekstury';
 import { schematyTekstury } from './SchematyTekstury';
 import { RozdzielczoscSkanu, SkalaRysunku, UkladPlanszy } from './InteraktywnePlansza';
 import { schematyPlansza } from './SchematyPlansza';
+import { CzesciKwiatu, DiagramyKwiatowe, ObrotKwiatu } from './InteraktywneMorfologia';
+import { schematyMorfologia } from './SchematyMorfologia';
 import { Strzalka, Tekst } from './rysunek';
 
 /**
@@ -478,6 +480,10 @@ export const schematy: Record<string, { rysunek: () => ReactNode; podpis: string
   ...schematyKredki,
   ...schematyTekstury,
   ...schematyPlansza,
+  ...schematyMorfologia,
+  'czesci-kwiatu': { rysunek: CzesciKwiatu, podpis: 'Wybierz część kwiatu: reszta przekroju zbladnie.' },
+  'diagramy-kwiatowe': { rysunek: DiagramyKwiatowe, podpis: 'Diagram kwiatowy to kwiat przecięty w poprzek i policzony okółek po okółku.' },
+  'obrot-kwiatu': { rysunek: ObrotKwiatu, podpis: 'Pochyl i obróć kwiat: każdy widok pokazuje coś innego.' },
   'uklad-planszy': { rysunek: UkladPlanszy, podpis: 'Zmień układ i włącz siatkę: ta sama roślina, trzy plansze.' },
   'skala-rysunku': { rysunek: SkalaRysunku, podpis: 'Przesuń suwak: skala i podziałka zawsze idą razem z rysunkiem.' },
   'rozdzielczosc-skanu': { rysunek: RozdzielczoscSkanu, podpis: 'Ta sama kreska cienkopisu 0,1 w czterech rozdzielczościach skanu.' },

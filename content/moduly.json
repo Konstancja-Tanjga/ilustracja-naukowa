@@ -122,7 +122,14 @@
       "krotko": "Części kwiatu, sekcja, widoki, zielnik.",
       "praca": "Arkusz sekcji kwiatu z widokami.",
       "roslina": "tulipan", "odznaka": "Sekcja", "patron": "merian",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-czesci-kwiatu", "tytul": "Części kwiatu" },
+        { "slug": "02-sekcja", "tytul": "Sekcja" },
+        { "slug": "03-widoki-i-diagram", "tytul": "Widoki i diagram" },
+        { "slug": "04-zielnik", "tytul": "Zielnik" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: arkusz sekcji kwiatu" }
+      ]
     },
     {
       "id": "B2", "sciezka": "B", "slug": "plansza-botaniczna", "tytul": "Plansza botaniczna",

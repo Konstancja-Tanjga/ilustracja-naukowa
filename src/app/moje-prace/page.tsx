@@ -9,11 +9,7 @@ export const metadata: Metadata = { title: 'Moje prace', description: 'Zdjęcia 
 export default function MojePracePage() {
   return (
     <div className="page moje-prace">
-      <NaglowekStrony
-        tytul="Moje prace"
-        lead="Zdjęcia Twoich prac, od pierwszego szkicu."
-      />
-      <Suspense>
+      <Suspense fallback={<NaglowekStrony tytul="Moje prace" />}>
         <MojePraceView asystent={asystentWlaczony} moduly={moduly.map((m) => ({ value: m.slug, label: `${m.id} ${m.tytul}` }))} />
       </Suspense>
     </div>

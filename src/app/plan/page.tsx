@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Roslina } from '@/components/Roslina';
-import { asystentWlaczony, moduly, sciezki } from '@/lib/content';
+import { moduly, sciezki } from '@/lib/content';
 
 export const metadata: Metadata = { title: 'Plan kursu', description: 'Dwie ścieżki, szesnaście modułów i projekt końcowy.' };
 
@@ -12,8 +12,7 @@ export default function PlanPage() {
         <p className="naglowek-kursu__eyebrow">Plan kursu</p>
         <h1 className="naglowek-kursu__tytul">Od patrzenia do planszy</h1>
         <p className="naglowek-kursu__lead">
-          Ścieżka A uczy technik. Ścieżka B stosuje je do grup organizmów. Moduł to 4–6 lekcji, około dwóch tygodni po
-          6–8 godzin, i kończy się pracą, którą wrzucasz do galerii i {asystentWlaczony ? 'dajesz do oceny asystentowi' : 'sprawdzasz według listy kontrolnej'}.
+          Ścieżka A uczy technik. Ścieżka B stosuje je do grup organizmów.
         </p>
       </header>
       {sciezki.map((s) => (

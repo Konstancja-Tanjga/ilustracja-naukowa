@@ -128,6 +128,10 @@ async function zmienPrace(id: string, zmiana: (p: Praca) => Praca): Promise<bool
 export const zapiszOcene = (id: string, ocena: NonNullable<Praca['ocena']>) =>
   zmienPrace(id, (p) => ({ ...p, ocena, zmieniono: pozniejNiz(p.zmieniono) }));
 
+/** Changes a work's title, note and module; the photo and the date it was added stay. */
+export const zapiszOpis = (id: string, opis: Pick<Praca, 'tytul' | 'notatka' | 'modul'>) =>
+  zmienPrace(id, (p) => ({ ...p, ...opis, zmieniono: pozniejNiz(p.zmieniono) }));
+
 /** Lets a work synced with another account go to the one signed in now, with the next pass. The other account keeps its own. */
 export const zapiszNaTymKoncie = (id: string) =>
   zmienPrace(id, (p) => {

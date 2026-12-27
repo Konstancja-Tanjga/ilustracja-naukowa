@@ -44,7 +44,8 @@ export function Nawigacja({ moduly, asystent }: { moduly: ModulNawigacji[]; asys
           </ul>
         </nav>
         {dokad && (
-          <Link href={dokad.href} className="bh-button bh-button--primary bh-button--sm bh-focusable nav__dalej" title={dokad.opis}>
+          // secondary: the one primary button of a view belongs to its page
+          <Link href={dokad.href} className="bh-button bh-button--secondary bh-button--sm bh-focusable nav__dalej" title={dokad.opis}>
             {dokad.etykieta}
           </Link>
         )}

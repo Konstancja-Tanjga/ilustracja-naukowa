@@ -1,13 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { odczytajKopie } from '@/lib/kopiaPrac';
 import { dzisiaj } from '@/lib/magazyn';
 import { kopiaPrac, wczytajKopie } from '@/lib/prace';
-import { Button, FileDropzone, useToast } from './ds';
+import { Button, Dialog, FileDropzone, useToast } from './ds';
 
-/** All works as one file, to keep or to move to another browser without an account. */
-export function KopiaPrac({ ile }: { ile: number }) {
+/** One row under the gallery: where the works are kept (`children`), and all of them as one file, to keep or to move to another browser without an account. */
+export function KopiaPrac({ ile, children }: { ile: number; children: ReactNode }) {
+  const [otwarte, setOtwarte] = useState(false);
   const [trwa, setTrwa] = useState(false);
   const { notify } = useToast();
 
@@ -49,21 +50,29 @@ export function KopiaPrac({ ile }: { ile: number }) {
   }
 
   return (
-    <section className="kopia-prac" aria-labelledby="kopia">
-      <h2 id="kopia" className="sekcja__tytul">Kopia zapasowa</h2>
-      <p>Wszystkie prace ze zdjęciami i notatkami w jednym pliku. Działa też bez konta.</p>
-      <div>
-        <Button variant="secondary" onClick={pobierz} disabled={trwa || ile === 0}>
+    <section className="kopia-prac" aria-label="Zapis i kopia prac">
+      {children}
+      <div className="kopia-prac__akcje">
+        <Button variant="secondary" size="sm" onClick={pobierz} disabled={trwa || ile === 0}>
           Pobierz kopię
         </Button>
+        <Button variant="secondary" size="sm" onClick={() => setOtwarte(true)}>
+          Wczytaj kopię
+        </Button>
       </div>
-      <FileDropzone
-        label="Wczytaj kopię"
-        prompt="Upuść plik kopii albo wybierz z urządzenia"
-        description="Prace z pliku dołączą do galerii. Nic z niej nie zniknie."
-        accept="application/json,.json"
-        onFiles={(f) => void wczytaj(f[0])}
-      />
+      <Dialog open={otwarte} onClose={() => setOtwarte(false)} title="Wczytaj kopię" size="sm">
+        <FileDropzone
+          label="Plik kopii"
+          prompt="Upuść plik tutaj albo wybierz z urządzenia"
+          description="Prace z pliku dołączą do galerii. Nic z niej nie zniknie."
+          accept="application/json,.json"
+          onFiles={(f) => {
+            // the result comes in a toast, which an open dialog would cover
+            setOtwarte(false);
+            void wczytaj(f[0]);
+          }}
+        />
+      </Dialog>
     </section>
   );
 }

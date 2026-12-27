@@ -6,7 +6,7 @@ import { Dialog } from './ds';
 
 /**
  * A historic plate with its credit: what it shows, who made it, in which
- * work and year, and a link to its Commons page with the licence. A click
+ * work and year, and a link to its source page, with the licence. A click
  * opens it large in a dialog.
  */
 export function RycinaView({ r, rozmiar = 'normalna' }: { r: Rycina; rozmiar?: 'normalna' | 'mala' }) {
@@ -39,7 +39,7 @@ function Zrodlo({ r }: { r: Rycina }) {
     <span className="rycina__zrodlo">
       {r.autor}, <cite>{r.dzielo}</cite>, {r.rok}.{' '}
       <a href={r.strona} target="_blank" rel="noreferrer">
-        Wikimedia Commons
+        {r.strona.startsWith('https://archive.org/') ? 'Internet Archive' : 'Wikimedia Commons'}
       </a>
       , {r.licencja === 'Public domain' ? 'domena publiczna' : r.licencja}.
     </span>

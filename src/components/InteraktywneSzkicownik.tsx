@@ -20,7 +20,7 @@ export function CzasSzkicu() {
   return (
     <div className="interaktywny">
       <svg viewBox="0 0 640 280" role="img" aria-label={`Pustułka narysowana w ${a}: ${b}.`} className="sch--papier">
-        <SzkicNaCzas x={220} y={90} L={120} tempo={tempo} />
+        <SzkicNaCzas x={220} y={112} L={120} tempo={tempo} />
         <Tekst x={500} y={120} klasa="sch__tekst--duzy">
           {a}
         </Tekst>

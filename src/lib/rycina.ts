@@ -11,9 +11,9 @@ export type Rycina = {
   dzielo: string;
   rok: string;
   licencja: string;
-  /** Commons file page. */
+  /** Where the scan comes from: its Commons file page or the book on the Internet Archive. */
   strona: string;
-  /** A 960 px thumbnail (960, 1280 and 1920 are the sizes Commons serves). */
+  /** A 960 px Commons thumbnail (960, 1280 and 1920 are the sizes it serves), or our own copy in /ryciny/. */
   miniatura: string;
   szer: number;
   wys: number;

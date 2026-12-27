@@ -206,7 +206,14 @@
       "krotko": "Łuski, wilgotna skóra, kredki.",
       "praca": "Żaba albo jaszczurka kredkami.",
       "roslina": "kosaciec-zolty", "odznaka": "Łuska", "patron": "seba",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-gest-i-budowa", "tytul": "Gest i budowa" },
+        { "slug": "02-luski", "tytul": "Łuski" },
+        { "slug": "03-wilgotna-skora", "tytul": "Wilgotna skóra" },
+        { "slug": "04-kredki", "tytul": "Kredki: jaszczurka zwinka" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: płaz albo gad kredkami" }
+      ]
     },
     {
       "id": "B8", "sciezka": "B", "slug": "szkicownik-terenowy", "tytul": "Szkicownik terenowy",

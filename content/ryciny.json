@@ -781,6 +781,48 @@
       "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Haeckel_Mycetozoa.jpg/960px-Haeckel_Mycetozoa.jpg",
       "szer": 960,
       "wys": 1347
+    },
+    {
+      "id": "haeckel-batrachia",
+      "mistrz": "haeckel",
+      "podpis": "Płazy bezogonowe (Batrachia)",
+      "alt": "Żaby i ropuchy w kolorze wśród gałęzi i liści: skaczące z rozpostartymi łapami, siedzące, nadmuchana kulista ropucha i żaba latająca z błonami między palcami",
+      "autor": "Ernst Haeckel",
+      "dzielo": "Kunstformen der Natur",
+      "rok": "1904",
+      "licencja": "Public domain",
+      "strona": "https://commons.wikimedia.org/wiki/File:Haeckel_Batrachia.jpg",
+      "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Haeckel_Batrachia.jpg/960px-Haeckel_Batrachia.jpg",
+      "szer": 960,
+      "wys": 1357
+    },
+    {
+      "id": "haeckel-lacertilia",
+      "mistrz": "haeckel",
+      "podpis": "Jaszczurki (Lacertilia)",
+      "alt": "Jaszczurki w kolorze na gałęziach i skałach: kameleon, bazyliszek z grzebieniem, agama z kryzą wokół szyi, kolczasty moloch i jaszczurki z długimi ogonami",
+      "autor": "Ernst Haeckel",
+      "dzielo": "Kunstformen der Natur",
+      "rok": "1904",
+      "licencja": "Public domain",
+      "strona": "https://commons.wikimedia.org/wiki/File:Haeckel_Lacertilia.jpg",
+      "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Haeckel_Lacertilia.jpg/960px-Haeckel_Lacertilia.jpg",
+      "szer": 960,
+      "wys": 1340
+    },
+    {
+      "id": "haeckel-chelonia",
+      "mistrz": "haeckel",
+      "podpis": "Żółwie (Chelonia)",
+      "alt": "Żółwie morskie płynące w wodzie, a niżej żółwie lądowe i słodkowodne: karetta, skórzasty, żółw promienisty z gwiaździstym wzorem na pancerzu i żółw olbrzymi",
+      "autor": "Ernst Haeckel",
+      "dzielo": "Kunstformen der Natur",
+      "rok": "1904",
+      "licencja": "Public domain",
+      "strona": "https://commons.wikimedia.org/wiki/File:Haeckel_Chelonia.jpg",
+      "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Haeckel_Chelonia.jpg/960px-Haeckel_Chelonia.jpg",
+      "szer": 960,
+      "wys": 1347
     }
   ]
 }

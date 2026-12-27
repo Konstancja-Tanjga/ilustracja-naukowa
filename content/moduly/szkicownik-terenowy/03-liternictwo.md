@@ -1,0 +1,48 @@
+# Liternictwo
+
+Napis to część rysunku. Nazwa polska prostym pismem, łacińska kursywą, a data i miejsce małymi wersalikami, zawsze na liniach pomocniczych.
+
+## Trzy rodzaje napisów
+
+<schemat data-id="liternictwo">
+</schemat>
+
+## Linie pomocnicze
+
+<schemat data-id="liniatura-napisu">
+</schemat>
+
+Linie rysujesz ołówkiem 2H i lekko, a po napisaniu wycierasz. Wysokość x, czyli wysokość małej litery x, ustal raz dla całego szkicownika.
+
+<margines>
+
+> **Nazwa łacińska:** rodzaj wielką literą, gatunek małą, całość kursywą. Na końcu skrót autora nazwy, np. „L.” dla Linneusza.
+
+</margines>
+
+<karuzela data-tytul="Rysowane z natury" data-id="durer-darn durer-zajac north-dzbanecznik north-kaktus north-mangostan audubon-sokol-wedrowny">
+</karuzela>
+
+<zadanie data-czas="30 min">
+
+Narysuj linie pomocnicze i napisz nazwy pięciu roślin z ogrodu albo parku: po polsku prosto, po łacinie kursywą. Pod spodem dopisz datę i miejsce wersalikami z rozstawem.
+
+</zadanie>
+
+## Lista kontrolna
+
+- Litery stoją na linii bazowej i mają równą wysokość x.
+- Nazwa łacińska jest kursywą, z rodzajem wielką literą.
+- Data i miejsce są wersalikami z równym rozstawem.
+- Linie pomocnicze są lekkie albo wytarte.
+
+## Quiz (próg zaliczenia: 75%)
+
+1. Jak piszesz nazwę łacińską?
+   a) Wersalikami b) **Kursywą, rodzaj wielką literą, gatunek małą** c) Jak polską
+2. Czym jest wysokość x?
+   a) Wysokością wielkiej litery b) **Wysokością małej litery bez wydłużeń** c) Szerokością strony
+3. Czym rysujesz linie pomocnicze?
+   a) Cienkopisem b) **Lekko ołówkiem 2H** c) Akwarelą
+4. Co oznacza „L.” po nazwie?
+   a) Łacina b) **Linneusza, autora nazwy** c) Liść

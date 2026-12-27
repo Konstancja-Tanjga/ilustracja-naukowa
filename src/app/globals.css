@@ -1649,6 +1649,7 @@ li {
 }
 /* Over the whole window: the drawing takes the height its controls leave. */
 .schemat__plansza--pelna {
+  box-sizing: border-box;
   position: fixed;
   inset: 0;
   width: 100vw;

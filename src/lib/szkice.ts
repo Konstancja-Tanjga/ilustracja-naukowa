@@ -28,7 +28,7 @@ export const LISCIE_SZKICU: LiscSzkicu[] = [
   { nazwa: 'dąb', szer: 0.3, poz: 0.64, nasada: 1.1, wierzcholek: 0.7, brzeg: 'klapowany', ogonek: 0.05, wygiecie: -0.05 },
   { nazwa: 'lipa', szer: 0.46, poz: 0.32, nasada: 0.5, wierzcholek: 1.1, brzeg: 'pilkowany', serce: true, ogonek: 0.4, wygiecie: 0.04 },
   { nazwa: 'brzoza', szer: 0.38, poz: 0.27, nasada: 0.8, wierzcholek: 1.15, brzeg: 'pilkowany', ogonek: 0.34, wygiecie: -0.06 },
-  { nazwa: 'wierzba', szer: 0.11, poz: 0.42, nasada: 1, wierzcholek: 1.2, brzeg: 'gladki', ogonek: 0.08, wygiecie: 0.1 },
+  { nazwa: 'wierzba', szer: 0.12, poz: 0.42, nasada: 1, wierzcholek: 1.2, brzeg: 'gladki', ogonek: 0.08, wygiecie: 0.05 },
   { nazwa: 'grab', szer: 0.29, poz: 0.44, nasada: 0.6, wierzcholek: 1.05, brzeg: 'pilkowany', ogonek: 0.13, wygiecie: -0.04 },
   { nazwa: 'olcha', szer: 0.42, poz: 0.6, nasada: 0.95, wierzcholek: 0.45, brzeg: 'falisty', ogonek: 0.24, wygiecie: 0.03 },
   { nazwa: 'osika', szer: 0.47, poz: 0.45, nasada: 0.6, wierzcholek: 0.75, brzeg: 'falisty', ogonek: 0.6, wygiecie: 0.05 },
@@ -89,7 +89,7 @@ export function bezPatrzenia(p: Punkt[], dl: number): Punkt[] {
   const n = p.length - 1;
   return p.map(([x, y], i) => {
     const s = i / n;
-    return [r1(x * (1.12 - 0.42 * s) + dl * (0.1 * Math.sin(s * 5.2) + 0.2 * s)), r1(y * (0.84 + 0.2 * s) + dl * (0.05 * Math.sin(s * 8) - 0.13 * s))];
+    return [r1(x * (1.2 - 0.6 * s) + dl * (0.15 * Math.sin(s * 5.2) + 0.3 * s)), r1(y * (0.78 + 0.3 * s) + dl * (0.08 * Math.sin(s * 8) - 0.2 * s))];
   });
 }
 

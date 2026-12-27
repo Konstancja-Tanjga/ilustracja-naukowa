@@ -136,7 +136,7 @@ function KonturBezPatrzenia() {
         <path d={nerwyBoczne(LISC, dl, 6)} strokeWidth={0.7} />
       </g>
       <Tekst x={745} y={372}>
-        2. ten sam liść, patrząc na oba
+        2. patrząc na liść i na kartkę
       </Tekst>
     </svg>
   );

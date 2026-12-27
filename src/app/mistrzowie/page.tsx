@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { NaglowekStrony } from '@/components/NaglowekStrony';
+import { RycinaView } from '@/components/RycinaView';
 import { mistrzowie, moduly } from '@/lib/content';
+import { rycinyMistrza } from '@/lib/ryciny';
 
 export const metadata: Metadata = { title: 'Mistrzowie', description: 'Dawni ilustratorzy naukowi: czego się od nich uczyć.' };
 
@@ -12,7 +14,7 @@ export default function MistrzowiePage() {
     <div className="page mistrzowie">
       <NaglowekStrony
         tytul="Mistrzowie"
-        lead="Każdy moduł otwiera ktoś, kto robił to przed nami. Ich plansze są w domenie publicznej: oglądaj je powiększone, zanim zaczniesz ćwiczyć."
+        lead="Każdy moduł otwiera ktoś, kto robił to przed nami. Ich plansze są w domenie publicznej: kliknij, żeby obejrzeć je powiększone, zanim zaczniesz ćwiczyć. Pod każdą jest autor, dzieło i źródło skanu."
       />
       <ul className="mistrzowie__lista">
         {mistrzowie.map((m) => {
@@ -27,9 +29,16 @@ export default function MistrzowiePage() {
               <p className="mistrz__nauka">
                 <strong>Czego się uczyć:</strong> {m.czego_sie_uczyc}
               </p>
+              {rycinyMistrza(m.id).length > 0 && (
+                <div className="ryciny">
+                  {rycinyMistrza(m.id).map((r) => (
+                    <RycinaView key={r.id} r={r} />
+                  ))}
+                </div>
+              )}
               <p className="mistrz__linki">
                 <a href={commons(m.szukaj)} target="_blank" rel="noreferrer">
-                  Plansze w Wikimedia Commons
+                  Więcej plansz w Wikimedia Commons
                 </a>
                 {wModulach.map((mod) =>
                   mod.gotowy ? (

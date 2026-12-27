@@ -1,7 +1,7 @@
 {
   "sciezki": [
     { "id": "A", "nazwa": "Warsztat", "opis": "Techniki: patrzenie, grafit, tusz, kolor, akwarela, kredki, tekstury i kompozycja planszy." },
-    { "id": "B", "nazwa": "Działy", "opis": "Techniki zastosowane do grup organizmów: rośliny, morze, ptaki, owady, gady i płazy, szkicownik terenowy." },
+    { "id": "B", "nazwa": "Działy", "opis": "Techniki zastosowane do grup organizmów: rośliny, morze, ptaki, owady, grzyby, gady i płazy, szkicownik terenowy." },
     { "id": "P", "nazwa": "Projekt końcowy", "opis": "Jedna pełna plansza naukowa z własnego okazu." }
   ],
   "moduly": [
@@ -24,98 +24,210 @@
       "krotko": "Skala tonów, światło i cień, bryła.",
       "praca": "Owoc albo szyszka w pełnym walorze.",
       "roslina": "sosna-zwyczajna", "odznaka": "Dziewięć tonów", "patron": "bauer",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-olowki-i-skala-tonow", "tytul": "Ołówki i skala tonów" },
+        { "slug": "02-swiatlo-i-cien", "tytul": "Światło i cień na bryle" },
+        { "slug": "03-kreskowanie", "tytul": "Kreskowanie i roztarcie" },
+        { "slug": "04-od-bryly-do-owocu", "tytul": "Od bryły do owocu" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: owoc w pełnym walorze" }
+      ]
     },
     {
       "id": "A3", "sciezka": "A", "slug": "tusz", "tytul": "Tusz",
       "krotko": "Linia, kreskowanie, puentylizm, folia kreślarska.",
       "praca": "Ten sam okaz w trzech technikach tuszu.",
       "roslina": "paproc-orlica", "odznaka": "Kropka i kreska", "patron": "hooker",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-narzedzia-i-linia", "tytul": "Narzędzia i pewna linia" },
+        { "slug": "02-kreskowanie-tuszem", "tytul": "Kreskowanie tuszem" },
+        { "slug": "03-puentylizm", "tytul": "Puentylizm" },
+        { "slug": "04-folia-i-paproc", "tytul": "Folia, przenoszenie i liść paproci" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: jeden okaz, trzy techniki" }
+      ]
     },
     {
       "id": "A4", "sciezka": "A", "slug": "kolor", "tytul": "Kolor",
       "krotko": "Koło barw, paleta sześciu farb, ton, nasycenie, walor.",
       "praca": "Koło barw i siatka mieszanin 6 × 6.",
       "roslina": "chaber-blawatek", "odznaka": "Paleta", "patron": "north",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-kolo-barw", "tytul": "Koło barw" },
+        { "slug": "02-paleta-szesciu-farb", "tytul": "Paleta sześciu farb" },
+        { "slug": "03-mieszanie", "tytul": "Mieszanie: siatka 6 × 6" },
+        { "slug": "04-ton-nasycenie-walor", "tytul": "Barwa, nasycenie, walor" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: koło barw i siatka mieszanin" }
+      ]
     },
     {
       "id": "A5", "sciezka": "A", "slug": "akwarela", "tytul": "Akwarela",
       "krotko": "Laserunki, mokre na mokrym, gradienty, krawędzie.",
       "praca": "Liść w trzech laserunkach.",
       "roslina": "mak-polny", "odznaka": "Laserunek", "patron": "redoute",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-woda-i-pigment", "tytul": "Woda i pigment" },
+        { "slug": "02-laserunek", "tytul": "Laserunek" },
+        { "slug": "03-mokre-na-mokrym", "tytul": "Mokre na mokrym i krawędzie" },
+        { "slug": "04-gradienty-i-mak", "tytul": "Gradienty i płatek maku" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: liść w trzech laserunkach" }
+      ]
     },
     {
       "id": "A6", "sciezka": "A", "slug": "kredki", "tytul": "Kredki",
       "krotko": "Warstwy, nacisk, rozpuszczalnik, kredki akwarelowe.",
       "praca": "Kwiat kredkami na gładkim papierze.",
       "roslina": "fiolek-trojbarwny", "odznaka": "Warstwa po warstwie", "patron": "blackwell",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-nacisk-i-papier", "tytul": "Nacisk i papier" },
+        { "slug": "02-warstwy", "tytul": "Warstwy" },
+        { "slug": "03-polerowanie-i-wglobienia", "tytul": "Polerowanie i wgłobienia" },
+        { "slug": "04-kredki-akwarelowe-i-bratek", "tytul": "Kredki akwarelowe i bratek" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: kwiat kredkami" }
+      ]
     },
     {
       "id": "A7", "sciezka": "A", "slug": "tekstury", "tytul": "Tekstury",
       "krotko": "Połysk, krople, włoski, nerwy liści, przejrzystość.",
       "praca": "Arkusz sześciu tekstur na jednym okazie.",
       "roslina": "dziewanna", "odznaka": "Faktura", "patron": "ehret",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-polysk-i-krople", "tytul": "Połysk i krople" },
+        { "slug": "02-wloski-i-meszek", "tytul": "Włoski i meszek" },
+        { "slug": "03-nerwy-lisci", "tytul": "Nerwy liści" },
+        { "slug": "04-przejrzystosc", "tytul": "Przejrzystość" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: arkusz sześciu tekstur" }
+      ]
     },
     {
       "id": "A8", "sciezka": "A", "slug": "kompozycja-i-skan", "tytul": "Kompozycja i skan",
       "krotko": "Układ planszy, skala, podpisy, skan i przygotowanie do druku.",
       "praca": "Plansza złożona z wcześniejszych prac.",
       "roslina": "rumianek", "odznaka": "Plansza", "patron": "sowerby",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-uklad-planszy", "tytul": "Układ planszy" },
+        { "slug": "02-skala-i-podzialka", "tytul": "Skala i podziałka" },
+        { "slug": "03-podpisy-i-numeracja", "tytul": "Podpisy i numeracja" },
+        { "slug": "04-skan-i-druk", "tytul": "Skan i przygotowanie do druku" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: plansza z wcześniejszych prac" }
+      ]
     },
     {
       "id": "B1", "sciezka": "B", "slug": "morfologia-roslin", "tytul": "Morfologia roślin",
       "krotko": "Części kwiatu, sekcja, widoki, zielnik.",
       "praca": "Arkusz sekcji kwiatu z widokami.",
       "roslina": "tulipan", "odznaka": "Sekcja", "patron": "merian",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-czesci-kwiatu", "tytul": "Części kwiatu" },
+        { "slug": "02-sekcja", "tytul": "Sekcja" },
+        { "slug": "03-widoki-i-diagram", "tytul": "Widoki i diagram" },
+        { "slug": "04-zielnik", "tytul": "Zielnik" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: arkusz sekcji kwiatu" }
+      ]
     },
     {
       "id": "B2", "sciezka": "B", "slug": "plansza-botaniczna", "tytul": "Plansza botaniczna",
       "krotko": "Archetyp gatunku, okaz główny i detale.",
       "praca": "Pełna plansza jednego gatunku.",
       "roslina": "naparstnica", "odznaka": "Botaniczka", "patron": "bauer",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-archetyp", "tytul": "Archetyp gatunku" },
+        { "slug": "02-okaz-glowny", "tytul": "Okaz główny" },
+        { "slug": "03-detale", "tytul": "Detale" },
+        { "slug": "04-budowa-planszy", "tytul": "Budowa planszy" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: pełna plansza jednego gatunku" }
+      ]
     },
     {
       "id": "B3", "sciezka": "B", "slug": "flora-i-fauna-morza", "tytul": "Flora i fauna morza",
       "krotko": "Glony, trawy morskie, meduzy, korale.",
       "praca": "Glon w akwareli.",
       "roslina": "morszczyn", "odznaka": "Pod wodą", "patron": "haeckel",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-glony-i-trawy", "tytul": "Glony i trawy morskie" },
+        { "slug": "02-glon-w-wodzie", "tytul": "Glon w wodzie" },
+        { "slug": "03-meduzy", "tytul": "Meduzy i przezroczystość" },
+        { "slug": "04-symetria-haeckla", "tytul": "Symetria Haeckla" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: glon w akwareli" }
+      ]
     },
     {
       "id": "B4", "sciezka": "B", "slug": "ptaki", "tytul": "Ptaki",
       "krotko": "Budowa, pióra, oko i dziób, archetyp gatunku.",
       "praca": "Ptak drapieżny z World of Raptors.",
       "roslina": "wrzos", "odznaka": "Pióro", "patron": "audubon",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-budowa-z-owali", "tytul": "Budowa z owali" },
+        { "slug": "02-skrzydlo-i-piora", "tytul": "Skrzydło i pióra" },
+        { "slug": "03-glowa-dziob-szpony", "tytul": "Głowa, dziób i szpony" },
+        { "slug": "04-upierzenie", "tytul": "Upierzenie" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: ptak drapieżny" }
+      ]
     },
     {
       "id": "B5", "sciezka": "B", "slug": "owady", "tytul": "Owady",
       "krotko": "Okaz, lupa, konwencje ułożenia, grafit i tusz.",
       "praca": "Chrząszcz w puentylizmie.",
       "roslina": "koniczyna-czerwona", "odznaka": "Pod lupą", "patron": "merian",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-budowa-owada", "tytul": "Budowa owada" },
+        { "slug": "02-okaz-i-lupa", "tytul": "Okaz i lupa" },
+        { "slug": "03-polysk-grafitem", "tytul": "Połysk grafitem" },
+        { "slug": "04-puentylizm", "tytul": "Puentylizm" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: chrząszcz w puentylizmie" }
+      ]
     },
     {
-      "id": "B6", "sciezka": "B", "slug": "gady-i-plazy", "tytul": "Gady i płazy",
+      "id": "B6", "sciezka": "B", "slug": "grzyby", "tytul": "Grzyby",
+      "krotko": "Owocnik, przekrój, blaszki i rurki, wysyp zarodników, akwarela.",
+      "praca": "Plansza muchomora czerwonego akwarelą.",
+      "roslina": "zawilec-gajowy", "odznaka": "Wysyp", "patron": "sowerby",
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-budowa-owocnika", "tytul": "Budowa owocnika" },
+        { "slug": "02-przekroj", "tytul": "Przekrój" },
+        { "slug": "03-blaszki-i-rurki", "tytul": "Blaszki, rurki i kolce" },
+        { "slug": "04-wysyp-zarodnikow", "tytul": "Wysyp zarodników" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: muchomor akwarelą" }
+      ]
+    },
+    {
+      "id": "B7", "sciezka": "B", "slug": "gady-i-plazy", "tytul": "Gady i płazy",
       "krotko": "Łuski, wilgotna skóra, kredki.",
       "praca": "Żaba albo jaszczurka kredkami.",
       "roslina": "kosaciec-zolty", "odznaka": "Łuska", "patron": "seba",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-gest-i-budowa", "tytul": "Gest i budowa" },
+        { "slug": "02-luski", "tytul": "Łuski" },
+        { "slug": "03-wilgotna-skora", "tytul": "Wilgotna skóra" },
+        { "slug": "04-kredki", "tytul": "Kredki: jaszczurka zwinka" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: płaz albo gad kredkami" }
+      ]
     },
     {
-      "id": "B7", "sciezka": "B", "slug": "szkicownik-terenowy", "tytul": "Szkicownik terenowy",
+      "id": "B8", "sciezka": "B", "slug": "szkicownik-terenowy", "tytul": "Szkicownik terenowy",
       "krotko": "Szybkie notatki, lettering, mapki, dane.",
       "praca": "Osiem stron szkicownika.",
       "roslina": "krwawnik", "odznaka": "W terenie", "patron": "holden",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-szybki-szkic", "tytul": "Szybki szkic" },
+        { "slug": "02-strona-szkicownika", "tytul": "Strona szkicownika" },
+        { "slug": "03-liternictwo", "tytul": "Liternictwo" },
+        { "slug": "04-mapki-i-dane", "tytul": "Mapki i dane" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: osiem stron szkicownika" }
+      ]
     },
     {
       "id": "P", "sciezka": "P", "slug": "projekt-koncowy", "tytul": "Projekt końcowy",

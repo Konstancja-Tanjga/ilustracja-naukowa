@@ -4,32 +4,30 @@ Ilustracja naukowa to rysunek, który ma przekazać prawdę o organizmie: jego k
 
 ## Rysunek, który musi się zgadzać
 
-Ilustracja artystyczna może przesadzić, uprościć albo zmienić kolor dla nastroju. Ilustracja naukowa nie może. Botanik, który patrzy na planszę, powinien policzyć na niej pręciki, zmierzyć liść i zobaczyć, czy brzeg jest piłkowany czy ząbkowany. Rysunek, który wygląda pięknie, ale ma o jeden płatek za dużo, jest po prostu błędny.
+<ryciny data-id="besler-narcyzy merian-ananas ehret-gujawa haeckel-stephoidea">
+</ryciny>
 
-Nie znaczy to, że ilustracja naukowa jest sucha. Najlepsze plansze są jednocześnie dokładne i piękne. Piękno bierze się jednak z uważności, a nie z ozdobników.
+Cztery plansze z trzech stuleci. Na każdej da się policzyć części i zmierzyć kształt. Rysunek piękny, ale z jednym płatkiem za dużo, jest po prostu błędny.
 
 <margines>
 
-> **Dlaczego nie zdjęcie?** Zdjęcie pokazuje jeden okaz w jednym świetle, z cieniem i zniekształceniem obiektywu. Ilustratorka może pokazać cechy z kilku okazów naraz, usunąć uszkodzenia, rozłożyć kwiat na części i oświetlić wszystko tak, żeby każda cecha była widoczna.
+> **Dlaczego nie zdjęcie?** Rysunek łączy cechy kilku okazów, usuwa uszkodzenia i rozkłada kwiat na części, w świetle, które pokazuje wszystko.
 
 </margines>
 
 ## Gdzie się jej używa
 
-- **Flory i klucze do oznaczania:** rysunki liści, owoców i kwiatów, po których rozpoznaje się gatunek.
-- **Opisy nowych gatunków:** w taksonomii rysunek często towarzyszy opisowi i bywa od niego czytelniejszy.
-- **Przewodniki terenowe:** ptaki, owady i rośliny w typowych pozach, z zaznaczonymi cechami.
-- **Muzea, parki narodowe i edukacja:** tablice, plakaty, rekonstrukcje.
+<karuzela data-tytul="Flory, atlasy, przewodniki" data-id="sowerby-krokus bauer-doryanthes audubon-protonotaria haeckel-meduzy seba-tab-11 merian-banan redoute-rosa-indica north-dzbanecznik fitch-victoria haeckel-ukwialy">
+</karuzela>
+
+Klucze do oznaczania, opisy nowych gatunków, przewodniki terenowe, tablice w muzeach i parkach narodowych.
 
 ## Dwa rodzaje rysunku
 
-W kursie spotkasz dwa sposoby pracy i oba są potrzebne.
+<schemat data-id="szkic-czy-plansza">
+</schemat>
 
-**Szkic terenowy** jest szybki. Notuje kształt, ruch i najważniejsze cechy, często z datą i krótką notatką. Uczy patrzenia.
-
-**Plansza** jest powolna. Powstaje z wielu szkiców, pomiarów i źródeł. Ma skalę, podpisy i jest gotowa do druku.
-
-W tym module zaczniesz od jednego i drugiego: od szybkich szkiców liści i od jednego liścia zmierzonego dokładnie.
+W tym module robisz jedno i drugie: szybkie szkice liści i jeden liść zmierzony dokładnie.
 
 <mistrz data-id="durer">
 Albrecht Dürer, „Wielki kawałek darni” (1503): zobacz w galerii mistrzów

@@ -2,16 +2,34 @@
 
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { supabase, useKonto } from '@/lib/konto';
 import { dzisiaj } from '@/lib/magazyn';
-import { blobNaDataUrl, przygotujZdjecie, usePrace, zapiszPrace } from '@/lib/prace';
-import { Button, FileDropzone, Select, StateBlock, Textarea } from './ds';
+import { blobNaDataUrl, przygotujZdjecie, usePrace, zapiszOcene } from '@/lib/prace';
+import { Button, FileDropzone, Select, StateBlock, Textarea, useToast } from './ds';
 import { Markdown } from './Markdown';
+import { PrzyciskGoogle } from './PrzyciskGoogle';
 
 type Lista = { modul: string; modulTytul: string; lekcja: string; tytul: string; lista: string[] };
 
+/** The assistant is for people signed in: every answer costs, so it is counted per account. */
 export function AsystentView({ listy }: { listy: Lista[] }) {
+  const konto = useKonto();
+  if (konto.stan === 'wczytywanie') return <StateBlock state="loading" title="Wczytywanie konta" />;
+  if (konto.stan !== 'zalogowana') {
+    return (
+      <section className="konto">
+        <p>Zaloguj się, żeby zapytać asystenta. Masz 10 pytań dziennie.</p>
+        <PrzyciskGoogle />
+      </section>
+    );
+  }
+  return <Pytanie listy={listy} />;
+}
+
+function Pytanie({ listy }: { listy: Lista[] }) {
   const p = useSearchParams();
   const prace = usePrace();
+  const { notify } = useToast();
   const [klucz, setKlucz] = useState(() => {
     const l = listy.find((x) => x.modul === p.get('modul') && (!p.get('lekcja') || x.lekcja === p.get('lekcja')));
     return l ? `${l.modul}/${l.lekcja}` : '';
@@ -42,9 +60,10 @@ export function AsystentView({ listy }: { listy: Lista[] }) {
     try {
       const blob = plik ? await przygotujZdjecie(plik, 1280) : praca ? praca.obraz : null;
       const obraz = blob ? await blobNaDataUrl(blob) : undefined;
+      const sesja = await supabase()?.auth.getSession();
       const r = await fetch('/api/asystent', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${sesja?.data.session?.access_token ?? ''}` },
         body: JSON.stringify({ obraz, pytanie, lekcja: lista ? `${lista.modulTytul}, ${lista.tytul}` : undefined, lista: lista?.lista }),
         signal: ac.signal,
       });
@@ -61,8 +80,16 @@ export function AsystentView({ listy }: { listy: Lista[] }) {
         tekst += dekoder.decode(value, { stream: true });
         setOdpowiedz(tekst);
       }
-      if (praca && tekst) await zapiszPrace({ ...praca, ocena: { tekst, data: dzisiaj(), lekcja: lista?.tytul } });
+      // The model failed after the answer had started: the stream just ends.
+      if (!tekst.trim()) throw new Error('Asystent nie odpowiedział. Spróbuj za chwilę.');
       setStan('gotowy');
+      if (praca) {
+        const zapisana = await zapiszOcene(praca.id, { tekst, data: dzisiaj(), lekcja: lista?.tytul }).catch((e) => {
+          console.error('[prace] saving the feedback failed', e);
+          return false;
+        });
+        if (!zapisana) notify({ tone: 'critical', title: 'Ocena nie zapisała się przy pracy', description: 'Skopiuj ją z tej strony, jeśli chcesz ją zachować.', duration: null });
+      }
     } catch (e) {
       if (ac.signal.aborted) return;
       setBlad(e instanceof Error ? e.message : 'Coś poszło nie tak.');

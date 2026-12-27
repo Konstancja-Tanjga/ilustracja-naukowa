@@ -11,7 +11,7 @@ export default function MojePracePage() {
     <div className="page moje-prace">
       <NaglowekStrony
         tytul="Moje prace"
-        lead="Zdjęcia Twoich prac, od pierwszego szkicu. Zostają w tej przeglądarce. Po zalogowaniu będą też na koncie."
+        lead="Zdjęcia Twoich prac, od pierwszego szkicu."
       />
       <Suspense>
         <MojePraceView asystent={asystentWlaczony} moduly={moduly.map((m) => ({ value: m.slug, label: `${m.id} ${m.tytul}` }))} />

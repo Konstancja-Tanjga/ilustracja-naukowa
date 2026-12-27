@@ -16,7 +16,7 @@ Równoległe do jasnych półtonów, krzyżowe do cieni, kółeczka do miękkich
 
 Kreska idzie tak, jakbyś obrysowywała bryłę palcem po jej powierzchni.
 
-<karuzela data-tytul="Ton samą kreską u mistrzów" data-id="besler-narcyzy besler-irysy-2 besler-paciorecznik seba-tab-42 seba-tab-11 seba-tab-72 fitch-victoria">
+<karuzela data-tytul="Ton samą kreską u mistrzów" data-id="besler-narcyzy besler-irysy-2 besler-paciorecznik seba-tab-42 seba-tab-11 seba-tab-72">
 </karuzela>
 
 <zadanie data-czas="40 min">

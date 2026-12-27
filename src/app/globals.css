@@ -1394,20 +1394,35 @@ li {
 }
 
 /* ---------- My works ---------- */
+.moje-prace__pasek {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bh-gap-normal) var(--bh-gap-loose);
+  margin-bottom: var(--bh-gap-loose);
+}
+.moje-prace__pasek > button {
+  margin-inline-start: auto;
+}
+.moje-prace__pasek .gdzie-prace {
+  margin: 0;
+}
 .dodaj-prace {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: var(--bh-gap-loose);
-  max-width: 36rem;
 }
-.dodaj-prace .sekcja__tytul {
-  margin-bottom: 0;
+.dodaj-prace__zdjecie,
+.dodaj-prace__pola {
+  display: grid;
+  align-content: start;
+  gap: var(--bh-gap-normal);
 }
 .dodaj-prace__plik {
   margin: 0;
   color: var(--bh-text-secondary);
-}
-.dodaj-prace > button {
-  justify-self: start;
+  overflow-wrap: anywhere;
 }
 .galeria-prac {
   display: grid;

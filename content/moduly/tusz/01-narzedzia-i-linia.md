@@ -28,7 +28,7 @@ Kartka łuków, prostych i fal, każda jednym ruchem. Najpierw 0,3, potem 0,1, n
 
 </zadanie>
 
-<karuzela data-tytul="Sama linia, bez cienia" data-id="besler-narcyzy besler-irysy-2 besler-paciorecznik fitch-victoria seba-tab-72">
+<karuzela data-tytul="Sama linia, bez cienia" data-id="besler-narcyzy besler-irysy-2 besler-paciorecznik seba-tab-72">
 </karuzela>
 
 ## Lista kontrolna

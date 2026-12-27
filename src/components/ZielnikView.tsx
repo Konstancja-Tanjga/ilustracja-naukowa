@@ -64,7 +64,7 @@ export function ZielnikView({ moduly, asystent }: { moduly: (ModulGry & { gotowy
                   <Pieczec znak={m.id} zdobyta={s.odznaka} />
                   <p>
                     <span>Odznaka: {m.odznaka}</span>
-                    {s.odznaka ? <Badge tone="success">Zdobyta</Badge> : s.roslina && <Link href="/moje-prace">Dodaj rysunek, żeby ją zdobyć</Link>}
+                    {s.odznaka ? <Badge tone="success">Zdobyta</Badge> : s.roslina && <Link href={`/moje-prace?modul=${m.slug}`}>Dodaj rysunek, żeby ją zdobyć</Link>}
                   </p>
                 </div>
               )}

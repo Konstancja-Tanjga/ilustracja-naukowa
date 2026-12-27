@@ -146,7 +146,10 @@ function KartaPracy({ p, nazwaModulu, asystent }: { p: Praca; nazwaModulu: strin
 export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent: boolean }) {
   const prace = usePrace();
   const parametry = useSearchParams();
+  // A link from a lesson or the herbarium names the module: it comes to add a work.
   const [modul, setModul] = useState(parametry.get('modul') ?? '');
+  const [dodaje, setDodaje] = useState(parametry.has('modul'));
+  const [blad, setBlad] = useState('');
   const [tytul, setTytul] = useState('');
   const [notatka, setNotatka] = useState('');
   const [plik, setPlik] = useState<File | null>(null);
@@ -156,6 +159,7 @@ export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent:
 
   async function dodaj() {
     if (!plik) return;
+    setBlad('');
     setZapisuje(true);
     try {
       const obraz = await przygotujZdjecie(plik);
@@ -165,10 +169,11 @@ export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent:
       setPlik(null);
       setTytul('');
       setNotatka('');
-      notify({ tone: 'success', title: 'Praca dodana', description: 'Jest w galerii poniżej.' });
+      setDodaje(false);
+      notify({ tone: 'success', title: 'Praca dodana do galerii' });
     } catch (e) {
       console.error('[prace] zapis się nie udał', e);
-      notify({ tone: 'critical', title: 'Nie udało się zapisać pracy', description: 'Przeglądarka odmówiła zapisu. Spróbuj mniejszego zdjęcia.', duration: null });
+      setBlad('Nie udało się zapisać pracy: przeglądarka odmówiła zapisu. Spróbuj mniejszego zdjęcia.');
     } finally {
       setZapisuje(false);
     }
@@ -176,27 +181,14 @@ export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent:
 
   return (
     <>
-      <section className="dodaj-prace" aria-labelledby="dodaj">
-        <h2 id="dodaj" className="sekcja__tytul">Dodaj pracę</h2>
-        <FileDropzone
-          prompt="Upuść zdjęcie tutaj albo wybierz z urządzenia"
-          label="Zdjęcie pracy"
-          description="JPEG albo PNG. Zdjęcie z góry, w dziennym świetle. Zmniejszamy je do 1600 px i usuwamy dane GPS."
-          accept="image/*"
-          onFiles={(f) => setPlik(f[0] ?? null)}
-        />
-        {plik && <p className="dodaj-prace__plik">Wybrane: {plik.name}</p>}
-        <Select label="Moduł" options={[{ value: '', label: 'Poza kursem' }, ...moduly]} value={modul} onChange={(e) => setModul(e.target.value)} />
-        <Input label="Tytuł" maxLength={300} value={tytul} onChange={(e) => setTytul(e.target.value)} placeholder="np. Liść klonu, grafit" />
-        <Textarea label="Notatka" maxLength={10000} rows={3} value={notatka} onChange={(e) => setNotatka(e.target.value)} description="Okaz, materiały, czas, co było trudne." />
-        <Button onClick={dodaj} disabled={!plik || zapisuje}>
-          {zapisuje ? 'Zapisuję…' : 'Dodaj do galerii'}
-        </Button>
-      </section>
-
       <section aria-labelledby="galeria">
-        <h2 id="galeria" className="sekcja__tytul">Galeria</h2>
-        <GdzieSaPrace prace={prace ?? []} />
+        <h2 id="galeria" className="visually-hidden">
+          Galeria
+        </h2>
+        <div className="moje-prace__pasek">
+          <GdzieSaPrace prace={prace ?? []} />
+          <Button onClick={() => setDodaje(true)}>Dodaj pracę</Button>
+        </div>
         {prace === null ? (
           <StateBlock state="loading" title="Wczytywanie prac" />
         ) : prace.length === 0 ? (
@@ -209,6 +201,49 @@ export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent:
           </ul>
         )}
       </section>
+
+      <Dialog
+        open={dodaje}
+        onClose={() => setDodaje(false)}
+        title="Dodaj pracę"
+        size="lg"
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setDodaje(false)}>
+              Anuluj
+            </Button>
+            <Button onClick={dodaj} disabled={!plik || zapisuje}>
+              {zapisuje ? 'Zapisuję…' : 'Dodaj do galerii'}
+            </Button>
+          </>
+        }
+      >
+        <div className="dodaj-prace">
+          <div className="dodaj-prace__zdjecie">
+            <FileDropzone
+              prompt={plik ? 'Zmień zdjęcie' : 'Upuść zdjęcie tutaj albo wybierz z urządzenia'}
+              label="Zdjęcie pracy"
+              description="Z góry, w dziennym świetle. Zmniejszamy je do 1600 px i usuwamy dane GPS."
+              accept="image/*"
+              error={blad || undefined}
+              onFiles={(f) => {
+                setBlad('');
+                setPlik(f[0] ?? null);
+              }}
+            />
+            {plik && (
+              <p className="dodaj-prace__plik" role="status">
+                Wybrane: {plik.name}
+              </p>
+            )}
+          </div>
+          <div className="dodaj-prace__pola">
+            <Select label="Moduł" options={[{ value: '', label: 'Poza kursem' }, ...moduly]} value={modul} onChange={(e) => setModul(e.target.value)} />
+            <Input label="Tytuł" maxLength={300} value={tytul} onChange={(e) => setTytul(e.target.value)} placeholder="np. Liść klonu, grafit" />
+            <Textarea label="Notatka" maxLength={10000} rows={2} value={notatka} onChange={(e) => setNotatka(e.target.value)} description="Okaz, materiały, czas, co było trudne." />
+          </div>
+        </div>
+      </Dialog>
 
       {prace !== null && <KopiaPrac ile={prace.length} />}
     </>

@@ -7,7 +7,9 @@ import { usePostep } from '@/lib/postep';
 import { usePrace } from '@/lib/prace';
 import { nazwaRosliny } from '@/lib/rosliny';
 import { Badge, Progress, StateBlock } from './ds';
+import { Pieczec } from './Pieczec';
 import { Roslina } from './Roslina';
+import { RysunekWyroznienia } from './RysunekWyroznienia';
 
 export function ZielnikView({ moduly, asystent }: { moduly: (ModulGry & { gotowy: boolean })[]; asystent: boolean }) {
   const { postep } = usePostep();
@@ -17,6 +19,7 @@ export function ZielnikView({ moduly, asystent }: { moduly: (ModulGry & { gotowy
   const stan = stanModulow(moduly, postep, prace);
   const dzis = dzisiaj();
   const tygodnie = seria(prace.map((p) => p.data), dzis);
+  const lista = wyroznienia({ moduly, postep, prace, dzis, asystent });
   const lekcje = Object.keys(postep).length;
   const wszystkie = moduly.reduce((s, m) => s + m.lekcje.length, 0);
 
@@ -56,8 +59,14 @@ export function ZielnikView({ moduly, asystent }: { moduly: (ModulGry & { gotowy
                   </span>
                 )}
               </p>
-              {s.roslina && (
-                <Badge tone={s.odznaka ? 'success' : 'neutral'}>{s.odznaka ? `Odznaka: ${m.odznaka}` : 'Brakuje pracy modułu'}</Badge>
+              {m.gotowy && (
+                <div className="arkusz__odznaka">
+                  <Pieczec znak={m.id} zdobyta={s.odznaka} />
+                  <p>
+                    <span>Odznaka: {m.odznaka}</span>
+                    {s.odznaka ? <Badge tone="success">Zdobyta</Badge> : s.roslina && <Link href="/moje-prace">Dodaj rysunek, żeby ją zdobyć</Link>}
+                  </p>
+                </div>
               )}
             </li>
           );
@@ -65,15 +74,16 @@ export function ZielnikView({ moduly, asystent }: { moduly: (ModulGry & { gotowy
       </ul>
 
       <h2 className="sekcja__tytul">Wyróżnienia</h2>
+      <p className="wyroznienia__licznik">
+        Zdobyte: {lista.filter((w) => w.zdobyte).length} z {lista.length}
+      </p>
       <ul className="wyroznienia">
-        {wyroznienia(postep, prace, dzis, asystent).map((w) => (
+        {lista.map((w) => (
           <li key={w.id} data-zdobyte={w.zdobyte ? '' : undefined}>
-            <span className="wyroznienia__znak" aria-hidden="true">{w.zdobyte ? '★' : '☆'}</span>
+            <RysunekWyroznienia id={w.id} zdobyte={w.zdobyte} />
             <span className="wyroznienia__nazwa">{w.nazwa}</span>
-            <span className="wyroznienia__opis">
-              {w.opis}
-              <span className="visually-hidden">{w.zdobyte ? ' Zdobyte.' : ' Jeszcze nie.'}</span>
-            </span>
+            <span className="wyroznienia__opis">{w.opis}</span>
+            <span className="wyroznienia__stan">{w.zdobyte ? 'Zdobyte' : w.cel > 1 ? `${w.ile} z ${w.cel}` : 'Jeszcze nie'}</span>
           </li>
         ))}
       </ul>

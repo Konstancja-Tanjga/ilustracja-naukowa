@@ -1241,6 +1241,9 @@ li {
 }
 .arkusz {
   display: grid;
+  /* picture, label and badge line up along a row of sheets */
+  grid-row: span 3;
+  grid-template-rows: subgrid;
   justify-items: center;
   gap: var(--bh-gap-snug);
   padding: var(--bh-padding-section) var(--bh-gap-normal);
@@ -1276,38 +1279,91 @@ li {
 .arkusz__stan {
   color: var(--bh-text-muted);
 }
+.arkusz__odznaka {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--bh-gap-tight);
+  width: 100%;
+  padding-top: var(--bh-gap-normal);
+  border-top: 1px solid var(--in-linia);
+  font-size: var(--bh-text-size-caption);
+  text-wrap: balance;
+}
+.arkusz__odznaka p {
+  display: grid;
+  justify-items: center;
+  gap: var(--bh-gap-tight);
+  margin: 0;
+}
+.arkusz__odznaka a {
+  color: var(--bh-text-link);
+}
+.pieczec {
+  width: 3.5rem;
+  fill: none;
+  stroke: var(--in-olowek);
+  stroke-width: 1.2;
+}
+.pieczec text {
+  fill: var(--bh-text-muted);
+  stroke: none;
+  font-family: var(--in-font-display);
+  font-size: 19px;
+}
+.pieczec[data-zdobyta] {
+  stroke: var(--in-papier);
+}
+.pieczec[data-zdobyta] path {
+  fill: var(--in-zloto);
+}
+.pieczec[data-zdobyta] text {
+  fill: var(--in-papier);
+}
+.wyroznienia__licznik {
+  margin: 0 0 var(--bh-gap-loose);
+  color: var(--bh-text-secondary);
+}
 .wyroznienia {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-  gap: var(--bh-gap-normal);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--bh-gap-loose);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .wyroznienia li {
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
-  column-gap: var(--bh-gap-normal);
-  padding: var(--bh-gap-normal) var(--bh-padding-inline);
-  border: 1px solid var(--in-linia);
-  border-radius: var(--bh-radius-surface);
-  color: var(--bh-text-muted);
+  grid-template-rows: auto auto 1fr auto;
+  justify-items: center;
+  gap: var(--bh-gap-tight);
+  padding: var(--bh-padding-section) var(--bh-gap-normal);
+  border: 1px dashed var(--in-linia);
+  border-radius: 4px;
+  text-align: center;
 }
 .wyroznienia li[data-zdobyte] {
-  border-color: var(--in-zloto);
-  color: var(--bh-text-primary);
-  background: var(--bh-surface-raised);
+  border: 1px solid transparent;
+  background: var(--in-papier);
+  box-shadow: var(--bh-elevation-raised);
 }
-.wyroznienia__znak {
-  grid-row: span 2;
-  color: var(--in-zloto);
-  font-size: 1.5rem;
-  line-height: 1;
+.wyroznienie__rysunek {
+  width: 100%;
+  max-width: 11rem;
+  height: auto;
+  margin-bottom: var(--bh-gap-snug);
 }
 .wyroznienia__nazwa {
+  font-family: var(--in-font-display);
+  font-size: var(--bh-text-size-body);
   font-weight: var(--bh-text-weight-heading);
 }
 .wyroznienia__opis {
+  font-size: var(--bh-text-size-caption);
+  text-wrap: balance;
+}
+.wyroznienia__stan {
+  color: var(--bh-text-muted);
   font-size: var(--bh-text-size-caption);
 }
 

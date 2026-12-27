@@ -7,8 +7,10 @@
  *   "Moje prace": reading is not enough, the drawing counts.
  * - A streak is the number of weeks in a row, up to this week or the last,
  *   with at least one work added.
+ * - Twelve achievements, each a count (`ile` of `cel`) and a picture of its own
+ *   (RysunekWyroznienia.tsx). The assistant's makes a thirteenth while it is on.
  */
-export type ModulGry = { slug: string; id: string; tytul: string; roslina: string; odznaka: string; lekcje: string[] };
+export type ModulGry = { slug: string; id: string; sciezka: string; tytul: string; roslina: string; odznaka: string; lekcje: string[] };
 export type PracaGry = { modul: string; data: string; ocena?: unknown };
 
 export type StanModulu = {
@@ -20,7 +22,23 @@ export type StanModulu = {
   prace: number;
 };
 
-export type Wyroznienie = { id: string; nazwa: string; opis: string; zdobyte: boolean };
+export type IdWyroznienia =
+  | 'pierwsza-lekcja'
+  | 'dziesiec-lekcji'
+  | 'piecdziesiat-lekcji'
+  | 'pierwszy-modul'
+  | 'sciezka-a'
+  | 'sciezka-b'
+  | 'pierwsza-praca'
+  | 'dziesiec-prac'
+  | 'piec-technik'
+  | 'piec-odznak'
+  | 'seria-4'
+  | 'seria-12'
+  | 'pierwsza-korekta';
+
+/** `ile` never exceeds `cel`; the achievement is earned when they meet. */
+export type Wyroznienie = { id: IdWyroznienia; nazwa: string; opis: string; ile: number; cel: number; zdobyte: boolean };
 
 /** Monday of the ISO week of a local date YYYY-MM-DD, as YYYY-MM-DD. */
 export function poniedzialek(data: string) {
@@ -60,15 +78,49 @@ export function stanModulow(moduly: ModulGry[], postep: Record<string, string>, 
 }
 
 /** `asystent`: whether the assistant is on; while it is off, its achievement shows only if already earned. */
-export function wyroznienia(postep: Record<string, string>, prace: PracaGry[], dzis: string, asystent = true): Wyroznienie[] {
+export function wyroznienia({
+  moduly,
+  postep,
+  prace,
+  dzis,
+  asystent,
+}: {
+  moduly: ModulGry[];
+  postep: Record<string, string>;
+  prace: PracaGry[];
+  dzis: string;
+  asystent: boolean;
+}): Wyroznienie[] {
   const lekcje = Object.keys(postep).length;
   const s = seria(prace.map((p) => p.data), dzis);
+  const stan = stanModulow(moduly, postep, prace);
+  const rosliny = stan.filter((m) => m.roslina).length;
+  // a path counts the modules that have lessons
+  const sciezka = (id: string): [number, number] => {
+    const jej = stan.filter((m, i) => moduly[i].sciezka === id && m.wszystkie > 0);
+    return [jej.filter((m) => m.roslina).length, jej.length];
+  };
+  const w = (id: IdWyroznienia, nazwa: string, opis: string, ile: number, cel: number): Wyroznienie => ({
+    id,
+    nazwa,
+    opis,
+    ile: Math.min(ile, cel),
+    cel,
+    zdobyte: cel > 0 && ile >= cel,
+  });
   return [
-    { id: 'pierwsza-lekcja', nazwa: 'Pierwsza lekcja', opis: 'Ukończ pierwszą lekcję.', zdobyte: lekcje >= 1 },
-    { id: 'dziesiec-lekcji', nazwa: 'Dziesięć lekcji', opis: 'Ukończ dziesięć lekcji.', zdobyte: lekcje >= 10 },
-    { id: 'pierwsza-praca', nazwa: 'Pierwsza praca', opis: 'Dodaj zdjęcie pierwszej pracy.', zdobyte: prace.length >= 1 },
-    { id: 'pierwsza-korekta', nazwa: 'Pierwsza korekta', opis: 'Poproś asystenta o ocenę pracy.', zdobyte: prace.some((p) => p.ocena) },
-    { id: 'seria-4', nazwa: 'Cztery tygodnie', opis: 'Dodawaj pracę co tydzień przez cztery tygodnie z rzędu.', zdobyte: s >= 4 },
-    { id: 'seria-12', nazwa: 'Kwartał przy desce', opis: 'Dodawaj pracę co tydzień przez dwanaście tygodni z rzędu.', zdobyte: s >= 12 },
-  ].filter((w) => asystent || w.id !== 'pierwsza-korekta' || w.zdobyte);
+    w('pierwsza-lekcja', 'Pierwsza lekcja', 'Ukończ pierwszą lekcję.', lekcje, 1),
+    w('dziesiec-lekcji', 'Dziesięć lekcji', 'Ukończ dziesięć lekcji.', lekcje, 10),
+    w('piecdziesiat-lekcji', 'Pięćdziesiąt lekcji', 'Ukończ pięćdziesiąt lekcji.', lekcje, 50),
+    w('pierwszy-modul', 'Pierwszy okaz', 'Ukończ cały moduł, a w zielniku zakwitnie jego roślina.', rosliny, 1),
+    w('sciezka-a', 'Pełny warsztat', 'Ukończ wszystkie moduły ścieżki A.', ...sciezka('A')),
+    w('sciezka-b', 'Oko przyrodniczki', 'Ukończ wszystkie moduły ścieżki B.', ...sciezka('B')),
+    w('pierwsza-praca', 'Pierwsza praca', 'Dodaj zdjęcie pierwszej pracy.', prace.length, 1),
+    w('dziesiec-prac', 'Pełna teczka', 'Dodaj dziesięć prac.', prace.length, 10),
+    w('piec-technik', 'Bogata paleta', 'Dodaj prace z pięciu różnych modułów.', stan.filter((m) => m.prace > 0).length, 5),
+    w('piec-odznak', 'Kolekcja odznak', 'Zdobądź odznaki pięciu modułów.', stan.filter((m) => m.odznaka).length, 5),
+    w('seria-4', 'Cztery tygodnie', 'Dodawaj pracę co tydzień przez cztery tygodnie z rzędu.', s, 4),
+    w('seria-12', 'Kwartał przy desce', 'Dodawaj pracę co tydzień przez dwanaście tygodni z rzędu.', s, 12),
+    w('pierwsza-korekta', 'Pierwsza korekta', 'Poproś asystenta o ocenę pracy.', prace.filter((p) => p.ocena).length, 1),
+  ].filter((x) => asystent || x.id !== 'pierwsza-korekta' || x.zdobyte);
 }

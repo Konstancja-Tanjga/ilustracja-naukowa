@@ -32,6 +32,7 @@ import { LuskiNaWalcu, RuchJaszczurki, WilgotnaSkora } from './InteraktywneGady'
 import { schematyGady } from './SchematyGady';
 import { CzasSzkicu, LiniaturaNapisu, PodzialkaMapy, StronaSzkicownika } from './InteraktywneSzkicownik';
 import { schematySzkicownik } from './SchematySzkicownik';
+import { schematyCwiczenia } from './SchematyCwiczenia';
 import { Strzalka, Tekst } from './rysunek';
 
 /**
@@ -488,6 +489,7 @@ function LiscZlozony() {
 }
 
 export const schematy: Record<string, { rysunek: () => ReactNode; podpis: string }> = {
+  ...schematyCwiczenia,
   ...schematyGrafit,
   ...schematyTusz,
   ...schematyKolor,

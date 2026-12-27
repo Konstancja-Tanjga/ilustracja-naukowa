@@ -35,6 +35,9 @@ Albrecht Dürer, „Wielki kawałek darni” (1503): zobacz w galerii mistrzów
 
 ## Ćwiczenie na start
 
+<schemat data-id="przyklad-pierwszy-lisc">
+</schemat>
+
 <zadanie data-czas="15 min">
 
 Weź jeden liść i narysuj go tak, jak umiesz, bez żadnych wskazówek. Podpisz datę. Schowaj rysunek: wrócisz do niego na końcu modułu, żeby zobaczyć, ile się zmieniło.

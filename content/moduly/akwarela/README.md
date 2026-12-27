@@ -7,7 +7,7 @@
 <schemat data-id="laserunek-lisc">
 </schemat>
 
-**Materiały:** sześć farb z modułu A4, pędzle okrągłe nr 2, 6 i 10, papier akwarelowy 300 g z bawełny, taśma papierowa, dwa słoiki wody, ręcznik papierowy, ołówek 2H, gumka chlebowa, świeży liść i kwiat maku albo innej rośliny z cienkimi płatkami.
+**Materiały:** sześć farb z modułu A4, pędzle okrągłe nr 2, 6 i 10, papier akwarelowy z bawełny, co najmniej 300 g/m², drobnoziarnisty (cold press), taśma papierowa, dwa słoiki wody, ręcznik papierowy, ołówek 2H, gumka chlebowa, świeży liść i kwiat maku albo innej rośliny z cienkimi płatkami.
 
 **Czas:** około 2 tygodni, 6–8 godzin tygodniowo.
 

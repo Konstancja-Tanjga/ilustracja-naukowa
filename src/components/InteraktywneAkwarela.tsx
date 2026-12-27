@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { ETAPY, laserunek, rozlanie } from '@/lib/akwarela';
 import { PALETA, walor } from '@/lib/kolor';
 import { SegmentedControl, Slider } from './ds';
-import { Tekst } from './rysunek';
+import { PodpisBoczny, Tekst } from './rysunek';
 import { FiltrAkwareli } from './SchematyAkwarela';
 
 /**
@@ -94,12 +94,7 @@ export function MokreNaMokrym() {
           <circle cx={210} cy={130} r={promien} fill={kolor} />
         </g>
         {r.blask && <circle cx={210} cy={130} r={promien - 4} fill="none" stroke={laserunek([{ kolor: '#c41a68', woda: 0.2 }])} strokeWidth={3} opacity={0.7} filter="url(#sch-akw-kropla)" />}
-        <Tekst x={418} y={110} kotwica="start" klasa="sch__tekst--duzy">
-          {opis.nazwa}
-        </Tekst>
-        <Tekst x={418} y={138} kotwica="start">
-          {opis.opis}
-        </Tekst>
+        <PodpisBoczny x={418} y={106} tytul={opis.nazwa} opis={[opis.opis]} />
       </svg>
       <div className="interaktywny__sterowanie">
         <Slider

@@ -126,7 +126,10 @@ export function SkalaRysunku() {
           {pow === 1 ? 'naturalna wielkość' : pow > 1 ? `${String(pow).replace('.', ',')} razy większy` : `${String(1 / pow).replace('.', ',')} razy mniejszy`}
         </Tekst>
         <Tekst x={460} y={140} kotwica="start" klasa="sch__tekst--akcent">
-          podziałka rośnie razem z rysunkiem
+          podziałka rośnie
+        </Tekst>
+        <Tekst x={460} y={160} kotwica="start" klasa="sch__tekst--akcent">
+          razem z rysunkiem
         </Tekst>
       </svg>
       <div className="interaktywny__sterowanie">

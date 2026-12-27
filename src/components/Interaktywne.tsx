@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { blaszka, dab, nerwy } from '@/lib/geometria';
 import { nazwaKsztaltu, opisProporcji } from '@/lib/ksztalty';
 import { SegmentedControl, Slider } from './ds';
-import { Strzalka, Tekst } from './rysunek';
+import { PodpisBoczny, Strzalka, Tekst } from './rysunek';
 
 /** Two sliders shape a leaf blade; its botanical name and proportions follow. */
 export function KsztaltLiscia() {
@@ -23,16 +23,7 @@ export function KsztaltLiscia() {
         <path d={nerwy(x, y, dl, szer, poz, 7)} className="sch__cienka" />
         <path d={`M${x - szer - 30},${yw} L${x + szer + 30},${yw}`} className="sch__pomoc" />
         <path d={`M${x - szer},${yw + 10} L${x - szer},${yw - 10} M${x + szer},${yw + 10} L${x + szer},${yw - 10}`} className="sch__pomoc sch__pomoc--ciagla" />
-        <Tekst x={400} y={130} kotwica="start" klasa="sch__tekst--duzy">
-          {nazwaKsztaltu(poz, proporcja)}
-        </Tekst>
-        {opisProporcji(poz, proporcja)
-          .split(', ')
-          .map((linia, i) => (
-            <Tekst key={linia} x={400} y={162 + i * 20} kotwica="start">
-              {linia}
-            </Tekst>
-          ))}
+        <PodpisBoczny x={400} y={110} tytul={nazwaKsztaltu(poz, proporcja)} opis={opisProporcji(poz, proporcja).split(', ')} />
         <Strzalka x1={396} y1={190} x2={x + szer + 34} y2={yw} />
       </svg>
       <div className="interaktywny__sterowanie">

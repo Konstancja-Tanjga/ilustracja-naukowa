@@ -22,6 +22,9 @@ Naprzeciw siebie leżą barwy dopełniające. Obok siebie analogiczne, które za
 
 Zielone liście i czerwone owoce, fioletowe kwiaty i żółte pręciki: przyroda sama używa par z koła.
 
+<schemat data-id="przyklad-kolo">
+</schemat>
+
 <zadanie data-czas="30 min">
 
 Narysuj cyrklem koło i podziel je na dwanaście pól. Wpisz ołówkiem nazwy barw w kolejności z rysunku. Farbę położysz w lekcji 3.

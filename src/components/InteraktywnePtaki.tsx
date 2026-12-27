@@ -115,11 +115,11 @@ export function SkrzydloRozklad() {
           otwarcie={otwarcie / 100}
           wyroznij={grupa === "wszystkie" ? undefined : grupa}
         />
-        <Tekst x={565} y={70} klasa="sch__tekst--duzy">
+        <Tekst x={558} y={70} klasa="sch__tekst--duzy">
           {otwarcie < 20 ? "złożone" : otwarcie > 80 ? "rozłożone" : "w ruchu"}
         </Tekst>
         {OPIS_GRUPY[grupa].split(", ").map((c, i) => (
-          <Tekst key={c} x={565} y={98 + i * 20}>
+          <Tekst key={c} x={558} y={98 + i * 20}>
             {c}
           </Tekst>
         ))}

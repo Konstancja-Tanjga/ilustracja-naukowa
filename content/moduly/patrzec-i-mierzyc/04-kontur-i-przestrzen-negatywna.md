@@ -25,7 +25,7 @@ U Beslera kształt i bryłę niesie sama linia, grubsza po stronie cienia.
 
 Prowadź lekką linię i dociskaj ją dopiero tam, gdzie jesteś pewna kształtu.
 
-<karuzela data-tytul="Sama linia u mistrzów" data-id="besler-irysy besler-narcyzy besler-paciorecznik fitch-victoria haeckel-stephoidea seba-tab-72">
+<karuzela data-tytul="Sama linia u mistrzów" data-id="besler-irysy besler-narcyzy besler-paciorecznik haeckel-stephoidea seba-tab-72">
 </karuzela>
 
 ## Liście złożone

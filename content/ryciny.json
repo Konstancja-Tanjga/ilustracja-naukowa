@@ -449,6 +449,20 @@
       "wys": 2738
     },
     {
+      "id": "fitch-victoria",
+      "mistrz": "hooker",
+      "podpis": "Wiktoria królewska, rozwinięty kwiat",
+      "alt": "Barwna litografia: ogromny biały kwiat wiktorii królewskiej na wodzie, z żółtoczerwonym środkiem, obok kolczaste pąki i wielkie liście z podniesionym brzegiem",
+      "autor": "Walter Hood Fitch",
+      "dzielo": "Victoria Regia (W. J. Hooker), plansza 3",
+      "rok": "1851",
+      "licencja": "Public domain",
+      "strona": "https://commons.wikimedia.org/wiki/File:Victoria_Regia._(Expanded_flower)_(1851).jpeg",
+      "miniatura": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Victoria_Regia._%28Expanded_flower%29_%281851%29.jpeg/960px-Victoria_Regia._%28Expanded_flower%29_%281851%29.jpeg",
+      "szer": 5955,
+      "wys": 4307
+    },
+    {
       "id": "fitch-rozanecznik-edgewortha",
       "mistrz": "hooker",
       "podpis": "Różanecznik Rhododendron edgeworthii",
@@ -531,20 +545,6 @@
       "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Delesseria_lyallii_Hook.f._%26_Harv._%28Botany_of_Antarctic_-_Plate_CLXXVI%29.jpg/960px-Delesseria_lyallii_Hook.f._%26_Harv._%28Botany_of_Antarctic_-_Plate_CLXXVI%29.jpg",
       "szer": 2518,
       "wys": 3082
-    },
-    {
-      "id": "fitch-victoria",
-      "mistrz": "hooker",
-      "podpis": "Wiktoria królewska, strona tytułowa",
-      "alt": "Litografia: ogromny liść i kwiat wiktorii królewskiej na wodzie",
-      "autor": "Walter Hood Fitch",
-      "dzielo": "Victoria Regia (W. J. Hooker)",
-      "rok": "1851",
-      "licencja": "Public domain",
-      "strona": "https://commons.wikimedia.org/wiki/File:Victoria_Regia_(1851,_title_page).jpeg",
-      "miniatura": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Victoria_Regia_%281851%2C_title_page%29.jpeg",
-      "szer": 542,
-      "wys": 760
     },
     {
       "id": "kohler-sosna",

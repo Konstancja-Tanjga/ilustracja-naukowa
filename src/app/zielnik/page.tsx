@@ -10,13 +10,14 @@ export default function ZielnikPage() {
     <div className="page zielnik">
       <NaglowekStrony
         tytul="Mój zielnik"
-        lead="Każdy zaliczony moduł dodaje roślinę. Odznaka techniki wymaga jeszcze pracy z tego modułu w Moich pracach."
+        lead="Ukończ wszystkie lekcje modułu, a zakwitnie jego roślina. Dodaj w Moich pracach swój rysunek z tego modułu, a zdobędziesz też odznakę."
       />
       <ZielnikView
         asystent={asystentWlaczony}
         moduly={moduly.map((m) => ({
           slug: m.slug,
           id: m.id,
+          sciezka: m.sciezka,
           tytul: m.tytul,
           roslina: m.roslina,
           odznaka: m.odznaka,

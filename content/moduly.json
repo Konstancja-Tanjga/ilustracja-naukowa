@@ -136,7 +136,14 @@
       "krotko": "Archetyp gatunku, okaz główny i detale.",
       "praca": "Pełna plansza jednego gatunku.",
       "roslina": "naparstnica", "odznaka": "Botaniczka", "patron": "bauer",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-archetyp", "tytul": "Archetyp gatunku" },
+        { "slug": "02-okaz-glowny", "tytul": "Okaz główny" },
+        { "slug": "03-detale", "tytul": "Detale" },
+        { "slug": "04-budowa-planszy", "tytul": "Budowa planszy" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: pełna plansza jednego gatunku" }
+      ]
     },
     {
       "id": "B3", "sciezka": "B", "slug": "flora-i-fauna-morza", "tytul": "Flora i fauna morza",

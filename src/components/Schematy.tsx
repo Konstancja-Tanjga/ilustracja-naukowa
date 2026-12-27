@@ -17,6 +17,8 @@ import { RozdzielczoscSkanu, SkalaRysunku, UkladPlanszy } from './InteraktywnePl
 import { schematyPlansza } from './SchematyPlansza';
 import { CzesciKwiatu, DiagramyKwiatowe, ObrotKwiatu } from './InteraktywneMorfologia';
 import { schematyMorfologia } from './SchematyMorfologia';
+import { Archetyp, NaArkusz } from './InteraktywneGatunek';
+import { schematyGatunek } from './SchematyGatunek';
 import { Strzalka, Tekst } from './rysunek';
 
 /**
@@ -481,6 +483,9 @@ export const schematy: Record<string, { rysunek: () => ReactNode; podpis: string
   ...schematyTekstury,
   ...schematyPlansza,
   ...schematyMorfologia,
+  ...schematyGatunek,
+  archetyp: { rysunek: Archetyp, podpis: 'Dodawaj okazy: archetyp przestaje skakać i ustala się.' },
+  'na-arkusz': { rysunek: NaArkusz, podpis: 'Wysoka roślina na polu 45 cm: zmniejsz ją albo złam łodygę.' },
   'czesci-kwiatu': { rysunek: CzesciKwiatu, podpis: 'Wybierz część kwiatu: reszta przekroju zbladnie.' },
   'diagramy-kwiatowe': { rysunek: DiagramyKwiatowe, podpis: 'Diagram kwiatowy to kwiat przecięty w poprzek i policzony okółek po okółku.' },
   'obrot-kwiatu': { rysunek: ObrotKwiatu, podpis: 'Pochyl i obróć kwiat: każdy widok pokazuje coś innego.' },

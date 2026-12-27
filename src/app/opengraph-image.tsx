@@ -9,9 +9,23 @@ import { AUTORKA, NAZWA } from '@/lib/marka';
  * plants, drawn by the same code as the herbarium. Drawn once, at build.
  */
 
-export const alt = `Arkusz zielnika: szkic ołówkiem, a obok namalowane chaber i mak. ${NAZWA}, kurs ilustracji naukowej, autorka: ${AUTORKA}.`;
-export const size = { width: 1200, height: 630 };
-export const contentType = 'image/png';
+const size = { width: 1200, height: 630 };
+
+/**
+ * The card's address ends with its version. LinkedIn kept showing a blurred
+ * thumbnail of the first one although the file was sharp; a new `id` gives
+ * the card a new address, so previews have to fetch it again.
+ */
+export function generateImageMetadata() {
+  return [
+    {
+      id: 'karta-2',
+      alt: `Arkusz zielnika: szkic ołówkiem, a obok namalowane chaber i mak. ${NAZWA}, kurs ilustracji naukowej, autorka: ${AUTORKA}.`,
+      size,
+      contentType: 'image/png',
+    },
+  ];
+}
 
 const RODZAJ = 'Kurs ilustracji naukowej';
 const PODTYTUL = 'Rysunek i malarstwo przyrody, od\u00a0szkicu do\u00a0planszy';

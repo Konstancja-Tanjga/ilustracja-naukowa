@@ -12,14 +12,14 @@ Strona to kilka bloków: nagłówek, główny szkic, detal, notatki i mapka. Ka�
 <schemat data-id="strona-szkicownika">
 </schemat>
 
-Bloki układasz jak tekst: od lewej do prawej i od góry do dołu. Główny szkic jest największy, detal stoi przy nim, a notatki wypełniają resztę miejsca.
+Każda strona ma tę samą siatkę: nagłówek na górze, główny szkic po lewej, kolumna detali i kolorów po prawej, notatki na dole. Dzięki temu cały szkicownik wygląda spójnie.
 
-<karuzela data-tytul="Rysowane z natury" data-id="durer-darn durer-zajac north-dzbanecznik north-kaktus north-mangostan audubon-sokol-wedrowny">
+<karuzela data-tytul="Kilka widoków na jednej stronie" data-id="ehret-ixia merian-ananas kohler-nerecznica sowerby-deren bauer-banksja besler-irysy">
 </karuzela>
 
 <zadanie data-czas="45 min">
 
-Zrób jedną stronę z jednego spaceru: nagłówek z datą, miejscem i pogodą, główny szkic, detal w kółku i trzy linijki notatek. Zostaw jeden blok pusty i uzupełnij go następnego dnia.
+Zrób jedną stronę z jednego spaceru: nagłówek z datą, miejscem i pogodą, główny szkic, detal w kółku i trzy linijki notatek. Narysuj siatkę ołówkiem, zanim zaczniesz.
 
 </zadanie>
 
@@ -34,8 +34,8 @@ Zrób jedną stronę z jednego spaceru: nagłówek z datą, miejscem i pogodą, 
 
 1. Co jest na każdej stronie?
    a) **Nagłówek z datą, miejscem i pogodą** b) Mapka c) Pasek kolorów
-2. Jak układasz bloki?
-   a) Losowo b) **Jak tekst: od lewej do prawej, od góry do dołu** c) Od dołu
+2. Gdzie stoją notatki?
+   a) Gdzie zostało miejsce b) **Na dole strony, przez całą szerokość** c) W kółku obok szkicu
 3. Który blok jest największy?
    a) Notatki b) **Główny szkic** c) Nagłówek
 4. Gdzie stawiasz detal?

@@ -45,7 +45,7 @@ export function CzasSzkicu() {
   );
 }
 
-/** Switch blocks on and off: the page lays itself out again in reading order. */
+/** Switch blocks on and off: the page fills its grid again, edge to edge. */
 export function StronaSzkicownika() {
   const [wl, setWl] = useState({ szkic: true, detal: true, notatki: true, mapka: false, pasek: false });
   const bloki = ['naglowek', ...(['szkic', 'detal', 'notatki', 'mapka', 'pasek'] as const).filter((b) => wl[b])];

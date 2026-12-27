@@ -1,8 +1,10 @@
-import type { ReactNode } from 'react';
+import { useId, type CSSProperties, type ReactNode } from 'react';
 import { GRZYBY } from '@/lib/grzyby';
 import { GATUNKI, uklad } from '@/lib/ptaki';
 import { etapySzkicu, liniatura, podzialka, rozlozStrone, type Blok, type Tempo } from '@/lib/szkicownik';
+import { archetyp, okazy } from '@/lib/gatunek';
 import { Jaszczurka } from './SchematyGady';
+import { Naparstnica } from './SchematyGatunek';
 import { Grzyb } from './SchematyGrzyby';
 import { Ptak } from './SchematyPtaki';
 import { Tekst } from './rysunek';
@@ -75,57 +77,154 @@ function TrzyTempa() {
 }
 
 export const BLOKI: Record<string, Blok & { nazwa: string }> = {
-  naglowek: { id: 'naglowek', w: 0, h: 34, nazwa: 'nagłówek: data, miejsce, pogoda' },
-  szkic: { id: 'szkic', w: 170, h: 190, nazwa: 'główny szkic' },
-  detal: { id: 'detal', w: 92, h: 70, nazwa: 'detal w powiększeniu' },
-  notatki: { id: 'notatki', w: 130, h: 96, nazwa: 'notatki' },
-  mapka: { id: 'mapka', w: 140, h: 82, nazwa: 'mapka' },
-  pasek: { id: 'pasek', w: 122, h: 66, nazwa: 'pasek kolorów' },
+  naglowek: { id: 'naglowek', rola: 'naglowek', h: 36, nazwa: 'nagłówek' },
+  szkic: { id: 'szkic', rola: 'glowny', nazwa: 'główny szkic' },
+  mapka: { id: 'mapka', rola: 'glowny', nazwa: 'mapka' },
+  detal: { id: 'detal', rola: 'boczny', nazwa: 'detal' },
+  pasek: { id: 'pasek', rola: 'boczny', nazwa: 'kolory' },
+  notatki: { id: 'notatki', rola: 'stopka', h: 64, nazwa: 'notatki' },
 };
 
-/** One sketchbook page from the blocks given, laid out in reading order. */
-export function Strona({ x, y, szer, wys, bloki, etykiety = true }: { x: number; y: number; szer: number; wys: number; bloki: string[]; etykiety?: boolean }) {
+type Ramka = { x: number; y: number; w: number; h: number };
+
+/** What a page is about: its subject drawn in its own frame, the detail to enlarge, the header, notes and colours. */
+export const TEMATY = {
+  pustulka: {
+    bbox: [-90, -77, 190, 199],
+    fokus: [26, -52, 52],
+    rysuj: () => <SzkicNaCzas x={0} y={0} L={100} tempo={600} />,
+    naglowek: ['27 XII, Puszcza Kampinoska', '−2°C, mgła, bezwietrznie, 9:30–11:00'],
+    notatki: ['♂, poluje z drutu, zawisa', 'ogon szary z czarnym pasem'],
+    kolory: ['#a35a2e', '#c9864a', '#8c939c', '#3f2c22', '#e8b52a'],
+  },
+  muchomor: {
+    bbox: [-56, -96, 112, 100],
+    fokus: [0, -70, 44],
+    rysuj: () => (
+      <g>
+        <path d="M-56,1 Q0,-4 56,1" fill="none" stroke="#7f9f5c" strokeWidth={1.4} strokeLinecap="round" />
+        <Grzyb g={GRZYBY.muchomor} x={0} ziemia={0} R={50} grzybnia={false} />
+      </g>
+    ),
+    naglowek: ['3 X, Las Bielański', '12°C, po deszczu, 15:00–16:30'],
+    notatki: ['pod brzozą, grupa 5 owocników', 'kapelusz 11 cm, łatki białe'],
+    kolory: ['#c8321f', '#e8643a', '#f4efe2', '#e9d9a6', '#7f9f5c'],
+  },
+  jaszczurka: {
+    bbox: [-12, -125, 193, 144],
+    fokus: [20, -13, 34],
+    rysuj: () => (
+      <g transform="rotate(-32)">
+        <Jaszczurka x={0} y={0} L={200} fala={0.035} faza={0.9} />
+      </g>
+    ),
+    naglowek: ['14 V, Biebrza, wydma', '22°C, słońce, 11:00–12:00'],
+    notatki: ['wygrzewa się na pniu, ucieka', 'samiec, boki zielonkawe'],
+    kolory: ['#6b5a3a', '#8f7a4c', '#5f7d3a', '#c7b48a', '#2f2a20'],
+  },
+} as const;
+export type Temat = keyof typeof TEMATY;
+
+const nazwa = (m: { id: string; rola: string }) => (m.id === 'szkic' && m.rola === 'boczny' ? 'szkic' : BLOKI[m.id].nazwa);
+
+/** The subject fitted into a frame, centred, with a little air around it. */
+function Wpasuj({ r, temat, zapas = 0.9 }: { r: Ramka; temat: Temat; zapas?: number }) {
+  const t = TEMATY[temat];
+  const [bx, by, bw, bh] = t.bbox;
+  const s = z(Math.min(r.w / bw, r.h / bh) * zapas * 1000) / 1000;
+  const tx = z(r.x + r.w / 2 - (bx + bw / 2) * s);
+  const ty = z(r.y + r.h / 2 - (by + bh / 2) * s);
+  return <g transform={`translate(${tx} ${ty}) scale(${s})`}>{t.rysuj()}</g>;
+}
+
+/** The detail: the part named in the subject's focus, enlarged inside a circle. */
+function Powiekszenie({ r, temat, id }: { r: Ramka; temat: Temat; id: string }) {
+  const t = TEMATY[temat];
+  const [fx, fy, fr] = t.fokus;
+  const R = z(Math.min(r.w, r.h) / 2 - 3);
+  const cx = z(r.x + r.w / 2);
+  const cy = z(r.y + r.h / 2);
+  const s = z((R / fr) * 1000) / 1000;
+  return (
+    <g>
+      <clipPath id={id}>
+        <circle cx={cx} cy={cy} r={R} />
+      </clipPath>
+      <circle cx={cx} cy={cy} r={R} fill="#ffffff" />
+      <g clipPath={`url(#${id})`}>
+        <g transform={`translate(${z(cx - fx * s)} ${z(cy - fy * s)}) scale(${s})`}>{t.rysuj()}</g>
+      </g>
+      <circle cx={cx} cy={cy} r={R} fill="none" stroke="#9c978c" />
+    </g>
+  );
+}
+
+/**
+ * One sketchbook page about one subject, laid out on the page grid: header
+ * on top, the main sketch on the left, details and colours in the column on
+ * the right, notes along the bottom.
+ */
+export function Strona({ x, y, szer, wys, bloki, temat = 'pustulka', etykiety = true }: { x: number; y: number; szer: number; wys: number; bloki: string[]; temat?: Temat; etykiety?: boolean }) {
+  const t = TEMATY[temat];
   const miejsca = rozlozStrone(bloki.map((b) => BLOKI[b]), szer, wys);
+  const id = `pow${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   return (
     <g transform={`translate(${x} ${y})`}>
       <rect width={szer} height={wys} fill={PAPIER} stroke="#9c978c" />
-      {miejsca.map((m) => (
+      {miejsca.map((m, i) => (
         <g key={m.id}>
           {m.id === 'naglowek' && (
             <g>
               <text x={m.x} y={m.y + 16} className="sch__tekst sch__tekst--duzy" style={{ fontSize: 15 }}>
-                27 XII, Puszcza Kampinoska
+                {t.naglowek[0]}
               </text>
               <Tekst x={m.x} y={m.y + 31} kotwica="start">
-                −2°C, mgła, bezwietrznie, 9:30–11:00
+                {t.naglowek[1]}
               </Tekst>
+              <path d={`M${m.x},${m.y + m.h + 4} L${m.x + m.w},${m.y + m.h + 4}`} stroke="#d8cfb8" />
             </g>
           )}
-          {m.id === 'szkic' && <SzkicNaCzas x={m.x + m.w * 0.45} y={m.y + m.h * 0.3} L={m.h * 0.42} tempo={600} />}
-          {m.id === 'detal' && (
+          {m.id === 'szkic' && <Wpasuj r={m} temat={temat} />}
+          {m.id === 'detal' && <Powiekszenie r={m} temat={temat} id={`${id}-${i}`} />}
+          {m.id === 'notatki' && (
             <g>
-              <circle cx={m.x + m.w / 2} cy={m.y + m.h / 2} r={m.h * 0.42} fill="#ffffff" stroke="#9c978c" />
-              <Grzyb g={GRZYBY.muchomor} x={m.x + m.w / 2} ziemia={m.y + m.h * 0.82} R={m.h * 0.28} grzybnia={false} />
+              {[0, 1, 2, 3].map((k) => (
+                <path key={k} d={`M${m.x},${z(m.y + 15 + k * 15)} L${z(m.x + m.w)},${z(m.y + 15 + k * 15)}`} stroke="#e4dcc8" />
+              ))}
+              {t.notatki.map((n, k) => (
+                <text key={n} x={m.x + 2} y={z(m.y + 12 + k * 15)} className="sch__tekst sch__tekst--kursywa" style={{ fontSize: 11 }}>
+                  {n}
+                </text>
+              ))}
             </g>
           )}
-          {m.id === 'notatki' &&
-            [0, 1, 2, 3, 4].map((i) => <path key={i} d={`M${m.x},${m.y + 12 + i * 13} L${z(m.x + m.w * (i === 4 ? 0.55 : 0.95))},${m.y + 12 + i * 13}`} stroke="#b3ab9a" strokeWidth={1.4} strokeLinecap="round" />)}
-          {m.id === 'mapka' && <Mapka x={m.x} y={m.y} szer={m.w} wys={m.h} maly />}
-          {m.id === 'pasek' &&
-            ['#a35a2e', '#c9864a', '#8c939c', '#3f2c22', '#e8b52a'].map((k, i) => (
-              <g key={k}>
-                <rect x={m.x + i * 24} y={m.y + 8} width={20} height={34} fill={k} />
-                <Tekst x={m.x + i * 24 + 10} y={m.y + 58}>
-                  {String(i + 1)}
-                </Tekst>
-              </g>
-            ))}
-          {etykiety && m.id !== 'naglowek' && (
-            <text x={m.x + m.w} y={m.y + m.h + 9} textAnchor="end" className="sch__tekst" style={{ fontSize: 9, fill: '#b8962e' }}>
-              {BLOKI[m.id].nazwa}
-            </text>
+          {m.id === 'mapka' && <Mapka x={m.x} y={m.y} szer={m.w} wys={m.h} maly={m.w < 200} />}
+          {m.id === 'pasek' && (
+            <g>
+              {t.kolory.map((k, j) => {
+                const w = (m.w - 4 * 4) / 5;
+                const h = Math.min(m.h - 16, w * 1.6);
+                const y0 = z(m.y + (m.h - h - 14) / 2);
+                return (
+                  <g key={k}>
+                    <rect x={z(m.x + j * (w + 4))} y={y0} width={z(w)} height={z(h)} fill={k} stroke="#9c978c" strokeWidth={0.5} />
+                    <Tekst x={z(m.x + j * (w + 4) + w / 2)} y={z(y0 + h + 12)}>
+                      {String(j + 1)}
+                    </Tekst>
+                  </g>
+                );
+              })}
+            </g>
           )}
           {etykiety && <rect x={m.x - 3} y={m.y - 3} width={m.w + 6} height={m.h + 6} fill="none" className="sch__pomoc" />}
+          {etykiety && m.id !== 'naglowek' && (
+            <g>
+              <rect x={z(m.x + m.w + 3 - nazwa(m).length * 5.4 - 10)} y={m.y - 3} width={z(nazwa(m).length * 5.4 + 10)} height={13} fill="#b8962e" />
+              <text x={m.x + m.w - 2} y={m.y + 7} textAnchor="end" className="sch__tekst" style={{ fontSize: 9, fill: '#ffffff' }}>
+                {nazwa(m)}
+              </text>
+            </g>
+          )}
         </g>
       ))}
     </g>
@@ -138,8 +237,8 @@ function UkladStrony() {
       <title id="sch-uklad-strony-t">
         Rozkładówka szkicownika: na lewej stronie nagłówek z datą, miejscem i pogodą, duży szkic pustułki, detal w kółku i notatki; na prawej mapka trasy, pasek kolorów i kolejne notatki. Ramki pokazują bloki strony.
       </title>
-      <Strona x={20} y={14} szer={296} wys={352} bloki={['naglowek', 'szkic', 'detal', 'notatki']} />
-      <Strona x={324} y={14} szer={296} wys={352} bloki={['naglowek', 'mapka', 'pasek', 'notatki', 'detal']} />
+      <Strona x={20} y={14} szer={296} wys={352} bloki={['naglowek', 'szkic', 'detal', 'pasek', 'notatki']} />
+      <Strona x={324} y={14} szer={296} wys={352} bloki={['naglowek', 'mapka', 'szkic', 'notatki']} temat="muchomor" />
     </svg>
   );
 }
@@ -265,6 +364,85 @@ function Liternictwo() {
   );
 }
 
+/** Five kinds of lettering, each with its job, and where each one goes on a plate. */
+const RODZAJE: { nazwa: string; do: string; tekst: string; styl: CSSProperties; klasa: string }[] = [
+  { nazwa: 'wersaliki z rozstawem', do: 'tytuł', tekst: 'NAPARSTNICA', klasa: 'sch__litery', styl: { fontSize: 26, letterSpacing: 5 } },
+  { nazwa: 'minuskuła', do: 'nazwa polska', tekst: 'Naparstnica purpurowa', klasa: 'sch__litery', styl: { fontSize: 24 } },
+  { nazwa: 'kursywa', do: 'nazwa łacińska, zawsze', tekst: 'Digitalis purpurea L.', klasa: 'sch__litery sch__litery--kursywa', styl: { fontSize: 24 } },
+  { nazwa: 'małe pismo proste', do: 'etykiety części', tekst: 'płatek · pręcik · słupek', klasa: 'sch__litery', styl: { fontSize: 15, fontFamily: 'var(--in-font-ui)', letterSpacing: 0.5 } },
+  { nazwa: 'cyfry i skróty', do: 'data, wymiar, skala', tekst: '12 VI 2026 · 118 cm · ×4', klasa: 'sch__litery', styl: { fontSize: 15, fontFamily: 'var(--in-font-ui)', fontVariantNumeric: 'tabular-nums' } },
+];
+
+function Znacznik({ x, y, n }: { x: number; y: number; n: number }) {
+  return (
+    <g>
+      <circle cx={x} cy={y} r={8} fill="#b8962e" />
+      <text x={x} y={y + 3.5} textAnchor="middle" style={{ fontSize: 10, fill: '#ffffff', fontFamily: 'var(--in-font-ui)' }}>
+        {String(n)}
+      </text>
+    </g>
+  );
+}
+
+function RodzajeLiternictwa() {
+  const okaz = archetyp(okazy(5));
+  return (
+    <svg viewBox="0 0 640 400" role="img" aria-labelledby="sch-rodzaje-liternictwa-t" className="sch--papier">
+      <title id="sch-rodzaje-liternictwa-t">
+        Pięć rodzajów liternictwa na liniach pomocniczych: wersaliki z rozstawem na tytuł, minuskuła na nazwę polską, kursywa na nazwę łacińską, małe pismo proste na etykiety części i cyfry ze skrótami na datę, wymiar i skalę. Obok plansza naparstnicy z numerami, które pokazują, gdzie idzie każdy z nich.
+      </title>
+      {RODZAJE.map((r, i) => {
+        const y = 28 + i * 74;
+        return (
+          <g key={r.nazwa}>
+            <Znacznik x={38} y={y + 6} n={i + 1} />
+            <text x={56} y={y + 10} className="sch__tekst sch__tekst--akcent">
+              {r.nazwa}
+            </text>
+            <text x={396} y={y + 10} textAnchor="end" className="sch__tekst">
+              {r.do}
+            </text>
+            <path d={`M56,${y + 50} L396,${y + 50}`} stroke="#b8962e" strokeWidth={0.9} />
+            <path d={`M56,${y + 38} L396,${y + 38} M56,${y + 30} L396,${y + 30}`} stroke="#e4dcc8" strokeWidth={0.7} />
+            <text x={56} y={y + 50} className={r.klasa} style={{ ...r.styl, fill: '#2b2420' }}>
+              {r.tekst}
+            </text>
+          </g>
+        );
+      })}
+      {/* the same five on a plate */}
+      <rect x={430} y={14} width={190} height={372} fill={PAPIER} stroke="#9c978c" />
+      <text x={525} y={44} textAnchor="middle" className="sch__litery" style={{ fontSize: 13, letterSpacing: 3, fill: '#2b2420' }}>
+        NAPARSTNICA
+      </text>
+      <Znacznik x={444} y={40} n={1} />
+      <Naparstnica x={510} y={300} wys={230} okaz={okaz} />
+      <path d="M532,132 L584,110 M536,190 L584,172" stroke="#5c574c" strokeWidth={0.6} />
+      <text x={586} y={112} className="sch__tekst" style={{ fontSize: 8 }}>
+        płatek
+      </text>
+      <text x={586} y={175} className="sch__tekst" style={{ fontSize: 8 }}>
+        pręcik
+      </text>
+      <Znacznik x={606} y={140} n={4} />
+      <path d="M444,312 L606,312" stroke="#d8cfb8" />
+      <text x={525} y={330} textAnchor="middle" className="sch__litery" style={{ fontSize: 13, fill: '#2b2420' }}>
+        Naparstnica purpurowa
+      </text>
+      <Znacznik x={444} y={326} n={2} />
+      <text x={525} y={348} textAnchor="middle" className="sch__litery sch__litery--kursywa" style={{ fontSize: 12, fill: '#2b2420' }}>
+        Digitalis purpurea L.
+      </text>
+      <Znacznik x={444} y={344} n={3} />
+      <path d="M492,366 l40,0 M492,362 l0,8 M532,362 l0,8" stroke="#2b2420" strokeWidth={1} fill="none" />
+      <text x={538} y={370} className="sch__tekst" style={{ fontSize: 9 }}>
+        5 cm · 12 VI 2026
+      </text>
+      <Znacznik x={444} y={366} n={5} />
+    </svg>
+  );
+}
+
 function NotatkaTerenowa() {
   const wiersze: [string, string][] = [
     ['data', '27 grudnia 2026, 9:30–11:00'],
@@ -307,28 +485,27 @@ function NotatkaTerenowa() {
 }
 
 function PracaSzkicownik() {
-  const strony: string[][] = [
-    ['naglowek', 'szkic', 'detal', 'notatki'],
-    ['naglowek', 'mapka', 'pasek', 'notatki'],
-    ['naglowek', 'szkic', 'notatki', 'detal'],
-    ['naglowek', 'detal', 'detal', 'szkic'],
-    ['naglowek', 'szkic', 'pasek'],
-    ['naglowek', 'mapka', 'notatki', 'detal'],
-    ['naglowek', 'szkic', 'detal', 'notatki'],
-    ['naglowek', 'detal', 'notatki', 'mapka'],
+  const strony: [Temat, string[]][] = [
+    ['pustulka', ['naglowek', 'szkic', 'detal', 'pasek', 'notatki']],
+    ['pustulka', ['naglowek', 'mapka', 'szkic', 'notatki']],
+    ['muchomor', ['naglowek', 'szkic', 'detal', 'pasek', 'notatki']],
+    ['muchomor', ['naglowek', 'szkic', 'detal', 'notatki']],
+    ['jaszczurka', ['naglowek', 'szkic', 'detal', 'pasek', 'notatki']],
+    ['jaszczurka', ['naglowek', 'szkic', 'detal', 'notatki']],
+    ['muchomor', ['naglowek', 'mapka', 'szkic', 'notatki']],
+    ['pustulka', ['naglowek', 'szkic', 'pasek', 'notatki']],
   ];
   return (
     <svg viewBox="0 0 640 340" role="img" aria-labelledby="sch-praca-szkicownik-t" className="sch--papier">
       <title id="sch-praca-szkicownik-t">
-        Osiem stron szkicownika w dwóch rzędach, każda z nagłówkiem: daty, miejsca i pogody, i z innym układem: szkice, detale w kółkach, notatki, mapka trasy, pasek kolorów i jaszczurka.
+        Osiem stron szkicownika w dwóch rzędach, wszystkie na tej samej siatce: nagłówek z datą, miejscem i pogodą, główny szkic po lewej, detal w kółku i pasek kolorów po prawej, notatki na dole. Strony o pustułce, muchomorze i jaszczurce, dwie z mapką trasy.
       </title>
-      {strony.map((b, i) => {
+      {strony.map(([t, b], i) => {
         const kol = i % 4;
         const rz = Math.floor(i / 4);
         return (
           <g key={i} transform={`translate(${20 + kol * 152} ${12 + rz * 166}) scale(0.47)`}>
-            <Strona x={0} y={0} szer={296} wys={340} bloki={b} etykiety={false} />
-            {i === 3 && <Jaszczurka x={20} y={300} L={250} fala={0.035} faza={0.9} />}
+            <Strona x={0} y={0} szer={296} wys={340} bloki={b} temat={t} etykiety={false} />
           </g>
         );
       })}
@@ -340,6 +517,7 @@ export const schematySzkicownik: Record<string, { rysunek: () => ReactNode; podp
   'trzy-tempa': { rysunek: TrzyTempa, podpis: 'Ten sam ptak w 30 sekund, 2 i 10 minut. Zawsze zaczynasz od gestu.' },
   'uklad-strony': { rysunek: UkladStrony, podpis: 'Strona szkicownika to bloki: nagłówek, szkic, detal, notatki, mapka.' },
   'mapka-trasy': { rysunek: MapkaTrasy, podpis: 'Mapka: trasa, punkty obserwacji, północ i podziałka.' },
+  'rodzaje-liternictwa': { rysunek: RodzajeLiternictwa, podpis: 'Pięć rodzajów pisma, każdy ma swoje miejsce na planszy.' },
   liternictwo: { rysunek: Liternictwo, podpis: 'Litery między liniami pomocniczymi: prosto, kursywą, wersalikami.' },
   'notatka-terenowa': { rysunek: NotatkaTerenowa, podpis: 'Dane terenowe: zawsze w tej samej kolejności, na każdej stronie.' },
   'praca-szkicownik': { rysunek: PracaSzkicownik, podpis: 'Osiem stron szkicownika: to jest praca tego modułu.' },

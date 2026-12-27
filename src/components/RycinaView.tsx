@@ -39,7 +39,7 @@ function Zrodlo({ r }: { r: Rycina }) {
     <span className="rycina__zrodlo">
       {r.autor}, <cite>{r.dzielo}</cite>, {r.rok}.{' '}
       <a href={r.strona} target="_blank" rel="noreferrer">
-        Wikimedia Commons
+        {r.strona.startsWith('https://archive.org/') ? 'Internet Archive' : 'Wikimedia Commons'}
       </a>
       , {r.licencja === 'Public domain' ? 'domena publiczna' : r.licencja}.
     </span>

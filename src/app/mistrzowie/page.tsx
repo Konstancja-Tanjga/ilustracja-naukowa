@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { NaglowekStrony } from '@/components/NaglowekStrony';
-import { RycinaView } from '@/components/RycinaView';
+import { RycinyMistrza } from '@/components/RycinyMistrza';
 import { mistrzowie, moduly } from '@/lib/content';
 import { rycinyMistrza } from '@/lib/ryciny';
 
@@ -29,13 +29,7 @@ export default function MistrzowiePage() {
               <p className="mistrz__nauka">
                 <strong>Czego się uczyć:</strong> {m.czego_sie_uczyc}
               </p>
-              {rycinyMistrza(m.id).length > 0 && (
-                <div className="ryciny">
-                  {rycinyMistrza(m.id).map((r) => (
-                    <RycinaView key={r.id} r={r} />
-                  ))}
-                </div>
-              )}
+              <RycinyMistrza id={m.id} ryciny={rycinyMistrza(m.id)} />
               <p className="mistrz__linki">
                 <a href={commons(m.szukaj)} target="_blank" rel="noreferrer">
                   Więcej plansz w Wikimedia Commons

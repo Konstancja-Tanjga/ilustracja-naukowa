@@ -1166,6 +1166,8 @@ li {
   list-style: none;
 }
 .mistrz {
+  display: flex;
+  flex-direction: column;
   padding: var(--bh-padding-section);
   border: 1px solid var(--in-linia);
   border-radius: var(--in-radius);
@@ -1174,6 +1176,16 @@ li {
   font-size: var(--in-size-reading);
   line-height: var(--bh-text-leading-normal);
   scroll-margin-top: calc(var(--in-nav-height) + var(--bh-gap-loose));
+}
+/* Beside an opened card the others keep their height instead of stretching along it. */
+.mistrzowie__lista:has(.mistrz__wiecej [aria-expanded='true']) {
+  align-items: start;
+}
+.mistrz__rycina[hidden] {
+  display: none;
+}
+.mistrz__wiecej {
+  margin-bottom: var(--bh-gap-normal);
 }
 .mistrz:target {
   border-color: var(--in-akcent);
@@ -1191,6 +1203,7 @@ li {
   font-size: var(--bh-text-size-caption);
 }
 .mistrz__linki {
+  margin-block: auto 0;
   display: flex;
   flex-wrap: wrap;
   gap: var(--bh-gap-snug) var(--bh-gap-loose);

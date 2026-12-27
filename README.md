@@ -67,7 +67,7 @@ Asystent (Claude) ma oceniać zdjęcie pracy według listy kontrolnej lekcji i p
 
 - **Treść to dane.** Lekcje to pliki Markdown, a moduły, mistrzowie i ryciny to pliki JSON w [`content/`](content/). Aplikacja je wyświetla.
 - **Rysunki z kodu.** Kształty liczą czyste funkcje w [`src/lib/`](src/lib/) (filotaksja, łuski, mieszanie farb, pióra), sprawdzane testami, a komponenty React rysują z nich SVG.
-- **Dane zostają u Ciebie.** Postęp jest w `localStorage`, zdjęcia prac w IndexedDB, zmniejszone i bez EXIF i GPS. Zdjęcie wysłane do asystenta służy tylko do oceny i kurs go nie zapisuje.
+- **Dane zostają u Ciebie.** Postęp jest w `localStorage`, zdjęcia prac w IndexedDB, zmniejszone i bez EXIF i GPS. Zdjęcie wysłane do asystenta trafi przez Vercel AI Gateway do modelu Claude tylko do oceny; kurs go nie zapisuje.
 - **Design system.** Interfejs stoi na [Big Hat](https://konstancja-tanjga.github.io/bighat-design-system/), który zaprojektowałam. Kurs nadaje mu własne motywy: jasny „Zielnik” i ciemny „Pracownia nocą”. Tytuły są złożone Półtawskim Nowym.
 - **Stos.** Next.js 16 (App Router), React 19, TypeScript, AI SDK. Wdrożenie na Vercelu.
 
@@ -81,7 +81,7 @@ npm run lint
 npm run build
 ```
 
-Asystent działa z `ASYSTENT_WLACZONY=true` i dostępem do Vercel AI Gateway (na Vercelu przez OIDC, lokalnie przez `AI_GATEWAY_API_KEY` w `.env.local`).
+Testy wymagają Node 22.18 lub nowszego. Asystent działa z `ASYSTENT_WLACZONY=true` i dostępem do Vercel AI Gateway (na Vercelu przez OIDC, lokalnie przez `AI_GATEWAY_API_KEY` w `.env.local`).
 
 ```
 content/         moduły i lekcje (Markdown), mistrzowie, ryciny (JSON)

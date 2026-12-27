@@ -220,7 +220,14 @@
       "krotko": "Szybkie notatki, lettering, mapki, dane.",
       "praca": "Osiem stron szkicownika.",
       "roslina": "krwawnik", "odznaka": "W terenie", "patron": "holden",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-szybki-szkic", "tytul": "Szybki szkic" },
+        { "slug": "02-strona-szkicownika", "tytul": "Strona szkicownika" },
+        { "slug": "03-liternictwo", "tytul": "Liternictwo" },
+        { "slug": "04-mapki-i-dane", "tytul": "Mapki i dane" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: osiem stron szkicownika" }
+      ]
     },
     {
       "id": "P", "sciezka": "P", "slug": "projekt-koncowy", "tytul": "Projekt końcowy",

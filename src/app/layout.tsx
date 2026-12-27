@@ -6,7 +6,7 @@ import './globals.css';
 import { AppFrame } from '@/components/AppFrame';
 import { ToastProvider } from '@/components/ds';
 import { konspekt } from '@/lib/content';
-import { AUTORKA, NAZWA } from '@/lib/marka';
+import { ADRES, AUTORKA, NAZWA, X } from '@/lib/marka';
 
 // Titles: an antiqua drawn for Polish, its diacritics designed in from the start.
 const poltawski = Poltawski_Nowy({
@@ -26,9 +26,15 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(ADRES),
   title: { default: NAZWA, template: `%s, ${NAZWA}` },
-  description: 'Kurs ilustracji naukowej po polsku: rysunek i malarstwo roślin, ptaków, owadów i życia morza, od szkicu do planszy.',
+  // At most 160 characters, which is what a search result or a link preview shows.
+  description: `Kurs ilustracji naukowej: rysunek i malarstwo przyrody, od szkicu do planszy. Pomysł i treść: ${AUTORKA}; projekt i kod z Claude.`,
   authors: [{ name: AUTORKA }],
+  creator: AUTORKA,
+  // Titles, descriptions and the card (opengraph-image.tsx) of every page come from its own metadata.
+  openGraph: { type: 'website', locale: 'pl_PL', siteName: NAZWA },
+  twitter: { card: 'summary_large_image', site: X, creator: X },
 };
 
 export const viewport: Viewport = {

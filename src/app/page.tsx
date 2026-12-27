@@ -1,9 +1,16 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ButtonLink } from '@/components/ButtonLink';
 import { Roslina } from '@/components/Roslina';
 import { StartKursu } from '@/components/StartKursu';
 import { gotoweModuly, moduly } from '@/lib/content';
-import { NAZWA } from '@/lib/marka';
+import { AUTORKA, NAZWA } from '@/lib/marka';
+
+export const metadata: Metadata = {
+  title: { absolute: `${NAZWA}, ${AUTORKA}` },
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', locale: 'pl_PL', siteName: NAZWA, url: '/' },
+};
 
 export default function Home() {
   const pierwszy = gotoweModuly[0];

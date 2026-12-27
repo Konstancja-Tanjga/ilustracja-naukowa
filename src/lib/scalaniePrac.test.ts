@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { czas, przepustkaPrac, type OpisPracy, type PortyPrac, type Usuniete, type WierszPracy } from './scalaniePrac.ts';
+import { czas, pozniejNiz, przepustkaPrac, type OpisPracy, type PortyPrac, type Usuniete, type WierszPracy } from './scalaniePrac.ts';
 
 const JA = 'konto-a';
 const T = (h: number) => `2026-12-20T${String(h).padStart(2, '0')}:00:00.000Z`;
@@ -11,7 +11,7 @@ const praca = (id: string, z?: string, reszta: Partial<P> = {}): P => ({ id, mod
 function noweKonto() {
   const wiersze = new Map<string, WierszPracy>();
   const zdjecia = new Map<string, string>();
-  return { wiersze, zdjecia, psuj: new Set<string>() };
+  return { wiersze, zdjecia, psuj: new Set<string>(), psujUsuwanie: false };
 }
 type Konto = ReturnType<typeof noweKonto>;
 
@@ -35,6 +35,7 @@ function urzadzenie(prace: P[] = []) {
         },
         usunTu: async (p) => void u.prace.delete(p.id),
         wiersze: async () => [...k.wiersze.values()],
+        zdjecia: async () => new Set(k.zdjecia.keys()),
         zapiszWiersz: async (w) => {
           if (k.psuj.has(w.id)) throw new Error('brak sieci');
           const stary = k.wiersze.get(w.id);
@@ -50,7 +51,10 @@ function urzadzenie(prace: P[] = []) {
           if (!o) throw new Error('nie ma zdjęcia');
           return o;
         },
-        usunZdjecie: async (id) => void k.zdjecia.delete(id),
+        usunZdjecie: async (id) => {
+          if (k.psujUsuwanie) throw new Error('brak sieci');
+          k.zdjecia.delete(id);
+        },
       };
       return przepustkaPrac(porty, kto);
     },
@@ -127,4 +131,76 @@ test('one failure does not stop the others and is tried again', async () => {
   assert.deepEqual(await a.synchronizuj(k), { wyslane: 1, pobrane: 0, usuniete: 0, bledy: 1 });
   k.psuj.clear();
   assert.equal((await a.synchronizuj(k)).wyslane, 1);
+});
+
+test('a backup brings back a deleted work, but does not replace a newer version', async () => {
+  const k = noweKonto();
+  const a = urzadzenie([praca('1', T(1)), praca('2', T(1))]);
+  await a.synchronizuj(k);
+  a.usun('1', T(2));
+  a.prace.set('2', { ...a.prace.get('2')!, zmieniono: T(3), ocena: { tekst: 'nowa ocena', data: '2026-12-20' } });
+  await a.synchronizuj(k);
+  const b = urzadzenie([praca('1', T(1), { przywrocona: true }), praca('2', T(1), { przywrocona: true })]);
+  await b.synchronizuj(k);
+  assert.equal(k.wiersze.get('1')?.deleted_at, null);
+  assert.equal(k.zdjecia.get('1'), 'foto-1');
+  assert.equal(b.prace.get('2')?.ocena?.tekst, 'nowa ocena');
+  assert.ok(![...b.prace.values()].some((p) => p.przywrocona));
+});
+
+test('a restored work the account already has can be deleted elsewhere afterwards', async () => {
+  const k = noweKonto();
+  const a = urzadzenie([praca('1', T(1))]);
+  await a.synchronizuj(k);
+  const b = urzadzenie([praca('1', T(1), { przywrocona: true, konto: JA })]);
+  await b.synchronizuj(k);
+  a.usun('1', T(2));
+  await a.synchronizuj(k);
+  await b.synchronizuj(k);
+  assert.equal(b.prace.size, 0);
+});
+
+test('a photo missing on the account comes back from a device that has it', async () => {
+  const k = noweKonto();
+  const a = urzadzenie([praca('1', T(1))]);
+  await a.synchronizuj(k);
+  k.zdjecia.clear();
+  await a.synchronizuj(k);
+  assert.equal(k.zdjecia.get('1'), 'foto-1');
+});
+
+test('a photo whose removal failed is removed by a later pass', async () => {
+  const k = noweKonto();
+  const a = urzadzenie([praca('1', T(1))]);
+  await a.synchronizuj(k);
+  a.usun('1', T(2));
+  k.psujUsuwanie = true;
+  assert.equal((await a.synchronizuj(k)).bledy, 1);
+  assert.notEqual(k.wiersze.get('1')?.deleted_at, null);
+  k.psujUsuwanie = false;
+  await a.synchronizuj(k);
+  assert.equal(k.zdjecia.size, 0);
+});
+
+test('a deletion that loses to a newer change leaves the photo alone', async () => {
+  const k = noweKonto();
+  const a = urzadzenie([praca('1', T(1))]);
+  await a.synchronizuj(k);
+  a.usun('1', T(2));
+  // The other device's change lands after this pass has read the account.
+  const czytaj = k.wiersze.values.bind(k.wiersze);
+  k.wiersze.values = () => {
+    const stare = [...czytaj()];
+    k.wiersze.set('1', { ...stare[0], updated_at: T(3) });
+    return stare.values() as ReturnType<typeof czytaj>;
+  };
+  await a.synchronizuj(k);
+  assert.equal(k.zdjecia.get('1'), 'foto-1');
+  assert.equal(k.wiersze.get('1')?.deleted_at, null);
+});
+
+test('a change is always stamped after the version it changes', () => {
+  assert.equal(pozniejNiz(T(5), Date.parse(T(4))), '2026-12-20T05:00:00.001Z');
+  assert.equal(pozniejNiz(T(5), Date.parse(T(6))), T(6));
+  assert.equal(pozniejNiz(undefined, Date.parse(T(6))), T(6));
 });

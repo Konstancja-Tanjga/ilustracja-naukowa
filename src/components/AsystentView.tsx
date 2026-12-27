@@ -4,8 +4,8 @@ import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { supabase, useKonto } from '@/lib/konto';
 import { dzisiaj } from '@/lib/magazyn';
-import { blobNaDataUrl, przygotujZdjecie, usePrace, zapiszPrace } from '@/lib/prace';
-import { Button, FileDropzone, Select, StateBlock, Textarea } from './ds';
+import { blobNaDataUrl, przygotujZdjecie, usePrace, zapiszOcene } from '@/lib/prace';
+import { Button, FileDropzone, Select, StateBlock, Textarea, useToast } from './ds';
 import { Markdown } from './Markdown';
 import { PrzyciskGoogle } from './PrzyciskGoogle';
 
@@ -29,6 +29,7 @@ export function AsystentView({ listy }: { listy: Lista[] }) {
 function Pytanie({ listy }: { listy: Lista[] }) {
   const p = useSearchParams();
   const prace = usePrace();
+  const { notify } = useToast();
   const [klucz, setKlucz] = useState(() => {
     const l = listy.find((x) => x.modul === p.get('modul') && (!p.get('lekcja') || x.lekcja === p.get('lekcja')));
     return l ? `${l.modul}/${l.lekcja}` : '';
@@ -81,8 +82,14 @@ function Pytanie({ listy }: { listy: Lista[] }) {
       }
       // The model failed after the answer had started: the stream just ends.
       if (!tekst.trim()) throw new Error('Asystent nie odpowiedział. Spróbuj za chwilę.');
-      if (praca) await zapiszPrace({ ...praca, ocena: { tekst, data: dzisiaj(), lekcja: lista?.tytul } });
       setStan('gotowy');
+      if (praca) {
+        const zapisana = await zapiszOcene(praca.id, { tekst, data: dzisiaj(), lekcja: lista?.tytul }).catch((e) => {
+          console.error('[prace] saving the feedback failed', e);
+          return false;
+        });
+        if (!zapisana) notify({ tone: 'critical', title: 'Ocena nie zapisała się przy pracy', description: 'Skopiuj ją z tej strony, jeśli chcesz ją zachować.', duration: null });
+      }
     } catch (e) {
       if (ac.signal.aborted) return;
       setBlad(e instanceof Error ? e.message : 'Coś poszło nie tak.');

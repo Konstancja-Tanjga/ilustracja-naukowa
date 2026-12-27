@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react';
 import { czesciKopii, type PracaZKopii } from './kopiaPrac';
 import { utworzMagazyn } from './magazyn';
-import { czas, type OpisPracy, type Usuniete } from './scalaniePrac';
+import { czas, pozniejNiz, type OpisPracy, type Usuniete } from './scalaniePrac';
 
 /**
  * "Moje prace": photos of my drawings and paintings, kept in this browser's
@@ -101,16 +101,51 @@ export function usePrace() {
   );
 }
 
-export async function zapiszPrace(p: Praca) {
+/** Adds a new work. */
+export async function dodajPrace(p: Praca) {
   await transakcja('readwrite', (s) => s.put({ ...p, zmieniono: new Date().toISOString() }));
   await wczytaj();
   poZmianie.forEach((cb) => cb());
 }
 
+/** Changes a stored work as it is now, in one transaction. `false` when it is gone: a change never brings it back. */
+async function zmienPrace(id: string, zmiana: (p: Praca) => Praca): Promise<boolean> {
+  let jest = false;
+  await zmien((s) => {
+    const r = s.get(id) as IDBRequest<Praca | undefined>;
+    r.onsuccess = () => {
+      if (!r.result) return;
+      jest = true;
+      s.put(zmiana(r.result));
+    };
+  });
+  await wczytaj();
+  if (jest) poZmianie.forEach((cb) => cb());
+  return jest;
+}
+
+/** Saves the assistant's feedback with its work. */
+export const zapiszOcene = (id: string, ocena: NonNullable<Praca['ocena']>) =>
+  zmienPrace(id, (p) => ({ ...p, ocena, zmieniono: pozniejNiz(p.zmieniono) }));
+
+/** Lets a work synced with another account go to the one signed in now, with the next pass. The other account keeps its own. */
+export const zapiszNaTymKoncie = (id: string) =>
+  zmienPrace(id, (p) => {
+    const bezKonta = { ...p };
+    delete bezKonta.konto;
+    return bezKonta;
+  });
+
+/** Deletes a work from this browser only; the account it was synced with keeps it. */
+export async function usunTylkoStad(id: string) {
+  await transakcja('readwrite', (s) => s.delete(id));
+  await wczytaj();
+}
+
 /** Deletes a work here and, for a signed-in person, on the account with the next pass. */
 export async function usunPrace(p: Praca) {
   // The note comes first: were it missing, the next pass would bring the work back from the account.
-  const zmieniono = new Date().toISOString();
+  const zmieniono = pozniejNiz(p.zmieniono);
   if (!magazynUsunietych.zapisz({ ...magazynUsunietych.odczytajAktualne(), [p.id]: { zmieniono, ...(p.konto ? { konto: p.konto } : {}) } })) {
     throw new Error('the browser refused to note the deletion');
   }
@@ -152,11 +187,11 @@ export async function kopiaPrac(): Promise<Blob> {
 
 /**
  * Adds a backup's works to the gallery, all or none. One already here stays
- * unless the backup's is newer. A work brought back counts as changed now, so
- * a deletion the account remembers does not take it away again.
+ * unless the backup's is newer. A work brought back keeps the time it was
+ * changed and is marked `przywrocona`, so it returns from a deletion the
+ * account remembers but does not replace a newer version there.
  */
 export async function wczytajKopie(zKopii: PracaZKopii[]) {
-  const teraz = new Date().toISOString();
   const dodane: string[] = [];
   await zmien((s) => {
     for (const { jpeg, ...opis } of zKopii) {
@@ -164,7 +199,7 @@ export async function wczytajKopie(zKopii: PracaZKopii[]) {
       r.onsuccess = () => {
         const tu = r.result;
         if (tu && czas(tu.zmieniono) >= czas(opis.zmieniono)) return;
-        s.put({ ...opis, zmieniono: teraz, obraz: new Blob([jpeg], { type: 'image/jpeg' }), ...(tu?.konto ? { konto: tu.konto } : {}) });
+        s.put({ ...opis, przywrocona: true, obraz: new Blob([jpeg], { type: 'image/jpeg' }), ...(tu?.konto ? { konto: tu.konto } : {}) });
         dodane.push(opis.id);
       };
     }

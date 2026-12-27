@@ -1365,6 +1365,7 @@ li {
 .praca__akcje {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--bh-gap-snug);
 }
 

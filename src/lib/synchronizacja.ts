@@ -41,10 +41,23 @@ export function useStanSynchronizacji() {
 }
 
 let wToku: Promise<void> | null = null;
+let jeszczeRaz = false;
 
-/** One pass. Passes never overlap: a call during a pass waits for it. */
+/**
+ * One pass. Passes never overlap: a call during a pass, whose plan is already
+ * made, runs another one right after it and waits for both.
+ */
 export function synchronizuj(): Promise<void> {
-  wToku ??= przepustka().finally(() => {
+  if (wToku) {
+    jeszczeRaz = true;
+    return wToku;
+  }
+  wToku = (async () => {
+    do {
+      jeszczeRaz = false;
+      await przepustka();
+    } while (jeszczeRaz);
+  })().finally(() => {
     wToku = null;
   });
   return wToku;

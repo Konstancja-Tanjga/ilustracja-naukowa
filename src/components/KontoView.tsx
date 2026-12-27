@@ -61,7 +61,8 @@ export function KontoView() {
         </p>
         <p className="konto__drobne">
           Na koncie zapisują się dane z konta Google (imię, adres e-mail i zdjęcie profilowe), ukończone lekcje oraz prace:
-          zdjęcia, tytuły, notatki i oceny. Prace widzisz tylko Ty.
+          zdjęcia, tytuły, notatki i oceny. Inni użytkownicy ich nie widzą, dostęp techniczny ma
+          tylko osoba, która prowadzi kurs.
         </p>
         <PrzyciskGoogle />
       </section>

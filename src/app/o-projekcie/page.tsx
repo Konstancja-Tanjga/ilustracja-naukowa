@@ -24,7 +24,7 @@ export default function OProjekciePage() {
       <h2>Twoje dane</h2>
       <p>
         Postęp i zdjęcia prac zostają w tej przeglądarce.
-        {KONTA_WLACZONE && ' Po zalogowaniu zapisują się też na Twoim koncie (Supabase, serwer w Londynie) i widzisz je tylko Ty.'}
+        {KONTA_WLACZONE && ' Po zalogowaniu zapisują się też na Twoim koncie (Supabase, serwer w Londynie). Inni użytkownicy ich nie widzą, dostęp techniczny ma tylko osoba, która prowadzi kurs.'}
         {asystentWlaczony &&
           ' Zdjęcie wysłane do asystenta idzie na serwer tylko po to, żeby model mógł je ocenić, i nie jest tam zapisywane.'}
       </p>

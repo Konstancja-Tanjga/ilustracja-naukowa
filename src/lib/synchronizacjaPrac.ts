@@ -25,6 +25,12 @@ export function synchronizujPrace(sb: SupabaseClient, konto: string) {
       if (error) throw error;
       return data as WierszPracy[];
     },
+    async zdjecia() {
+      // An account holds at most 200 photos (the migration's policy), so one page is all of them.
+      const { data, error } = await sb.storage.from(KUBEL).list(konto, { limit: 1000 });
+      if (error) throw error;
+      return new Set(data.map((f) => f.name.replace(/\.jpg$/, '')));
+    },
     async zapiszWiersz(w) {
       const { data, error } = await sb
         .from('works')

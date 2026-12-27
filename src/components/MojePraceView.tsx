@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { useKonto } from '@/lib/konto';
 import { dzisiaj } from '@/lib/magazyn';
-import { przygotujZdjecie, usePrace, usunPrace, zapiszPrace, type Praca } from '@/lib/prace';
+import { dodajPrace, przygotujZdjecie, usePrace, usunPrace, usunTylkoStad, zapiszNaTymKoncie, type Praca } from '@/lib/prace';
 import { useStanSynchronizacji } from '@/lib/synchronizacja';
 import { Badge, Button, Dialog, FileDropzone, Input, Select, StateBlock, Textarea, useToast } from './ds';
 import { KopiaPrac } from './KopiaPrac';
@@ -20,7 +20,7 @@ function useAdresObrazu(b: Blob) {
 }
 
 /** Where the works are kept, in one or two sentences: here only, or on the account too. */
-function GdzieSaPrace() {
+function GdzieSaPrace({ prace }: { prace: Praca[] }) {
   const konto = useKonto();
   const synchro = useStanSynchronizacji();
   if (konto.stan === 'wczytywanie') return null;
@@ -32,12 +32,14 @@ function GdzieSaPrace() {
       </p>
     );
   }
+  const inne = prace.filter((p) => p.konto && p.konto !== konto.uzytkownik.id).length;
   const klopot = synchro.stan === 'blad' || synchro.stan === 'offline' || (synchro.stan === 'gotowe' && synchro.prace.bledy > 0);
   return (
     <p className="gdzie-prace" role="status">
       {klopot
         ? 'Część zmian nie jest jeszcze na koncie. Są bezpieczne w tej przeglądarce, spróbuję ponownie za kilka minut.'
-        : 'Prace zapisują się na Twoim koncie. Widzisz je tylko Ty.'}
+        : 'Prace zapisują się na Twoim koncie. Inni użytkownicy ich nie widzą.'}
+      {inne > 0 && ` Prace z innego konta: ${inne}. Na tym koncie ich nie ma.`}
     </p>
   );
 }
@@ -45,6 +47,7 @@ function GdzieSaPrace() {
 function KartaPracy({ p, nazwaModulu, asystent }: { p: Praca; nazwaModulu: string; asystent: boolean }) {
   const [pytaOUsuniecie, setPytaOUsuniecie] = useState(false);
   const konto = useKonto();
+  const zInnegoKonta = konto.stan === 'zalogowana' && !!p.konto && p.konto !== konto.uzytkownik.id;
   const url = useAdresObrazu(p.obraz);
   const { notify } = useToast();
   return (
@@ -64,6 +67,11 @@ function KartaPracy({ p, nazwaModulu, asystent }: { p: Praca; nazwaModulu: strin
             <Badge tone="neutral">Jeszcze nie na koncie</Badge>
           </div>
         )}
+        {zInnegoKonta && (
+          <div>
+            <Badge tone="neutral">Na innym koncie</Badge>
+          </div>
+        )}
         {p.notatka && <p className="praca__notatka">{p.notatka}</p>}
         {p.ocena && (
           <details className="praca__ocena">
@@ -76,6 +84,20 @@ function KartaPracy({ p, nazwaModulu, asystent }: { p: Praca; nazwaModulu: strin
             <Link className="bh-button bh-button--secondary bh-button--sm bh-focusable button-link" href={`/asystent?praca=${p.id}${p.modul ? `&modul=${p.modul}` : ''}`}>
               {p.ocena ? 'Oceń jeszcze raz' : 'Oceń z asystentem'}
             </Link>
+          )}
+          {zInnegoKonta && (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() =>
+                zapiszNaTymKoncie(p.id).catch((e) => {
+                  console.error('[prace] moving a work to this account failed', e);
+                  notify({ tone: 'critical', title: 'Nie udało się zapisać pracy na tym koncie', description: 'Przeglądarka odmówiła zapisu.', duration: null });
+                })
+              }
+            >
+              Zapisz na tym koncie
+            </Button>
           )}
           <Button variant="ghost" size="sm" onClick={() => setPytaOUsuniecie(true)}>
             Usuń
@@ -95,7 +117,7 @@ function KartaPracy({ p, nazwaModulu, asystent }: { p: Praca; nazwaModulu: strin
                 tone="critical"
                 onClick={async () => {
                   try {
-                    await usunPrace(p);
+                    await (zInnegoKonta ? usunTylkoStad(p.id) : usunPrace(p));
                     notify({ tone: 'info', title: 'Praca usunięta' });
                   } catch (e) {
                     console.error('[prace] usunięcie się nie udało', e);
@@ -110,7 +132,10 @@ function KartaPracy({ p, nazwaModulu, asystent }: { p: Praca; nazwaModulu: strin
           }
         >
           <p>
-            „{p.tytul || 'Bez tytułu'}” zniknie z tej przeglądarki{p.konto && ', z konta i z innych urządzeń'}. Tego nie da się cofnąć.
+            „{p.tytul || 'Bez tytułu'}” zniknie z tej przeglądarki
+            {zInnegoKonta
+              ? '. Na koncie, na którym jest zapisana, zostanie.'
+              : `${p.konto ? ', z konta i z innych urządzeń' : ''}. Tego nie da się cofnąć.`}
           </p>
         </Dialog>
       </div>
@@ -136,7 +161,7 @@ export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent:
       const obraz = await przygotujZdjecie(plik);
       // Asks the browser not to clear the gallery when it runs short of space; it may refuse.
       void navigator.storage?.persist?.().catch(() => false);
-      await zapiszPrace({ id: crypto.randomUUID(), modul, tytul: tytul.trim(), notatka: notatka.trim(), data: dzisiaj(), obraz });
+      await dodajPrace({ id: crypto.randomUUID(), modul, tytul: tytul.trim(), notatka: notatka.trim(), data: dzisiaj(), obraz });
       setPlik(null);
       setTytul('');
       setNotatka('');
@@ -171,7 +196,7 @@ export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent:
 
       <section aria-labelledby="galeria">
         <h2 id="galeria" className="sekcja__tytul">Galeria</h2>
-        <GdzieSaPrace />
+        <GdzieSaPrace prace={prace ?? []} />
         {prace === null ? (
           <StateBlock state="loading" title="Wczytywanie prac" />
         ) : prace.length === 0 ? (

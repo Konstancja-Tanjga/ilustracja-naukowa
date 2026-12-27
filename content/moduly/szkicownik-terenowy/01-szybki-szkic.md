@@ -17,7 +17,7 @@ Jeśli zwierzę się ruszy, nie poprawiaj. Zacznij obok nowy szkic: strona pełn
 <mistrz data-id="holden">
 </mistrz>
 
-<karuzela data-tytul="Rysowane z natury" data-id="durer-darn durer-zajac north-dzbanecznik north-kaktus north-mangostan audubon-sokol-wedrowny">
+<karuzela data-tytul="Rysowane z natury" data-id="durer-darn durer-zajac audubon-sokol-wedrowny audubon-krogulec-cooperi audubon-myszolow-rdzawoskrzydly merian-plansza-7">
 </karuzela>
 
 <zadanie data-czas="30 min">

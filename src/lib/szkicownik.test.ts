@@ -14,22 +14,34 @@ test('lettering guides stack above and below the baseline', () => {
   assert.ok(l.wydluzenia < l.wersaliki && l.wersaliki < l.x && l.x < l.bazowa && l.bazowa < l.dolne);
 });
 
-test('a page layout keeps blocks inside the page and apart', () => {
+test('a page layout fills the page on a grid, with blocks apart', () => {
   const bloki = [
-    { id: 'naglowek', w: 50, h: 30 },
-    { id: 'szkic', w: 180, h: 160 },
-    { id: 'detal', w: 90, h: 70 },
-    { id: 'notatki', w: 90, h: 80 },
-    { id: 'mapka', w: 120, h: 90 },
+    { id: 'naglowek', rola: 'naglowek' as const, h: 30 },
+    { id: 'szkic', rola: 'glowny' as const },
+    { id: 'detal', rola: 'boczny' as const },
+    { id: 'mapka', rola: 'glowny' as const },
+    { id: 'notatki', rola: 'stopka' as const, h: 60 },
+    { id: 'pasek', rola: 'stopka' as const, h: 60 },
   ];
   const s = rozlozStrone(bloki, 300, 400);
-  assert.equal(s[0].w, 276);
-  for (const a of s) assert.ok(a.x >= 12 && a.y >= 12 && a.x + a.w <= 288.01 && a.y + a.h <= 388.01);
+  const po = (id: string) => s.find((m) => m.id === id)!;
+  assert.equal(s.length, 6);
+  assert.equal(po('naglowek').w, 272);
+  // the second main block goes to the side column, which ends where the main block ends
+  assert.equal(po('mapka').rola, 'boczny');
+  assert.ok(Math.abs(po('mapka').y + po('mapka').h - (po('szkic').y + po('szkic').h)) < 0.2);
+  // the footer reaches the bottom margin, the side column the right one
+  assert.ok(Math.abs(po('pasek').y + po('pasek').h - 386) < 0.2);
+  assert.ok(Math.abs(po('detal').x + po('detal').w - 286) < 0.2);
+  for (const a of s) assert.ok(a.x >= 14 && a.y >= 14 && a.x + a.w <= 286.01 && a.y + a.h <= 386.01);
   for (let i = 0; i < s.length; i++)
     for (let j = i + 1; j < s.length; j++) {
       const [a, b] = [s[i], s[j]];
       assert.ok(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y, `${a.id} overlaps ${b.id}`);
     }
+  // one block alone takes the whole body
+  const sam = rozlozStrone([{ id: 'szkic', rola: 'boczny' }], 300, 400);
+  assert.deepEqual([sam[0].w, sam[0].h], [272, 372]);
 });
 
 test('a longer sketch adds stages in order', () => {

@@ -19,7 +19,7 @@ Mapka nie musi być dokładna. Musi mieć północ, podziałkę i numery punktó
 <schemat data-id="notatka-terenowa">
 </schemat>
 
-<karuzela data-tytul="Rysowane z natury" data-id="durer-darn durer-zajac north-dzbanecznik north-kaktus north-mangostan audubon-sokol-wedrowny">
+<karuzela data-tytul="Okaz w swoim siedlisku" data-id="north-dzbanecznik north-kaktus north-mangostan merian-banan audubon-protonotaria audubon-indyk">
 </karuzela>
 
 <zadanie data-czas="40 min">

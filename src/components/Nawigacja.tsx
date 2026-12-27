@@ -10,7 +10,7 @@ import { Znak } from './Znak';
 import { NAZWA } from '@/lib/marka';
 
 /** The global navigation: the course's mark, its sections and "Kontynuuj". On a phone the sections fold into a menu. */
-export function Nawigacja({ moduly }: { moduly: ModulNawigacji[] }) {
+export function Nawigacja({ moduly, asystent }: { moduly: ModulNawigacji[]; asystent: boolean }) {
   const pathname = usePathname();
   const [menuNa, setMenuNa] = useState<string | null>(null);
   const menu = menuNa === pathname;
@@ -34,7 +34,7 @@ export function Nawigacja({ moduly }: { moduly: ModulNawigacji[] }) {
         </Link>
         <nav aria-label="Główna" className="nav__linki" id={idMenu} data-otwarte={menu ? '' : undefined}>
           <ul>
-            {LINKI.map((l) => (
+            {LINKI.filter((l) => asystent || l.href !== '/asystent').map((l) => (
               <li key={l.href}>
                 <Link href={l.href} aria-current={biezacy(l, pathname)} className="nav__link">
                   {l.etykieta}

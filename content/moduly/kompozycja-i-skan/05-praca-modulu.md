@@ -18,13 +18,13 @@ Zbierz to, czego nauczył cię warsztat. Jedna plansza: roślina, szczegóły, s
 
 <margines>
 
-> **Do oceny:** wgraj JPEG ze skanu. Asystent zobaczy układ, skalę i podpis tak, jak zobaczy je czytelnik.
+> **Do oceny:** wgraj JPEG ze skanu. Układ, skalę i podpis widać na nim tak, jak zobaczy je czytelnik.
 
 </margines>
 
 ## Dodaj do Moich prac
 
-Dodaj skan w [Moich pracach](/moje-prace?modul=kompozycja-i-skan) z modułem A8 i poproś asystenta o ocenę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie rumianek i dostaniesz odznakę „Plansza”.
+Dodaj skan w [Moich pracach](/moje-prace?modul=kompozycja-i-skan) z modułem A8 i sprawdź pracę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie rumianek i dostaniesz odznakę „Plansza”.
 
 ## Lista kontrolna
 

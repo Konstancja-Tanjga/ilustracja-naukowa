@@ -20,4 +20,4 @@
 
 ## Praca modułu
 
-Osiem stron szkicownika z kilku wyjść w teren. Wrzuć zdjęcia do Moich prac i daj je do oceny asystentowi.
+Osiem stron szkicownika z kilku wyjść w teren. Wrzuć zdjęcia do Moich prac i sprawdź pracę według listy kontrolnej.

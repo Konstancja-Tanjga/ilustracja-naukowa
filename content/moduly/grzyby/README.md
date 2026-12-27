@@ -21,4 +21,4 @@
 
 ## Praca modułu
 
-Plansza muchomora czerwonego akwarelą. Wrzuć zdjęcie do Moich prac i daj je do oceny asystentowi.
+Plansza muchomora czerwonego akwarelą. Wrzuć zdjęcie do Moich prac i sprawdź pracę według listy kontrolnej.

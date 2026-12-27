@@ -20,4 +20,4 @@
 
 ## Praca modułu
 
-Koło barw z sześciu farb i siatka mieszanin 6 × 6. Wrzuć zdjęcie do Moich prac i daj je do oceny asystentowi.
+Koło barw z sześciu farb i siatka mieszanin 6 × 6. Wrzuć zdjęcie do Moich prac i sprawdź pracę według listy kontrolnej.

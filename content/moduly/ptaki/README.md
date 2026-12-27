@@ -20,4 +20,4 @@
 
 ## Praca modułu
 
-Ptak drapieżny z World of Raptors. Wrzuć zdjęcie do Moich prac i daj je do oceny asystentowi.
+Ptak drapieżny z World of Raptors. Wrzuć zdjęcie do Moich prac i sprawdź pracę według listy kontrolnej.

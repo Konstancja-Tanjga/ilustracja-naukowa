@@ -29,7 +29,7 @@ Jedna plansza muchomora czerwonego: dojrzały owocnik w kolorze, młody w osłon
 
 ## Dodaj do Moich prac
 
-Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=grzyby) z modułem B6 i poproś asystenta o ocenę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie zawilec gajowy i dostaniesz odznakę „Wysyp”.
+Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=grzyby) z modułem B6 i sprawdź pracę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie zawilec gajowy i dostaniesz odznakę „Wysyp”.
 
 ## Lista kontrolna
 

@@ -23,7 +23,7 @@ Jeden gatunek, cała jego historia na jednym arkuszu. Tak wyglądały plansze Ba
 
 ## Dodaj do Moich prac
 
-Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=plansza-botaniczna) z modułem B2 i poproś asystenta o ocenę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie naparstnica purpurowa i dostaniesz odznakę „Botaniczka”.
+Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=plansza-botaniczna) z modułem B2 i sprawdź pracę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie naparstnica purpurowa i dostaniesz odznakę „Botaniczka”.
 
 ## Lista kontrolna
 

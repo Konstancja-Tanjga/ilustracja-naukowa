@@ -24,7 +24,7 @@ Osiem stron z co najmniej trzech wyjść w teren. Każda ma nagłówek, a wszyst
 
 ## Dodaj do Moich prac
 
-Dodaj zdjęcia w [Moich pracach](/moje-prace?modul=szkicownik-terenowy) z modułem B8 i poproś asystenta o ocenę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie krwawnik i dostaniesz odznakę „W terenie”.
+Dodaj zdjęcia w [Moich pracach](/moje-prace?modul=szkicownik-terenowy) z modułem B8 i sprawdź pracę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie krwawnik i dostaniesz odznakę „W terenie”.
 
 ## Lista kontrolna
 

@@ -20,4 +20,4 @@
 
 ## Praca modułu
 
-Pełna plansza jednego gatunku. Wrzuć zdjęcie do Moich prac i daj je do oceny asystentowi.
+Pełna plansza jednego gatunku. Wrzuć zdjęcie do Moich prac i sprawdź pracę według listy kontrolnej.

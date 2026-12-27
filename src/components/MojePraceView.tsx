@@ -16,7 +16,7 @@ function useAdresObrazu(b: Blob) {
   return url;
 }
 
-function KartaPracy({ p, nazwaModulu }: { p: Praca; nazwaModulu: string }) {
+function KartaPracy({ p, nazwaModulu, asystent }: { p: Praca; nazwaModulu: string; asystent: boolean }) {
   const url = useAdresObrazu(p.obraz);
   const { notify } = useToast();
   return (
@@ -39,9 +39,11 @@ function KartaPracy({ p, nazwaModulu }: { p: Praca; nazwaModulu: string }) {
           </details>
         )}
         <div className="praca__akcje">
-          <Link className="bh-button bh-button--secondary bh-button--sm bh-focusable button-link" href={`/asystent?praca=${p.id}${p.modul ? `&modul=${p.modul}` : ''}`}>
-            {p.ocena ? 'Oceń jeszcze raz' : 'Oceń z asystentem'}
-          </Link>
+          {asystent && (
+            <Link className="bh-button bh-button--secondary bh-button--sm bh-focusable button-link" href={`/asystent?praca=${p.id}${p.modul ? `&modul=${p.modul}` : ''}`}>
+              {p.ocena ? 'Oceń jeszcze raz' : 'Oceń z asystentem'}
+            </Link>
+          )}
           <Button
             variant="ghost"
             size="sm"
@@ -58,7 +60,7 @@ function KartaPracy({ p, nazwaModulu }: { p: Praca; nazwaModulu: string }) {
   );
 }
 
-export function MojePraceView({ moduly }: { moduly: Opcja[] }) {
+export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent: boolean }) {
   const prace = usePrace();
   const parametry = useSearchParams();
   const [modul, setModul] = useState(parametry.get('modul') ?? '');
@@ -116,7 +118,7 @@ export function MojePraceView({ moduly }: { moduly: Opcja[] }) {
         ) : (
           <ul className="galeria-prac">
             {prace.map((p) => (
-              <KartaPracy key={p.id} p={p} nazwaModulu={nazwa(p.modul)} />
+              <KartaPracy key={p.id} p={p} nazwaModulu={nazwa(p.modul)} asystent={asystent} />
             ))}
           </ul>
         )}

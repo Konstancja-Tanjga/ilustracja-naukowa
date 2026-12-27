@@ -6,6 +6,13 @@ import mistrzowieJson from '../../content/mistrzowie.json';
 import { idNaglowkow } from './naglowki';
 import type { Modul, PytanieQuizu, Quiz, Sciezka } from './types';
 
+/**
+ * Whether the assistant answers on this deploy: the switch its route checks
+ * (src/app/api/asystent/route.ts). Read when the pages are built, so turning
+ * it on takes a new deploy; until then the pages say it is not on yet.
+ */
+export const asystentWlaczony = process.env.ASYSTENT_WLACZONY === 'true';
+
 const CONTENT_DIR = path.join(process.cwd(), 'content');
 
 export const sciezki = modulyJson.sciezki as Sciezka[];

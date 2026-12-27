@@ -21,4 +21,4 @@
 
 ## Praca modułu
 
-Żaba albo jaszczurka kredkami. Wrzuć zdjęcie do Moich prac i daj je do oceny asystentowi.
+Żaba albo jaszczurka kredkami. Wrzuć zdjęcie do Moich prac i sprawdź pracę według listy kontrolnej.

@@ -150,7 +150,14 @@
       "krotko": "Glony, trawy morskie, meduzy, korale.",
       "praca": "Glon w akwareli.",
       "roslina": "morszczyn", "odznaka": "Pod wodą", "patron": "haeckel",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-glony-i-trawy", "tytul": "Glony i trawy morskie" },
+        { "slug": "02-glon-w-wodzie", "tytul": "Glon w wodzie" },
+        { "slug": "03-meduzy", "tytul": "Meduzy i przezroczystość" },
+        { "slug": "04-symetria-haeckla", "tytul": "Symetria Haeckla" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: glon w akwareli" }
+      ]
     },
     {
       "id": "B4", "sciezka": "B", "slug": "ptaki", "tytul": "Ptaki",

@@ -3,9 +3,12 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
+import { useKonto } from '@/lib/konto';
 import { dzisiaj } from '@/lib/magazyn';
 import { przygotujZdjecie, usePrace, usunPrace, zapiszPrace, type Praca } from '@/lib/prace';
-import { Button, FileDropzone, Input, Select, StateBlock, Textarea, useToast } from './ds';
+import { useStanSynchronizacji } from '@/lib/synchronizacja';
+import { Badge, Button, Dialog, FileDropzone, Input, Select, StateBlock, Textarea, useToast } from './ds';
+import { KopiaPrac } from './KopiaPrac';
 import { Markdown } from './Markdown';
 
 type Opcja = { value: string; label: string };
@@ -16,7 +19,32 @@ function useAdresObrazu(b: Blob) {
   return url;
 }
 
+/** Where the works are kept, in one or two sentences: here only, or on the account too. */
+function GdzieSaPrace() {
+  const konto = useKonto();
+  const synchro = useStanSynchronizacji();
+  if (konto.stan === 'wczytywanie') return null;
+  if (konto.stan === 'wylaczone') return <p className="gdzie-prace">Prace są tylko w tej przeglądarce. Co jakiś czas pobierz kopię, żeby ich nie stracić.</p>;
+  if (konto.stan === 'gosc') {
+    return (
+      <p className="gdzie-prace">
+        Prace są tylko w tej przeglądarce. <Link href="/konto">Zaloguj się</Link>, a zapiszą się na Twoim koncie i zobaczysz je na każdym urządzeniu.
+      </p>
+    );
+  }
+  const klopot = synchro.stan === 'blad' || synchro.stan === 'offline' || (synchro.stan === 'gotowe' && synchro.prace.bledy > 0);
+  return (
+    <p className="gdzie-prace" role="status">
+      {klopot
+        ? 'Część zmian nie jest jeszcze na koncie. Są bezpieczne w tej przeglądarce, spróbuję ponownie za kilka minut.'
+        : 'Prace zapisują się na Twoim koncie. Widzisz je tylko Ty.'}
+    </p>
+  );
+}
+
 function KartaPracy({ p, nazwaModulu, asystent }: { p: Praca; nazwaModulu: string; asystent: boolean }) {
+  const [pytaOUsuniecie, setPytaOUsuniecie] = useState(false);
+  const konto = useKonto();
   const url = useAdresObrazu(p.obraz);
   const { notify } = useToast();
   return (
@@ -31,6 +59,11 @@ function KartaPracy({ p, nazwaModulu, asystent }: { p: Praca; nazwaModulu: strin
           {p.data}
           {nazwaModulu && ` · ${nazwaModulu}`}
         </p>
+        {konto.stan === 'zalogowana' && !p.konto && (
+          <div>
+            <Badge tone="neutral">Jeszcze nie na koncie</Badge>
+          </div>
+        )}
         {p.notatka && <p className="praca__notatka">{p.notatka}</p>}
         {p.ocena && (
           <details className="praca__ocena">
@@ -44,17 +77,42 @@ function KartaPracy({ p, nazwaModulu, asystent }: { p: Praca; nazwaModulu: strin
               {p.ocena ? 'Oceń jeszcze raz' : 'Oceń z asystentem'}
             </Link>
           )}
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={async () => {
-              await usunPrace(p.id);
-              notify({ tone: 'info', title: 'Praca usunięta' });
-            }}
-          >
+          <Button variant="ghost" size="sm" onClick={() => setPytaOUsuniecie(true)}>
             Usuń
           </Button>
         </div>
+        <Dialog
+          open={pytaOUsuniecie}
+          onClose={() => setPytaOUsuniecie(false)}
+          title="Usunąć tę pracę?"
+          size="sm"
+          footer={
+            <>
+              <Button variant="secondary" onClick={() => setPytaOUsuniecie(false)}>
+                Zostaw
+              </Button>
+              <Button
+                tone="critical"
+                onClick={async () => {
+                  try {
+                    await usunPrace(p);
+                    notify({ tone: 'info', title: 'Praca usunięta' });
+                  } catch (e) {
+                    console.error('[prace] usunięcie się nie udało', e);
+                    setPytaOUsuniecie(false);
+                    notify({ tone: 'critical', title: 'Nie udało się usunąć pracy', description: 'Przeglądarka odmówiła zapisu.', duration: null });
+                  }
+                }}
+              >
+                Usuń
+              </Button>
+            </>
+          }
+        >
+          <p>
+            „{p.tytul || 'Bez tytułu'}” zniknie z tej przeglądarki{p.konto && ', z konta i z innych urządzeń'}. Tego nie da się cofnąć.
+          </p>
+        </Dialog>
       </div>
     </li>
   );
@@ -76,6 +134,8 @@ export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent:
     setZapisuje(true);
     try {
       const obraz = await przygotujZdjecie(plik);
+      // Asks the browser not to clear the gallery when it runs short of space; it may refuse.
+      void navigator.storage?.persist?.().catch(() => false);
       await zapiszPrace({ id: crypto.randomUUID(), modul, tytul: tytul.trim(), notatka: notatka.trim(), data: dzisiaj(), obraz });
       setPlik(null);
       setTytul('');
@@ -102,8 +162,8 @@ export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent:
         />
         {plik && <p className="dodaj-prace__plik">Wybrane: {plik.name}</p>}
         <Select label="Moduł" options={[{ value: '', label: 'Poza kursem' }, ...moduly]} value={modul} onChange={(e) => setModul(e.target.value)} />
-        <Input label="Tytuł" value={tytul} onChange={(e) => setTytul(e.target.value)} placeholder="np. Liść klonu, grafit" />
-        <Textarea label="Notatka" rows={3} value={notatka} onChange={(e) => setNotatka(e.target.value)} description="Okaz, materiały, czas, co było trudne." />
+        <Input label="Tytuł" maxLength={300} value={tytul} onChange={(e) => setTytul(e.target.value)} placeholder="np. Liść klonu, grafit" />
+        <Textarea label="Notatka" maxLength={10000} rows={3} value={notatka} onChange={(e) => setNotatka(e.target.value)} description="Okaz, materiały, czas, co było trudne." />
         <Button onClick={dodaj} disabled={!plik || zapisuje}>
           {zapisuje ? 'Zapisuję…' : 'Dodaj do galerii'}
         </Button>
@@ -111,6 +171,7 @@ export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent:
 
       <section aria-labelledby="galeria">
         <h2 id="galeria" className="sekcja__tytul">Galeria</h2>
+        <GdzieSaPrace />
         {prace === null ? (
           <StateBlock state="loading" title="Wczytywanie prac" />
         ) : prace.length === 0 ? (
@@ -123,6 +184,8 @@ export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent:
           </ul>
         )}
       </section>
+
+      {prace !== null && <KopiaPrac ile={prace.length} />}
     </>
   );
 }

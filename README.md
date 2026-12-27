@@ -67,7 +67,7 @@ Asystent (Claude) ma oceniać zdjęcie pracy według listy kontrolnej lekcji i p
 
 - **Treść to dane.** Lekcje to pliki Markdown, a moduły, mistrzowie i ryciny to pliki JSON w [`content/`](content/). Aplikacja je wyświetla.
 - **Rysunki z kodu.** Kształty liczą czyste funkcje w [`src/lib/`](src/lib/) (filotaksja, łuski, mieszanie farb, pióra), sprawdzane testami, a komponenty React rysują z nich SVG.
-- **Dane zostają u Ciebie.** Postęp jest w `localStorage`, zdjęcia prac w IndexedDB, zmniejszone i bez EXIF i GPS. Zdjęcie wysłane do asystenta trafi przez Vercel AI Gateway do modelu Claude tylko do oceny; kurs go nie zapisuje.
+- **Dane zostają u Ciebie.** Postęp jest w `localStorage`, zdjęcia prac w IndexedDB, zmniejszone i bez EXIF i GPS. Prace można pobrać w jednym pliku. Konto (logowanie Google, Supabase) jest dodatkiem: przenosi postęp i prace między urządzeniami, a dostęp do nich ma tylko ich autor. Zdjęcie wysłane do asystenta trafi przez Vercel AI Gateway do modelu Claude tylko do oceny; kurs go nie zapisuje.
 - **Design system.** Interfejs stoi na [Big Hat](https://konstancja-tanjga.github.io/bighat-design-system/), który zaprojektowałam. Kurs nadaje mu własne motywy: jasny „Zielnik” i ciemny „Pracownia nocą”. Tytuły są złożone Półtawskim Nowym, a tekst Brygadą 1918.
 - **Stos.** Next.js 16 (App Router), React 19, TypeScript, AI SDK. Wdrożenie na Vercelu.
 
@@ -76,12 +76,12 @@ Asystent (Claude) ma oceniać zdjęcie pracy według listy kontrolnej lekcji i p
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm test         # testy rysunków, odznak i asystenta
+npm test         # testy rysunków, odznak, synchronizacji i bazy
 npm run lint
 npm run build
 ```
 
-Testy wymagają Node 22.18 lub nowszego. Asystent działa z `ASYSTENT_WLACZONY=true` i dostępem do Vercel AI Gateway (na Vercelu przez OIDC, lokalnie przez `AI_GATEWAY_API_KEY` w `.env.local`).
+Testy wymagają Node 22.18 lub nowszego. Konta włączają zmienne z [`.env.example`](.env.example) i migracje z `supabase/migrations/`. Asystent odpowiada tylko zalogowanym (10 pytań dziennie na konto, 100 na cały kurs) i działa z włączonymi kontami, `ASYSTENT_WLACZONY=true` i dostępem do Vercel AI Gateway (na Vercelu przez OIDC, lokalnie przez `AI_GATEWAY_API_KEY` w `.env.local`).
 
 ```
 content/         moduły i lekcje (Markdown), mistrzowie, ryciny (JSON)

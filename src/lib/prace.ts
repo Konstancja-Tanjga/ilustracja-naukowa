@@ -1,24 +1,27 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { czesciKopii, type PracaZKopii } from './kopiaPrac';
+import { utworzMagazyn } from './magazyn';
+import { czas, type OpisPracy, type Usuniete } from './scalaniePrac';
 
 /**
  * "Moje prace": photos of my drawings and paintings, kept in this browser's
  * IndexedDB (they are too big for localStorage). Each photo is re-encoded to
  * a JPEG of at most 1600 px on its longer side, which also strips EXIF and
- * GPS. The assistant's feedback is saved with the work it was about.
+ * GPS. The assistant's feedback is saved with the work it was about. Signed
+ * in, the works also go to the account (synchronizacjaPrac.ts).
  */
-export type Praca = {
-  id: string;
-  /** Module slug, or '' for a work outside the course. */
-  modul: string;
-  tytul: string;
-  notatka: string;
-  /** Local date, YYYY-MM-DD. */
-  data: string;
-  obraz: Blob;
-  ocena?: { tekst: string; data: string; lekcja?: string };
-};
+export type Praca = OpisPracy & { obraz: Blob };
+
+const czyUsuniete = (v: unknown): v is Usuniete =>
+  typeof v === 'object' &&
+  v !== null &&
+  !Array.isArray(v) &&
+  Object.values(v).every((u) => typeof u === 'object' && u !== null && typeof (u as { zmieniono?: unknown }).zmieniono === 'string');
+
+/** Works deleted here, kept until the account hears of it. */
+export const magazynUsunietych = utworzMagazyn<Usuniete>('in:prace:usuniete:v1', czyUsuniete);
 
 const BAZA = 'in-prace';
 const MAGAZYN = 'prace';
@@ -39,15 +42,40 @@ async function transakcja<T>(tryb: IDBTransactionMode, cb: (s: IDBObjectStore) =
     const r = cb(t.objectStore(MAGAZYN));
     t.oncomplete = () => ok(r.result);
     t.onerror = () => blad(t.error);
-  });
+    t.onabort = () => blad(t.error);
+  }).finally(() => db.close()) as Promise<T>;
+}
+
+/** Changes the works in one transaction: `cb` gets the store and must only use its requests. */
+async function zmien(cb: (s: IDBObjectStore) => void): Promise<void> {
+  const db = await otworz();
+  return new Promise<void>((ok, blad) => {
+    const t = db.transaction(MAGAZYN, 'readwrite');
+    t.oncomplete = () => ok();
+    t.onerror = () => blad(t.error);
+    t.onabort = () => blad(t.error);
+    cb(t.objectStore(MAGAZYN));
+  }).finally(() => db.close());
 }
 
 let pamiec: Praca[] | null = null;
 const sluchacze = new Set<() => void>();
 const oglos = () => sluchacze.forEach((s) => s());
 
+/** The works as they are stored now. */
+export const odczytajPrace = () => transakcja<Praca[]>('readonly', (s) => s.getAll() as IDBRequest<Praca[]>);
+
+const poZmianie = new Set<() => void>();
+/** Calls `cb` after a change made here by hand (not one the account brought). Returns the unsubscribe. */
+export function naZmianePrac(cb: () => void) {
+  poZmianie.add(cb);
+  return () => {
+    poZmianie.delete(cb);
+  };
+}
+
 async function wczytaj() {
-  const wszystkie = await transakcja<Praca[]>('readonly', (s) => s.getAll() as IDBRequest<Praca[]>);
+  const wszystkie = await odczytajPrace();
   pamiec = wszystkie.sort((a, b) => b.data.localeCompare(a.data) || b.id.localeCompare(a.id));
   oglos();
 }
@@ -74,13 +102,79 @@ export function usePrace() {
 }
 
 export async function zapiszPrace(p: Praca) {
-  await transakcja('readwrite', (s) => s.put(p));
+  await transakcja('readwrite', (s) => s.put({ ...p, zmieniono: new Date().toISOString() }));
+  await wczytaj();
+  poZmianie.forEach((cb) => cb());
+}
+
+/** Deletes a work here and, for a signed-in person, on the account with the next pass. */
+export async function usunPrace(p: Praca) {
+  // The note comes first: were it missing, the next pass would bring the work back from the account.
+  const zmieniono = new Date().toISOString();
+  if (!magazynUsunietych.zapisz({ ...magazynUsunietych.odczytajAktualne(), [p.id]: { zmieniono, ...(p.konto ? { konto: p.konto } : {}) } })) {
+    throw new Error('the browser refused to note the deletion');
+  }
+  await transakcja('readwrite', (s) => s.delete(p.id));
+  await wczytaj();
+  poZmianie.forEach((cb) => cb());
+}
+
+/** Saves what the account says, unless the work changed or was deleted here since `bylo` was read. */
+export async function zapiszZKonta(p: Praca, bylo: Praca | null) {
+  await zmien((s) => {
+    const r = s.get(p.id) as IDBRequest<Praca | undefined>;
+    r.onsuccess = () => {
+      const teraz = r.result;
+      if (bylo ? teraz && teraz.zmieniono === bylo.zmieniono : !teraz) s.put(p);
+    };
+  });
   await wczytaj();
 }
 
-export async function usunPrace(id: string) {
-  await transakcja('readwrite', (s) => s.delete(id));
+/** Deletes a work deleted on another device, unless it changed here since `bylo` was read. */
+export async function usunZKonta(bylo: Praca) {
+  await zmien((s) => {
+    const r = s.get(bylo.id) as IDBRequest<Praca | undefined>;
+    r.onsuccess = () => {
+      if (r.result && r.result.zmieniono === bylo.zmieniono) s.delete(bylo.id);
+    };
+  });
   await wczytaj();
+}
+
+/** All works as one file to keep. */
+export async function kopiaPrac(): Promise<Blob> {
+  const prace = await odczytajPrace();
+  const zObrazami = [];
+  for (const p of prace) zObrazami.push({ ...p, obraz: await blobNaDataUrl(p.obraz) });
+  return new Blob(czesciKopii(zObrazami, new Date().toISOString()), { type: 'application/json' });
+}
+
+/**
+ * Adds a backup's works to the gallery, all or none. One already here stays
+ * unless the backup's is newer. A work brought back counts as changed now, so
+ * a deletion the account remembers does not take it away again.
+ */
+export async function wczytajKopie(zKopii: PracaZKopii[]) {
+  const teraz = new Date().toISOString();
+  const dodane: string[] = [];
+  await zmien((s) => {
+    for (const { jpeg, ...opis } of zKopii) {
+      const r = s.get(opis.id) as IDBRequest<Praca | undefined>;
+      r.onsuccess = () => {
+        const tu = r.result;
+        if (tu && czas(tu.zmieniono) >= czas(opis.zmieniono)) return;
+        s.put({ ...opis, zmieniono: teraz, obraz: new Blob([jpeg], { type: 'image/jpeg' }), ...(tu?.konto ? { konto: tu.konto } : {}) });
+        dodane.push(opis.id);
+      };
+    }
+  });
+  const usuniete = { ...magazynUsunietych.odczytajAktualne() };
+  for (const id of dodane) delete usuniete[id];
+  magazynUsunietych.zapisz(usuniete);
+  await wczytaj();
+  poZmianie.forEach((cb) => cb());
+  return { dodane: dodane.length, pominiete: zKopii.length - dodane.length };
 }
 
 /** Re-encodes a photo to a JPEG of at most `bok` px on its longer side (drops EXIF/GPS). */

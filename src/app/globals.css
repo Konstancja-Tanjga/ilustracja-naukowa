@@ -1838,3 +1838,22 @@ path.sch__olowkowy { fill: none; stroke: #9c978c; stroke-width: 1.4; stroke-line
 .konto__dane dd {
   margin: 0;
 }
+
+/* ---------- Moje prace: where they are kept, the backup ---------- */
+.gdzie-prace {
+  max-width: 40rem;
+  margin: 0 0 var(--bh-gap-loose);
+  color: var(--bh-text-secondary);
+}
+.gdzie-prace a {
+  color: var(--bh-text-link);
+}
+.kopia-prac {
+  display: grid;
+  gap: var(--bh-gap-normal);
+  max-width: 40rem;
+  margin-top: var(--in-space-block);
+}
+.kopia-prac p {
+  margin: 0;
+}

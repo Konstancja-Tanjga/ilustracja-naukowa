@@ -4,9 +4,12 @@ import { useSyncExternalStore } from 'react';
 import { supabase } from './konto';
 import { magazynPostepu, magazynSladow } from './postep';
 import { scal, type WierszPostepu } from './scalanie';
+import type { WynikPrac } from './scalaniePrac';
+import { synchronizujPrace } from './synchronizacjaPrac';
 
 /*
- * Keeps finished lessons in step with the account: read the account's rows,
+ * Keeps finished lessons and "Moje prace" (synchronizacjaPrac.ts) in step with
+ * the account. For lessons: read the account's rows,
  * merge them with this browser's by the newer change (scalanie.ts), save the
  * result here and send the account what it lacks. Local-first: without a
  * connection nothing is lost, the next pass sends it.
@@ -15,7 +18,7 @@ import { scal, type WierszPostepu } from './scalanie';
 export type StanSynchronizacji =
   | { stan: 'czeka' }
   | { stan: 'trwa' }
-  | { stan: 'gotowe'; kiedy: string; pobrane: number; wyslane: number }
+  | { stan: 'gotowe'; kiedy: string; pobrane: number; wyslane: number; prace: WynikPrac }
   | { stan: 'offline' }
   | { stan: 'blad'; opis: string };
 
@@ -55,6 +58,12 @@ async function przepustka() {
     return;
   }
   ustawStan({ stan: 'trwa' });
+  const { data: sesja } = await sb.auth.getSession();
+  const konto = sesja.session?.user.id;
+  if (!konto) {
+    zapomnijStan();
+    return;
+  }
   const { data, error } = await sb.from('lesson_progress').select('klucz, ukonczona_dnia, updated_at');
   if (error) {
     console.error('[konto] reading progress failed', error);
@@ -81,7 +90,15 @@ async function przepustka() {
       return;
     }
   }
-  ustawStan({ stan: 'gotowe', kiedy: new Date().toISOString(), pobrane, wyslane: wynik.doWyslania.length });
+  let prace: WynikPrac;
+  try {
+    prace = await synchronizujPrace(sb, konto);
+  } catch (e) {
+    console.error('[konto] syncing works failed', e);
+    ustawStan({ stan: 'blad', opis: (e as { message?: string }).message ?? 'nieznany błąd' });
+    return;
+  }
+  ustawStan({ stan: 'gotowe', kiedy: new Date().toISOString(), pobrane, wyslane: wynik.doWyslania.length, prace });
 }
 
 /** Rows from the server, minus any that are not in the shape this code expects. */

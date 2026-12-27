@@ -21,4 +21,4 @@
 
 ## Praca modułu
 
-Arkusz sześciu tekstur na jednym okazie. Wrzuć zdjęcie do Moich prac i daj je do oceny asystentowi.
+Arkusz sześciu tekstur na jednym okazie. Wrzuć zdjęcie do Moich prac i sprawdź pracę według listy kontrolnej.

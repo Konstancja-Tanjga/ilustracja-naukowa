@@ -20,4 +20,4 @@
 
 ## Praca modułu
 
-Plansza złożona z wcześniejszych prac. Wrzuć zdjęcie albo skan do Moich prac i daj je do oceny asystentowi.
+Plansza złożona z wcześniejszych prac. Wrzuć zdjęcie albo skan do Moich prac i sprawdź pracę według listy kontrolnej.

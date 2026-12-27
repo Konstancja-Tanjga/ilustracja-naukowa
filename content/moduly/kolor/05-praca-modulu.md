@@ -22,7 +22,7 @@ Jedna kartka, która zostanie z Tobą na cały kurs: koło barw z Twoich sześci
 
 ## Dodaj do Moich prac
 
-Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=kolor) z modułem A4 i poproś asystenta o ocenę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie chaber bławatek i dostaniesz odznakę „Paleta”.
+Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=kolor) z modułem A4 i sprawdź pracę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie chaber bławatek i dostaniesz odznakę „Paleta”.
 
 ## Lista kontrolna
 

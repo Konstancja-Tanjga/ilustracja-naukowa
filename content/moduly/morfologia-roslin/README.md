@@ -20,4 +20,4 @@
 
 ## Praca modułu
 
-Arkusz sekcji kwiatu z czterema widokami. Wrzuć zdjęcie do Moich prac i daj je do oceny asystentowi.
+Arkusz sekcji kwiatu z czterema widokami. Wrzuć zdjęcie do Moich prac i sprawdź pracę według listy kontrolnej.

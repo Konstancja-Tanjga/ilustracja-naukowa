@@ -23,7 +23,7 @@ Fiołek trójbarwny albo bratek, od lekkiego szkicu do wypolerowanych płatków.
 
 ## Dodaj do Moich prac
 
-Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=kredki) z modułem A6 i poproś asystenta o ocenę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie fiołek trójbarwny i dostaniesz odznakę „Warstwa po warstwie”.
+Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=kredki) z modułem A6 i sprawdź pracę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie fiołek trójbarwny i dostaniesz odznakę „Warstwa po warstwie”.
 
 ## Lista kontrolna
 

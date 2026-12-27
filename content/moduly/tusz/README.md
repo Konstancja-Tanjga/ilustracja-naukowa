@@ -20,4 +20,4 @@
 
 ## Praca modułu
 
-Ten sam okaz, odcinek liścia paproci, w trzech technikach: linia, kreskowanie i puentylizm. Wrzuć zdjęcie do Moich prac i daj je do oceny asystentowi.
+Ten sam okaz, odcinek liścia paproci, w trzech technikach: linia, kreskowanie i puentylizm. Wrzuć zdjęcie do Moich prac i sprawdź pracę według listy kontrolnej.

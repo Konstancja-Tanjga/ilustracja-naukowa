@@ -15,7 +15,7 @@ export default async function AsystentPage() {
         <StateBlock
           state="empty"
           title="Asystent jest w przygotowaniu"
-          description="Na razie sprawdź pracę według listy kontrolnej na końcu modułu i dodaj jej zdjęcie do Moich prac."
+          description="Na razie sprawdź pracę według listy kontrolnej na końcu lekcji i dodaj jej zdjęcie do Moich prac."
         />
       </div>
     );

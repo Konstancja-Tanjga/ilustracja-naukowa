@@ -19,4 +19,4 @@ Nie potrzebujesz doświadczenia w rysowaniu. Ten moduł nie uczy jeszcze cieniow
 
 ## Praca modułu
 
-Arkusz 20 szkiców liści po 2 minuty i jeden liść narysowany dokładnie w skali 1:1, z podziałką i podpisem. Wrzuć zdjęcie obu do Moich prac i daj je do oceny asystentowi.
+Arkusz 20 szkiców liści po 2 minuty i jeden liść narysowany dokładnie w skali 1:1, z podziałką i podpisem. Wrzuć zdjęcie obu do Moich prac i sprawdź pracę według listy kontrolnej.

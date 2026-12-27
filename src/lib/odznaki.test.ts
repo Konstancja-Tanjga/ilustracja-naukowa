@@ -35,3 +35,11 @@ test('stanModulow: plant needs every lesson, badge needs a work too', () => {
 test('wyroznienia: nothing earned from an empty start', () => {
   assert.ok(wyroznienia({}, [], '2026-12-19').every((w) => !w.zdobyte));
 });
+
+test('wyroznienia: with the assistant off, its achievement shows only once earned', () => {
+  const ma = (prace: { modul: string; data: string; ocena?: unknown }[], asystent: boolean) =>
+    wyroznienia({}, prace, '2026-12-19', asystent).some((w) => w.id === 'pierwsza-korekta');
+  assert.equal(ma([], true), true);
+  assert.equal(ma([], false), false);
+  assert.equal(ma([{ modul: 'tusz', data: '2026-12-18', ocena: {} }], false), true);
+});

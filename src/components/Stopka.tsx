@@ -9,7 +9,7 @@ export function Stopka() {
         <div className="stopka__marka">
           <p className="stopka__nazwa">{NAZWA}</p>
           <p className="stopka__opis">
-            Prywatny kurs ilustracji naukowej: rysunek i malarstwo roślin, ptaków, owadów i życia morza, od pierwszego
+            Kurs ilustracji naukowej: rysunek i malarstwo roślin, ptaków, owadów i życia morza, od pierwszego
             szkicu do planszy gotowej do druku.
           </p>
           <p className="stopka__autorzy">

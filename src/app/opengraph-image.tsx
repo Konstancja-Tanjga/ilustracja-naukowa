@@ -24,7 +24,7 @@ const TEKST_DRUGI = '#3f4a41';
 const AKCENT = '#2f5d3a';
 const BARWY = { tusz: '#28332a', olowek: '#a7a99c', ziel: '#6f9a5e' };
 
-// A plant is drawn in a 120 × 200 box; these are its size on the card and where its stem stands.
+// A plant is drawn in a 120 × 200 box; these are its size on the card, where its stem stands (`lodyga`) and the top of its box (`y`).
 const ROSLINA = { width: 276, height: 460 };
 const ROSLINY_KARTY = [
   { id: 'rumianek', kwitnie: false, lodyga: 92, y: 34 },

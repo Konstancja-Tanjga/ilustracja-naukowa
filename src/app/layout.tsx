@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   description: `Kurs ilustracji naukowej: rysunek i malarstwo przyrody, od szkicu do planszy. Pomysł i treść: ${AUTORKA}; projekt i kod z Claude.`,
   authors: [{ name: AUTORKA }],
   creator: AUTORKA,
-  // Titles, descriptions and the card (opengraph-image.tsx) of every page come from its own metadata.
+  // A page's preview takes its own title and description; the card (opengraph-image.tsx) is shared by all.
   openGraph: { type: 'website', locale: 'pl_PL', siteName: NAZWA },
   twitter: { card: 'summary_large_image', site: X, creator: X },
 };

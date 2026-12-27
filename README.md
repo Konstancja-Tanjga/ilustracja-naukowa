@@ -94,7 +94,7 @@ Szczegóły techniczne: [CLAUDE.md](CLAUDE.md).
 
 ## Ryciny
 
-Dawne plansze pochodzą z Wikimedia Commons i są w domenie publicznej albo na licencji CC0. Pod każdą są autor, dzieło, rok i link do źródła.
+Dawne plansze pochodzą z Wikimedia Commons, a kilka (Edith Holden) z książki zeskanowanej przez Internet Archive i są w domenie publicznej albo na licencji CC0. Pod każdą są autor, dzieło, rok i link do źródła.
 
 ## Rodzina kursów
 

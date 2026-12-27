@@ -1,7 +1,7 @@
 {
   "sciezki": [
     { "id": "A", "nazwa": "Warsztat", "opis": "Techniki: patrzenie, grafit, tusz, kolor, akwarela, kredki, tekstury i kompozycja planszy." },
-    { "id": "B", "nazwa": "Działy", "opis": "Techniki zastosowane do grup organizmów: rośliny, morze, ptaki, owady, gady i płazy, szkicownik terenowy." },
+    { "id": "B", "nazwa": "Działy", "opis": "Techniki zastosowane do grup organizmów: rośliny, morze, ptaki, owady, grzyby, gady i płazy, szkicownik terenowy." },
     { "id": "P", "nazwa": "Projekt końcowy", "opis": "Jedna pełna plansza naukowa z własnego okazu." }
   ],
   "moduly": [
@@ -188,14 +188,28 @@
       ]
     },
     {
-      "id": "B6", "sciezka": "B", "slug": "gady-i-plazy", "tytul": "Gady i płazy",
+      "id": "B6", "sciezka": "B", "slug": "grzyby", "tytul": "Grzyby",
+      "krotko": "Owocnik, przekrój, blaszki i rurki, wysyp zarodników, akwarela.",
+      "praca": "Plansza muchomora czerwonego akwarelą.",
+      "roslina": "zawilec-gajowy", "odznaka": "Wysyp", "patron": "sowerby",
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-budowa-owocnika", "tytul": "Budowa owocnika" },
+        { "slug": "02-przekroj", "tytul": "Przekrój" },
+        { "slug": "03-blaszki-i-rurki", "tytul": "Blaszki, rurki i kolce" },
+        { "slug": "04-wysyp-zarodnikow", "tytul": "Wysyp zarodników" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: muchomor akwarelą" }
+      ]
+    },
+    {
+      "id": "B7", "sciezka": "B", "slug": "gady-i-plazy", "tytul": "Gady i płazy",
       "krotko": "Łuski, wilgotna skóra, kredki.",
       "praca": "Żaba albo jaszczurka kredkami.",
       "roslina": "kosaciec-zolty", "odznaka": "Łuska", "patron": "seba",
       "gotowy": false
     },
     {
-      "id": "B7", "sciezka": "B", "slug": "szkicownik-terenowy", "tytul": "Szkicownik terenowy",
+      "id": "B8", "sciezka": "B", "slug": "szkicownik-terenowy", "tytul": "Szkicownik terenowy",
       "krotko": "Szybkie notatki, lettering, mapki, dane.",
       "praca": "Osiem stron szkicownika.",
       "roslina": "krwawnik", "odznaka": "W terenie", "patron": "holden",

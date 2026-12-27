@@ -739,6 +739,48 @@
       "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Haeckel_Tineida.jpg/960px-Haeckel_Tineida.jpg",
       "szer": 960,
       "wys": 1355
+    },
+    {
+      "id": "haeckel-basimycetes",
+      "mistrz": "haeckel",
+      "podpis": "Grzyby podstawkowe (Basimycetes)",
+      "alt": "Owocniki grzybów na czarnym tle: sromotniki z siateczkową osłoną jak spódnica, czernidłak kołpakowaty, gwiazdosz i mniejsze grzyby z kapeluszami w przekroju",
+      "autor": "Ernst Haeckel",
+      "dzielo": "Kunstformen der Natur",
+      "rok": "1904",
+      "licencja": "Public domain",
+      "strona": "https://commons.wikimedia.org/wiki/File:Haeckel_Basimycetes.jpg",
+      "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Haeckel_Basimycetes.jpg/960px-Haeckel_Basimycetes.jpg",
+      "szer": 960,
+      "wys": 1361
+    },
+    {
+      "id": "haeckel-ascomycetes",
+      "mistrz": "haeckel",
+      "podpis": "Workowce (Ascomycetes)",
+      "alt": "Drobne grzyby workowe w powiększeniu na czarnym tle: rozgałęzione strzępki, promieniste kulki zarodni i fałdowane owocniki",
+      "autor": "Ernst Haeckel",
+      "dzielo": "Kunstformen der Natur",
+      "rok": "1904",
+      "licencja": "Public domain",
+      "strona": "https://commons.wikimedia.org/wiki/File:Haeckel_Ascomycetes.jpg",
+      "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Haeckel_Ascomycetes.jpg/960px-Haeckel_Ascomycetes.jpg",
+      "szer": 960,
+      "wys": 1341
+    },
+    {
+      "id": "haeckel-mycetozoa",
+      "mistrz": "haeckel",
+      "podpis": "Śluzowce (Mycetozoa)",
+      "alt": "Zarodnie śluzowców w powiększeniu na czarnym tle: siateczkowe kulki na cienkich nóżkach, główki jak grzybki i kręte sznury",
+      "autor": "Ernst Haeckel",
+      "dzielo": "Kunstformen der Natur",
+      "rok": "1904",
+      "licencja": "Public domain",
+      "strona": "https://commons.wikimedia.org/wiki/File:Haeckel_Mycetozoa.jpg",
+      "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Haeckel_Mycetozoa.jpg/960px-Haeckel_Mycetozoa.jpg",
+      "szer": 960,
+      "wys": 1347
     }
   ]
 }

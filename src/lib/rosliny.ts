@@ -27,6 +27,7 @@ export const ROSLINY: Record<string, Roslina> = {
   wrzos: { nazwa: 'wrzos zwyczajny', lacina: 'Calluna vulgaris', lisc: 'igla', liscie: 6, kwiat: { platki: 1, kolor: '#b672b0', srodek: '#e7c9e5', ksztalt: 'kolos' } },
   'koniczyna-czerwona': { nazwa: 'koniczyna łąkowa', lacina: 'Trifolium pratense', lisc: 'sercowaty', liscie: 3, kwiat: { platki: 18, kolor: '#c94f7c', srodek: '#e48aa9', ksztalt: 'waski' } },
   'kosaciec-zolty': { nazwa: 'kosaciec żółty', lacina: 'Iris pseudacorus', lisc: 'trawa', liscie: 3, kwiat: { platki: 3, kolor: '#f0c419', srodek: '#7a5a12', ksztalt: 'dzwonek' } },
+  'zawilec-gajowy': { nazwa: 'zawilec gajowy', lacina: 'Anemone nemorosa', lisc: 'pierzasty', liscie: 3, kwiat: { platki: 6, kolor: '#f7f3ec', srodek: '#e5c23a', ksztalt: 'okragly' } },
   krwawnik: { nazwa: 'krwawnik pospolity', lacina: 'Achillea millefolium', lisc: 'pierzasty', liscie: 3, kwiat: { platki: 7, kolor: '#f3eee3', srodek: '#d9cfae', ksztalt: 'okragly' } },
   storczyk: { nazwa: 'storczyk plamisty', lacina: 'Dactylorhiza maculata', lisc: 'lancetowaty', liscie: 3, kwiat: { platki: 1, kolor: '#cf8fc4', srodek: '#f3dcef', ksztalt: 'kolos' } },
 };

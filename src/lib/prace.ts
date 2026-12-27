@@ -76,7 +76,7 @@ export function naZmianePrac(cb: () => void) {
 
 async function wczytaj() {
   const wszystkie = await odczytajPrace();
-  pamiec = wszystkie.sort((a, b) => b.data.localeCompare(a.data) || b.id.localeCompare(a.id));
+  pamiec = wszystkie.sort((a, b) => b.data.localeCompare(a.data) || (b.zmieniono ?? '').localeCompare(a.zmieniono ?? '') || b.id.localeCompare(a.id));
   oglos();
 }
 

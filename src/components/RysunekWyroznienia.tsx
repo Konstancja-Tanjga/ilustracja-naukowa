@@ -6,7 +6,8 @@ import type { IdWyroznienia } from '@/lib/odznaki';
  * The picture of an achievement. As with the herbarium's plants, an earned one
  * is inked and coloured, and one still to earn is the pencil outline a plate
  * starts as. Counts are drawn, not decorative: ten leaves for ten lessons,
- * fifty in the tree's crown, twelve rings for twelve weeks. The name beside it
+ * fifty in the tree's crown, twelve rings for twelve weeks. The ink and colours
+ * are fixed, so an earned one lies on light paper in the dark theme too. The name beside it
  * says what it is, so the picture is hidden from screen readers.
  */
 export function RysunekWyroznienia({ id, zdobyte }: { id: IdWyroznienia; zdobyte: boolean }) {
@@ -15,9 +16,10 @@ export function RysunekWyroznienia({ id, zdobyte }: { id: IdWyroznienia; zdobyte
     <svg
       viewBox="0 0 120 120"
       className="wyroznienie__rysunek"
+      data-zdobyte={zdobyte ? '' : undefined}
       aria-hidden="true"
       fill="none"
-      stroke={zdobyte ? 'var(--in-tusz)' : 'var(--in-olowek)'}
+      stroke={zdobyte ? '#28332a' : 'var(--in-olowek)'}
       strokeWidth={1.3}
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -170,7 +172,7 @@ const RYSUNKI: Record<IdWyroznienia, (f: Farba) => ReactNode> = {
   'piec-technik': (f) => (
     <>
       <path d="M60,18 C92,18 112,38 110,64 C109,82 94,84 84,80 C74,77 68,84 72,92 C76,101 68,106 56,104 C28,102 10,84 10,60 C10,36 32,18 60,18Z" fill={f('#e6c48e')} />
-      <ellipse cx={56} cy={86} rx={7} ry={6} fill={f('var(--in-papier)')} />
+      <ellipse cx={56} cy={86} rx={7} ry={6} fill={f('var(--in-ton-1)')} />
       {(
         [
           [28, 68, '#d2553c'],

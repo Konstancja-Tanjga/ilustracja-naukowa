@@ -204,12 +204,13 @@ export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent:
 
       <Dialog
         open={dodaje}
-        onClose={() => setDodaje(false)}
+        // closing would not stop a save already on its way, and would hide its failure
+        onClose={() => !zapisuje && setDodaje(false)}
         title="Dodaj pracę"
         size="lg"
         footer={
           <>
-            <Button variant="secondary" onClick={() => setDodaje(false)}>
+            <Button variant="secondary" disabled={zapisuje} onClick={() => setDodaje(false)}>
               Anuluj
             </Button>
             <Button onClick={dodaj} disabled={!plik || zapisuje}>
@@ -225,7 +226,6 @@ export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent:
               label="Zdjęcie pracy"
               description="Z góry, w dziennym świetle. Zmniejszamy je do 1600 px i usuwamy dane GPS."
               accept="image/*"
-              error={blad || undefined}
               onFiles={(f) => {
                 setBlad('');
                 setPlik(f[0] ?? null);
@@ -242,6 +242,11 @@ export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent:
             <Input label="Tytuł" maxLength={300} value={tytul} onChange={(e) => setTytul(e.target.value)} placeholder="np. Liść klonu, grafit" />
             <Textarea label="Notatka" maxLength={10000} rows={2} value={notatka} onChange={(e) => setNotatka(e.target.value)} description="Okaz, materiały, czas, co było trudne." />
           </div>
+          {blad && (
+            <p className="dodaj-prace__blad" role="alert">
+              {blad}
+            </p>
+          )}
         </div>
       </Dialog>
 

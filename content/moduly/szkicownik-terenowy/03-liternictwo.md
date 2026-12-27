@@ -2,7 +2,12 @@
 
 Napis to część rysunku. Nazwa polska prostym pismem, łacińska kursywą, a data i miejsce małymi wersalikami, zawsze na liniach pomocniczych.
 
-## Trzy rodzaje napisów
+## Pięć rodzajów pisma
+
+<schemat data-id="rodzaje-liternictwa">
+</schemat>
+
+Każdy rodzaj ma jedno zadanie i jedno miejsce na planszy. Nie mieszaj ich.
 
 <schemat data-id="liternictwo">
 </schemat>
@@ -20,7 +25,7 @@ Linie rysujesz ołówkiem 2H i lekko, a po napisaniu wycierasz. Wysokość x, cz
 
 </margines>
 
-<karuzela data-tytul="Rysowane z natury" data-id="durer-darn durer-zajac north-dzbanecznik north-kaktus north-mangostan audubon-sokol-wedrowny">
+<karuzela data-tytul="Napisy na dawnych planszach" data-id="fitch-victoria besler-narcyzy blackwell-tojesc sowerby-krokus kohler-sosna audubon-protonotaria haeckel-lacertilia">
 </karuzela>
 
 <zadanie data-czas="30 min">

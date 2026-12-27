@@ -9,7 +9,9 @@ import { AUTORKA, NAZWA } from '@/lib/marka';
  * plants, drawn by the same code as the herbarium. Drawn once, at build.
  */
 
-const size = { width: 1200, height: 630 };
+// The card is laid out at 1200 × 630 and drawn at twice that: LinkedIn showed the smaller file blurred.
+const SKALA = 2;
+const size = { width: 1200 * SKALA, height: 630 * SKALA };
 
 /**
  * The card's address ends with its version. LinkedIn kept showing a blurred
@@ -19,7 +21,7 @@ const size = { width: 1200, height: 630 };
 export function generateImageMetadata() {
   return [
     {
-      id: 'karta-2',
+      id: 'karta-3',
       alt: `Arkusz zielnika: szkic ołówkiem, a obok namalowane chaber i mak. ${NAZWA}, kurs ilustracji naukowej, autorka: ${AUTORKA}.`,
       size,
       contentType: 'image/png',
@@ -39,7 +41,7 @@ const AKCENT = '#2f5d3a';
 const BARWY = { tusz: '#28332a', olowek: '#a7a99c', ziel: '#6f9a5e' };
 
 // A plant is drawn in a 120 × 200 box; these are its size on the card, where its stem stands (`lodyga`) and the top of its box (`y`).
-const ROSLINA = { width: 276, height: 460 };
+const ROSLINA = { width: 276 * SKALA, height: 460 * SKALA };
 const ROSLINY_KARTY = [
   { id: 'rumianek', kwitnie: false, lodyga: 92, y: 34 },
   { id: 'chaber-blawatek', kwitnie: true, lodyga: 228, y: 14 },
@@ -71,23 +73,23 @@ export default async function ObrazDoUdostepniania() {
 
   return new ImageResponse(
     (
-      <div style={{ display: 'flex', width: '100%', height: '100%', padding: 56, gap: 48, background: TLO, color: TEKST }}>
+      <div style={{ display: 'flex', width: '100%', height: '100%', padding: 56 * SKALA, gap: 48 * SKALA, background: TLO, color: TEKST }}>
         <div style={{ display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'space-between' }}>
-          <span style={{ fontFamily: 'Poltawski Nowy', fontSize: 32, color: AKCENT }}>{RODZAJ}</span>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
-            <span style={{ fontFamily: 'Poltawski Nowy', fontSize: 118, lineHeight: 1, letterSpacing: '-0.022em' }}>{NAZWA}</span>
-            <span style={{ maxWidth: 500, fontFamily: 'Newsreader', fontSize: 34, lineHeight: 1.3, color: TEKST_DRUGI }}>{PODTYTUL}</span>
+          <span style={{ fontFamily: 'Poltawski Nowy', fontSize: 32 * SKALA, color: AKCENT }}>{RODZAJ}</span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 26 * SKALA }}>
+            <span style={{ fontFamily: 'Poltawski Nowy', fontSize: 118 * SKALA, lineHeight: 1, letterSpacing: '-0.022em' }}>{NAZWA}</span>
+            <span style={{ maxWidth: 500 * SKALA, fontFamily: 'Newsreader', fontSize: 34 * SKALA, lineHeight: 1.3, color: TEKST_DRUGI }}>{PODTYTUL}</span>
           </div>
-          <span style={{ fontFamily: 'Poltawski Nowy', fontSize: 27, color: AKCENT }}>{AUTORKA}</span>
+          <span style={{ fontFamily: 'Poltawski Nowy', fontSize: 27 * SKALA, color: AKCENT }}>{AUTORKA}</span>
         </div>
         <div
           style={{
-            position: 'relative', display: 'flex', width: 460, height: 518, overflow: 'hidden',
-            borderRadius: 24, background: ARKUSZ, border: '1px solid #ddd6c6',
+            position: 'relative', display: 'flex', width: 460 * SKALA, height: 518 * SKALA, overflow: 'hidden',
+            borderRadius: 24 * SKALA, background: ARKUSZ, border: `${SKALA}px solid #ddd6c6`,
           }}
         >
           {ROSLINY_KARTY.map((r) => (
-            <div key={r.id} style={{ position: 'absolute', left: r.lodyga - ROSLINA.width / 2, top: r.y, display: 'flex' }}>
+            <div key={r.id} style={{ position: 'absolute', left: r.lodyga * SKALA - ROSLINA.width / 2, top: r.y * SKALA, display: 'flex' }}>
               {cloneElement(Roslina({ id: r.id, kwitnie: r.kwitnie, barwy: BARWY }), ROSLINA)}
             </div>
           ))}

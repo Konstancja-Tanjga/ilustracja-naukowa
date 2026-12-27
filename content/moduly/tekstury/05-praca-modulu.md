@@ -7,6 +7,12 @@ Jeden okaz, sześć zbliżeń. Arkusz jak w notesie przyrodnika: każde koło po
 <schemat data-id="arkusz-tekstur">
 </schemat>
 
+<margines>
+
+> **Zdjęcie pracy:** w dziennym świetle, z góry, bez cienia telefonu. Blaski i białe włoski muszą być widoczne, więc nie prześwietlaj zdjęcia.
+
+</margines>
+
 1. **Połysk:** owoc albo błyszczący liść.
 2. **Kropla:** na liściu, w czterech krokach.
 3. **Włoski:** brzeg łodygi.
@@ -16,12 +22,6 @@ Jeden okaz, sześć zbliżeń. Arkusz jak w notesie przyrodnika: każde koło po
 
 <ryciny data-id="ehret-gujawa durer-darn kohler-nerecznica redoute-rosa-damascena">
 </ryciny>
-
-<margines>
-
-> **Zdjęcie pracy:** w dziennym świetle, z góry, bez cienia telefonu. Blaski i białe włoski muszą być widoczne, więc nie prześwietlaj zdjęcia.
-
-</margines>
 
 ## Dodaj do Moich prac
 

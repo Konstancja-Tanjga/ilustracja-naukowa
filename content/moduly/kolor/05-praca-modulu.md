@@ -7,18 +7,18 @@ Jedna kartka, która zostanie z Tobą na cały kurs: koło barw z Twoich sześci
 <schemat data-id="siatka-mieszanin">
 </schemat>
 
+<margines>
+
+> **Zdjęcie pracy:** w dziennym świetle, z góry, bez cienia telefonu. Nie używaj filtrów, bo zmieniają kolory.
+
+</margines>
+
 1. **Koło barw:** dwanaście pól, podstawowe i pochodne z Twojej palety.
 2. **Siatka 6 × 6:** każda farba z każdą, rzędy i kolumny podpisane.
 3. **Chaber:** jeden kwiat, w którym fiolet jest w cieniu przygaszony pomarańczem, a nie czernią.
 
 <ryciny data-id="north-dzbanecznik redoute-rosa-indica bauer-banksja sowerby-krokus">
 </ryciny>
-
-<margines>
-
-> **Zdjęcie pracy:** w dziennym świetle, z góry, bez cienia telefonu. Nie używaj filtrów, bo zmieniają kolory.
-
-</margines>
 
 ## Dodaj do Moich prac
 

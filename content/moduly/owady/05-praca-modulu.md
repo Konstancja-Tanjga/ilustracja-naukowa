@@ -7,6 +7,12 @@ Jeden chrząszcz z góry, w powiększeniu, wycieniowany samymi kropkami tuszu.
 <schemat data-id="praca-chrzaszcz">
 </schemat>
 
+<margines>
+
+> **Zdjęcie pracy:** w dziennym świetle, z góry, ostro. Kropki muszą być widoczne, więc zrób też zdjęcie z bliska.
+
+</margines>
+
 1. **Szkic:** oś, trzy części i odnóża jednej strony, odbite z kalki.
 2. **Kontur:** cienkopisem 0,1, przerwany w świetle.
 3. **Kropki:** od najciemniejszych cieni ku światłu, blask pusty.
@@ -14,12 +20,6 @@ Jeden chrząszcz z góry, w powiększeniu, wycieniowany samymi kropkami tuszu.
 
 <ryciny data-id="merian-ananas merian-banan merian-plansza-7 haeckel-tineida">
 </ryciny>
-
-<margines>
-
-> **Zdjęcie pracy:** w dziennym świetle, z góry, ostro. Kropki muszą być widoczne, więc zrób też zdjęcie z bliska.
-
-</margines>
 
 ## Dodaj do Moich prac
 

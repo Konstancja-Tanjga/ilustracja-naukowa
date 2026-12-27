@@ -14,13 +14,13 @@ Najpierw kropki w najciemniejszym miejscu, potem coraz rzadziej w stronę świat
 <schemat data-id="kropki-zasady">
 </schemat>
 
-Pióro pionowo, lekki stuk, ręka w górę. Rytm ważniejszy niż szybkość.
-
 <margines>
 
 > **Odpoczywaj co 15 minut.** Przy zmęczonej ręce kropki zamieniają się w przecinki.
 
 </margines>
+
+Pióro pionowo, lekki stuk, ręka w górę. Rytm ważniejszy niż szybkość.
 
 <zadanie data-czas="60 min">
 

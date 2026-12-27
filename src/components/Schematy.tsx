@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { RamkaSchematu } from './RamkaSchematu';
 import { blaszka, nerwy, polowa, zabkowany, type Punkt } from '@/lib/geometria';
 import { KsztaltLiscia, PrzestrzenNegatywna } from './Interaktywne';
 import { DopasujTon, KulaSwiatlo, SzyszkaSpirale } from './InteraktywneGrafit';
@@ -561,10 +562,5 @@ export function Schemat({ id }: { id: string }) {
   const s = schematy[id];
   if (!s) throw new Error(`Nieznany schemat: ${id}`);
   const Rysunek = s.rysunek;
-  return (
-    <figure className="schemat">
-      <Rysunek />
-      <figcaption className="schemat__podpis">{s.podpis}</figcaption>
-    </figure>
-  );
+  return <RamkaSchematu rysunek={<Rysunek />} podpis={s.podpis} />;
 }

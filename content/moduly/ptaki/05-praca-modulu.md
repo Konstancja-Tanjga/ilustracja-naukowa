@@ -7,6 +7,12 @@ Jeden drapieżnik, taki jak w World of Raptors, narysowany jak na planszy: okaz,
 <schemat data-id="praca-ptak">
 </schemat>
 
+<margines>
+
+> **Zdjęcie pracy:** całą planszę, w dziennym świetle, z góry. Dodaj drugie zdjęcie głowy z bliska.
+
+</margines>
+
 1. **Okaz główny:** ptak na gałęzi, zbudowany z owali, w kolorze.
 2. **Skrzydło:** rozłożone, z lotkami I i II rzędu i pokrywami.
 3. **Głowa:** w powiększeniu, z okiem, wałem brwiowym i dziobem.
@@ -14,12 +20,6 @@ Jeden drapieżnik, taki jak w World of Raptors, narysowany jak na planszy: okaz,
 
 <ryciny data-id="audubon-sokol-wedrowny audubon-krogulec-cooperi audubon-myszolow-rdzawoskrzydly audubon-myszolow-rdzawosterny">
 </ryciny>
-
-<margines>
-
-> **Zdjęcie pracy:** całą planszę, w dziennym świetle, z góry. Dodaj drugie zdjęcie głowy z bliska.
-
-</margines>
 
 ## Dodaj do Moich prac
 

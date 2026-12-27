@@ -7,13 +7,13 @@ Ilustracja naukowa to rysunek, który ma przekazać prawdę o organizmie: jego k
 <ryciny data-id="besler-narcyzy merian-ananas ehret-gujawa haeckel-stephoidea">
 </ryciny>
 
-Cztery plansze z trzech stuleci. Na każdej da się policzyć części i zmierzyć kształt. Rysunek piękny, ale z jednym płatkiem za dużo, jest po prostu błędny.
-
 <margines>
 
 > **Dlaczego nie zdjęcie?** Rysunek łączy cechy kilku okazów, usuwa uszkodzenia i rozkłada kwiat na części, w świetle, które pokazuje wszystko.
 
 </margines>
+
+Cztery plansze z trzech stuleci. Na każdej da się policzyć części i zmierzyć kształt. Rysunek piękny, ale z jednym płatkiem za dużo, jest po prostu błędny.
 
 ## Gdzie się jej używa
 

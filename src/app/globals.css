@@ -441,6 +441,30 @@ li {
   font-weight: var(--bh-text-weight-heading);
   cursor: pointer;
 }
+/*
+ * A lesson uses the width of the page: drawings, galleries, exercises and the
+ * quiz fill the body, text keeps a reading measure and side notes stand beside
+ * it, inside the body. So the article's own margin column is folded, through
+ * its custom properties: the negative gutter brings the notes back inside.
+ */
+.lekcja .bh-article__grid {
+  --bh-article-measure: 100%;
+  --bh-article-margin: 0rem;
+}
+.lekcja .bh-article__body {
+  --bh-article-margin: 17rem;
+  --bh-article-gutter: calc(-1 * var(--bh-article-margin));
+}
+.lekcja__lead,
+.lekcja .prose > :is(p, ul, ol, blockquote, details, pre) {
+  max-width: var(--in-measure-lekcja);
+}
+.lekcja .prose > .schemat {
+  clear: both;
+}
+.lekcja .schemat svg {
+  max-height: 78vh;
+}
 .lekcja__eyebrow {
   display: flex;
   flex-wrap: wrap;
@@ -897,7 +921,7 @@ li {
 }
 .karty-modulow {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
   gap: var(--bh-gap-loose);
   margin: 0;
   padding: 0;
@@ -1052,6 +1076,8 @@ li {
 
 /* ---------- Lesson extras ---------- */
 .zadanie {
+  /* Beside a floated side note the box narrows instead of running under it. */
+  display: flow-root;
   margin: var(--bh-gap-loose) 0;
   padding: var(--bh-padding-section);
   border: 1px solid var(--in-akcent);
@@ -1440,71 +1466,117 @@ li {
   align-items: start;
   margin-block: var(--bh-gap-loose);
 }
-/* In a lesson: two columns on a phone, all plates in one row from a tablet up. */
-.ryciny--lekcja {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--bh-gap-normal);
-}
-@media (min-width: 48rem) {
-  .ryciny--lekcja {
-    grid-template-columns: repeat(var(--ile, 4), minmax(0, 1fr));
-  }
-}
-.ryciny--lekcja .rycina__przycisk,
-.karuzela .rycina__przycisk {
-  aspect-ratio: 3 / 4;
-}
-.ryciny--lekcja .rycina__przycisk img,
-.karuzela .rycina__przycisk img {
-  height: 100%;
-  max-height: none;
-}
-.ryciny--lekcja .rycina__zrodlo,
-.karuzela .rycina__zrodlo {
-  font-size: 0.75rem;
-}
-
-/* A horizontal carousel of examples: swipe on a phone, arrows on a laptop. */
-.karuzela {
-  position: relative;
+/* Plates in a lesson. On a phone, a strip to swipe; from a tablet up, rows that fill the page (src/lib/galeria.ts). */
+.galeria {
+  clear: both;
   margin-block: var(--bh-gap-loose);
 }
-.karuzela__tasma {
+.prose .galeria__tytul {
+  margin: 0 0 var(--bh-gap-normal);
+  font-family: var(--in-font-display);
+  font-size: var(--in-size-karta);
+}
+.galeria__plansze {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(11rem, 42%);
+  grid-auto-columns: 80%;
   gap: var(--bh-gap-normal);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: 0;
-  padding-bottom: var(--bh-gap-snug);
   overscroll-behavior-x: contain;
-  scrollbar-width: thin;
 }
-@media (min-width: 48rem) {
-  .karuzela__tasma {
-    grid-auto-columns: minmax(11rem, 24%);
-  }
+.galeria__wiersz {
+  display: contents;
 }
-.karuzela__tasma > * {
+.galeria__plansza {
   scroll-snap-align: start;
 }
-.karuzela__naglowek {
+.galeria .rycina__przycisk {
+  width: 100%;
+}
+.galeria .rycina__przycisk img {
+  max-height: none;
+}
+@media (min-width: 48rem) {
+  .galeria__plansze {
+    display: grid;
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    gap: var(--bh-gap-loose);
+    overflow: visible;
+  }
+  .galeria__wiersz {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--bh-gap-normal);
+  }
+  .galeria__plansza {
+    flex: 0 1 calc(100% * var(--proporcja) / var(--suma));
+    min-width: 0;
+  }
+}
+/* A plate over the whole window. */
+.podglad {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bh-surface-base);
+  color: var(--bh-text-primary);
+  font-family: var(--in-font-ui);
+}
+.podglad__calosc {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  background: var(--bh-surface-base);
+}
+.podglad__pasek {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--bh-gap-normal);
-  margin-bottom: var(--bh-gap-snug);
+  gap: var(--bh-gap-snug) var(--bh-gap-loose);
+  padding: var(--bh-gap-snug) var(--bh-padding-inline);
 }
-.karuzela__tytul {
-  font-family: var(--in-font-ui);
-  font-size: var(--bh-text-size-caption);
-  color: var(--bh-text-secondary);
+.podglad .podglad__podpis,
+.podglad .podglad__zrodlo {
   margin: 0;
+  font-size: var(--bh-text-size-caption);
 }
-.karuzela__strzalki {
+.podglad__przyciski {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--bh-gap-snug);
+}
+.podglad__pole {
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--in-papier);
+  cursor: zoom-in;
+}
+.podglad__pole:focus-visible {
+  outline: 2px solid var(--bh-border-focus);
+  outline-offset: -2px;
+}
+.podglad__pole[data-powiekszone] {
+  cursor: grab;
+}
+.podglad__pole[data-powiekszone]:active {
+  cursor: grabbing;
+}
+.podglad__arkusz img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+.podglad__zrodlo {
+  padding: var(--bh-gap-snug) var(--bh-padding-inline);
 }
 .rycina {
   display: grid;
@@ -1546,22 +1618,6 @@ li {
 .rycina__zrodlo {
   color: var(--bh-text-secondary);
 }
-.rycina-duza {
-  display: grid;
-  gap: var(--bh-gap-normal);
-  margin: 0;
-}
-.rycina-duza img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 75vh;
-  object-fit: contain;
-}
-.rycina-duza figcaption {
-  font-size: var(--bh-text-size-caption);
-}
-
 /* ---------- World of Sketches: instructional drawings (Schematy.tsx) ---------- */
 .schemat {
   margin: var(--bh-gap-loose) 0;
@@ -1577,9 +1633,31 @@ li {
   color: var(--in-tusz);
 }
 .schemat__podpis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bh-gap-snug) var(--bh-gap-loose);
   color: var(--bh-text-secondary);
   font-family: var(--in-font-ui);
   font-size: var(--bh-text-size-caption);
+}
+/* Over the whole window: the drawing takes the height its controls leave. */
+.schemat--pelny {
+  grid-template-rows: minmax(0, 1fr);
+  margin: 0;
+  padding: 0 var(--bh-padding-inline) var(--bh-padding-inline);
+  overflow: auto;
+}
+.schemat--pelny > .interaktywny {
+  grid-template-rows: minmax(16rem, 1fr);
+}
+.schemat--pelny svg:not(button svg, label svg) {
+  height: 100%;
+  min-height: 0;
+}
+.lekcja .podglad .schemat svg {
+  max-height: none;
 }
 .sch__kontur,
 .sch__cienka,

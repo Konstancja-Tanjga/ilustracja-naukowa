@@ -100,8 +100,11 @@ function LaserunekLiscia() {
           {e}
         </Tekst>
       ))}
+      <Tekst x={24} y={280} kotwica="start" klasa="sch__tekst--akcent">
+        każda warstwa dopiero
+      </Tekst>
       <Tekst x={24} y={300} kotwica="start" klasa="sch__tekst--akcent">
-        każda warstwa dopiero po wyschnięciu poprzedniej
+        po wyschnięciu poprzedniej
       </Tekst>
     </svg>
   );

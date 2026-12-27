@@ -11,6 +11,9 @@ Mózg nie ma gotowych symboli dla luk między klapami, więc rysujesz je takimi,
 
 ## Kontur, który żyje
 
+<schemat data-id="grubosc-linii">
+</schemat>
+
 <margines>
 
 <rycina data-id="besler-irysy-2">
@@ -19,9 +22,6 @@ Mózg nie ma gotowych symboli dla luk między klapami, więc rysujesz je takimi,
 U Beslera kształt i bryłę niesie sama linia, grubsza po stronie cienia.
 
 </margines>
-
-<schemat data-id="grubosc-linii">
-</schemat>
 
 Prowadź lekką linię i dociskaj ją dopiero tam, gdzie jesteś pewna kształtu.
 

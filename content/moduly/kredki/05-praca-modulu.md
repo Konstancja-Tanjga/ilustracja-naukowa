@@ -7,6 +7,12 @@ Fiołek trójbarwny albo bratek, od lekkiego szkicu do wypolerowanych płatków.
 <schemat data-id="bratek-kroki">
 </schemat>
 
+<margines>
+
+> **Zdjęcie pracy:** w dziennym świetle, z góry, bez cienia telefonu i bez lampy błyskowej, bo wypolerowana kredka błyszczy.
+
+</margines>
+
 1. **Szkic:** kontur ołówkiem 2H, potem rozjaśniony gumką chlebową.
 2. **Warstwy:** co najmniej trzy lekkie warstwy na każdym płatku.
 3. **Linie i wgłobienia:** ciemne linie na dolnym płatku, białe włoski wciśnięte rysikiem.
@@ -14,12 +20,6 @@ Fiołek trójbarwny albo bratek, od lekkiego szkicu do wypolerowanych płatków.
 
 <ryciny data-id="blackwell-tojesc blackwell-pallenis ehret-ixia sowerby-krokus">
 </ryciny>
-
-<margines>
-
-> **Zdjęcie pracy:** w dziennym świetle, z góry, bez cienia telefonu i bez lampy błyskowej, bo wypolerowana kredka błyszczy.
-
-</margines>
 
 ## Dodaj do Moich prac
 

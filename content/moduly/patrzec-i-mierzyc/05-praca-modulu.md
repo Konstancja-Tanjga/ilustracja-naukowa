@@ -11,13 +11,13 @@ Możesz poprawić stare rysunki albo zrobić je od nowa. Liczy się to, co zauwa
 
 ## Porównaj z pierwszym rysunkiem
 
-Wyjmij liść narysowany w lekcji 1, przed wszystkimi ćwiczeniami. Połóż go obok nowego. Zapisz w notatce do pracy trzy rzeczy, które widzisz inaczej.
-
 <margines>
 
 > **Zdjęcie pracy:** w dziennym świetle, z góry, bez cienia telefonu, cała kartka w kadrze. Oceniasz tylko to, co widać na zdjęciu.
 
 </margines>
+
+Wyjmij liść narysowany w lekcji 1, przed wszystkimi ćwiczeniami. Połóż go obok nowego. Zapisz w notatce do pracy trzy rzeczy, które widzisz inaczej.
 
 ## Dodaj do Moich prac
 

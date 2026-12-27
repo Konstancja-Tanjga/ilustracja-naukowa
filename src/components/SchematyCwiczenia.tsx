@@ -62,7 +62,7 @@ function PierwszyLisc() {
   return (
     <svg viewBox="0 0 640 340" role="img" aria-labelledby="sch-pierwszy-t" className="sch--papier">
       <title id="sch-pierwszy-t">
-        Dwie kartki tej samej osoby. Na pierwszej, z datą 4 maja, liść z pamięci: migdał z prostą kreską. Na drugiej, z datą 1 czerwca, ten sam liść narysowany po module: wygięta oś, nierówne połówki, ząbkowany brzeg i ogonek.
+        Dwie kartki tej samej osoby. Na pierwszej, z datą 4 maja, liść narysowany bez wskazówek: migdał z prostą kreską. Na drugiej, z datą 1 czerwca, ten sam liść narysowany po module: wygięta oś, nierówne połówki, ząbkowany brzeg i ogonek.
       </title>
       <Kartka x={50} y={24} w={230} h={260} />
       <g fill="none" stroke={OLOWEK} strokeWidth={1.8} strokeLinecap="round">
@@ -158,7 +158,7 @@ function DwieMinuty() {
   return (
     <svg viewBox="0 0 900 330" role="img" aria-labelledby="sch-dwie-t" className="sch--papier">
       <title id="sch-dwie-t">
-        Szkic liścia grabu w dwie minuty, w czterech krokach: do 20 sekundy oś i ogonek, do 40 sekundy najszersze miejsce i końce, do minuty 20 sekund cały obrys, do dwóch minut ząbki i nerwy tylko na kawałku brzegu.
+        Szkic liścia grabu w dwie minuty, w czterech krokach: do 20 sekundy oś i ogonek, do 40 sekundy najszersze miejsce i końce, do 1 minuty i 20 sekund cały obrys, do dwóch minut ząbki i nerwy tylko na kawałku brzegu.
       </title>
       {kroki.map((k, i) => (
         <g key={k.czas}>

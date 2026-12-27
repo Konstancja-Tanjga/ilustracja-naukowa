@@ -73,8 +73,8 @@ export function LiniaturaNapisu() {
   const [kursywa, setKursywa] = useState(false);
   return (
     <div className="interaktywny">
-      <svg viewBox="0 50 640 120" role="img" aria-label={`Napis Krwawnik pospolity, wysokość x ${wysX}, rozstaw ${rozstaw}${kursywa ? ', kursywą' : ''}.`} className="sch--papier">
-        <Liniatura x={30} y={120} szer={580} wysX={wysX} tekst={kursywa ? 'Achillea millefolium' : 'Krwawnik pospolity'} kursywa={kursywa} rozstaw={rozstaw} />
+      <svg viewBox="0 40 780 140" role="img" aria-label={`Napis Krwawnik pospolity, wysokość x ${wysX}, rozstaw ${rozstaw}${kursywa ? ', kursywą' : ''}.`} className="sch--papier">
+        <Liniatura x={30} y={120} szer={720} wysX={wysX} tekst={kursywa ? 'Achillea millefolium' : 'Krwawnik pospolity'} kursywa={kursywa} rozstaw={rozstaw} />
       </svg>
       <div className="interaktywny__sterowanie">
         <Slider label="Wysokość x" min={8} max={26} step={1} value={wysX} onChange={setWysX} formatValue={(v) => `${v} px`} />

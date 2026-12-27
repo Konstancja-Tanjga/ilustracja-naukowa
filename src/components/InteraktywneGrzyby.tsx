@@ -46,10 +46,10 @@ export function PodKapeluszem() {
         <path d="M40,262 L380,262" stroke="#9c8f78" strokeWidth={1} />
         <Grzyb g={g} x={200} ziemia={262} R={rodzaj === 'muchomor' ? 112 : 120} przekroj id="pod" grzybnia={false} />
         <Spod g={g} cx={500} cy={130} R={92} />
-        <Tekst x={500} y={250} klasa="sch__tekst--duzy">
+        <Tekst x={492} y={250} klasa="sch__tekst--duzy">
           {spod}
         </Tekst>
-        <text x={500} y={274} textAnchor="middle" className="sch__tekst sch__tekst--kursywa">
+        <text x={492} y={274} textAnchor="middle" className="sch__tekst sch__tekst--kursywa">
           {g.lacina}
         </text>
       </svg>

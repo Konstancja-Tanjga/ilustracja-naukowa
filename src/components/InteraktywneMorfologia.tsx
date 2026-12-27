@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { KWIATY } from '@/lib/morfologia';
 import { SegmentedControl, Slider } from './ds';
-import { Tekst } from './rysunek';
+import { PodpisBoczny, Tekst } from './rysunek';
 import { Diagram, Kwiat3d, PrzekrojTulipana, type Czesc } from './SchematyMorfologia';
 
 const OPISY: Record<Czesc, { nazwa: string; opis: string }> = {
@@ -22,14 +22,7 @@ export function CzesciKwiatu() {
     <div className="interaktywny">
       <svg viewBox="0 0 640 300" role="img" aria-label={`Przekrój tulipana, wyróżniona część: ${o.nazwa}, ${o.opis}.`} className="sch--papier">
         <PrzekrojTulipana x={220} y={230} s={1.25} wyroznij={czesc} />
-        <Tekst x={380} y={120} kotwica="start" klasa="sch__tekst--duzy">
-          {o.nazwa}
-        </Tekst>
-        {o.opis.match(/.{1,34}(\s|$)/g)?.map((w, i) => (
-          <Tekst key={i} x={380} y={150 + i * 22} kotwica="start">
-            {w.trim()}
-          </Tekst>
-        ))}
+        <PodpisBoczny x={380} y={120} tytul={o.nazwa} opis={[o.opis]} maksTytul={17} maksOpis={34} />
       </svg>
       <div className="interaktywny__sterowanie">
         <SegmentedControl

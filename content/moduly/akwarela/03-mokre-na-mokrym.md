@@ -9,6 +9,21 @@ Ta sama kropla farby zachowuje się inaczej na suchym, wilgotnym i mokrym papier
 
 Najlepszy moment to papier wilgotny i matowy. Na błyszczącym farba ucieka, a w kałuży schnie z obwódką.
 
+<margines>
+
+> **Bez kałuży.** Jeśli woda stoi na kartce, zbierz ją brzegiem ręcznika papierowego albo odciśniętym pędzlem i poczekaj, aż papier zmatowieje. W kałuży farba ucieka tam, gdzie chce, a papier faluje.
+
+</margines>
+
+Zwilżaj papier równo, dużym pędzlem. Ma być wilgotny, nie zalany.
+
+## Łączenie kolorów na sucho i na mokro
+
+<schemat data-id="laczenie-kolorow">
+</schemat>
+
+Na sucho budujesz cienie i szczegóły. Na mokro robisz łagodne przejścia koloru w płatku albo liściu: połóż obie barwy obok siebie, zetknij je i nie poprawiaj pędzlem.
+
 ## Trzy krawędzie
 
 <schemat data-id="krawedzie">
@@ -21,13 +36,14 @@ Twarda krawędź przyciąga wzrok, więc dawaj ją tam, gdzie płatek jest w ost
 
 <zadanie data-czas="40 min">
 
-Zwilż czystą wodą cztery kwadraty i postaw w każdym kroplę różu: na suchym, na wilgotnym, na mokrym i w kałuży. Potem namaluj jeden płatek z twardą, miękką i zgubioną krawędzią.
+Narysuj trzy kwadraty. Pierwszy zostaw suchy, drugi zwilż i poczekaj, aż zmatowieje, trzeci zwilż tak, żeby lekko błyszczał, ale bez stojącej wody. Postaw w każdym kroplę różu. Potem połącz dwie barwy raz na sucho, raz na mokro. Na koniec namaluj jeden płatek z twardą, miękką i zgubioną krawędzią.
 
 </zadanie>
 
 ## Lista kontrolna
 
-- Cztery kwadraty pokazują cztery różne krawędzie kropli.
+- Trzy kwadraty pokazują trzy różne krawędzie kropli.
+- Dwie barwy na sucho mają ostrą granicę, a na mokro miękkie przejście.
 - Na wilgotnym papierze krawędź jest miękka, a farba nie uciekła.
 - Płatek ma krawędź twardą, miękką i zgubioną, każdą w innym miejscu.
 - Nie ma przypadkowych obwódek i kalafiorów.

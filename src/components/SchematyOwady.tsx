@@ -237,7 +237,7 @@ function PolyskPancerza() {
             <ellipse cx={cx} cy={130} rx={64} ry={84} fill={i === 0 ? 'url(#sch-mat)' : 'url(#sch-lsk)'} stroke={TUSZ} />
             {i === 2 && <path d={`M${cx - 52},${170} Q${cx},${222} ${cx + 52},${170}`} fill="none" stroke="#8d877c" strokeWidth={6} opacity={0.9} />}
             <Tekst x={cx} y={250} klasa="sch__tekst--duzy">
-              {['matowy', 'lśniący', 'z odbitym światłem'][i]}
+              {['matowy', 'lśniący', 'z refleksem'][i]}
             </Tekst>
             <Tekst x={cx} y={270}>
               {['łagodne przejście', 'ostry blask, ciemny rdzeń', 'jasny pas przy cieniu'][i]}

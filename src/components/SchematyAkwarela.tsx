@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { KONSYSTENCJE, laserunek } from '@/lib/akwarela';
 import { blaszka, nerwy, polowa } from '@/lib/geometria';
-import { Tekst } from './rysunek';
+import { farba, mieszaj } from '@/lib/kolor';
+import { PodpisBoczny, Tekst } from './rysunek';
 
 /**
  * Drawings for module A5 (watercolour). Washes get a slightly wobbly edge
@@ -254,7 +255,149 @@ function MakKroki() {
   );
 }
 
+const SPOSOBY = [
+  { id: 'sucho', nazwa: 'na sucho', opis: ['pierwsza farba wyschła,', 'krawędź zostaje ostra,', 'a kolor prześwituje', 'przez kolor'] },
+  { id: 'mokro', nazwa: 'na mokro', opis: ['obie farby są mokre,', 'krawędź znika,', 'a kolory łączą się same'] },
+  { id: 'polsucho', nazwa: 'za wcześnie', opis: ['pierwsza farba półsucha,', 'nowa woda ją wypycha', 'i zostaje kalafior'] },
+] as const;
+
+/** Two colours meeting: over a dry wash, in a wet one, and in one that is only half dry. */
+function LaczenieKolorow() {
+  const a = laserunek([{ kolor: farba('cytrynowa').hex, woda: 0.12 }]);
+  const b = laserunek([{ kolor: farba('ftalowy').hex, woda: 0.3 }]);
+  const ab = laserunek([{ kolor: mieszaj([[farba('cytrynowa').hex, 2], [farba('ftalowy').hex, 1]]), woda: 0.15 }]);
+  const plama = (x: number, y: number, w: number) => `M${x},${y + 4} C${x + w * 0.3},${y - 3} ${x + w * 0.7},${y + 5} ${x + w},${y} C${x + w + 4},${y + 34} ${x + w - 3},${y + 68} ${x + w},${y + 100} C${x + w * 0.7},${y + 97} ${x + w * 0.3},${y + 104} ${x},${y + 99} C${x - 4},${y + 66} ${x + 3},${y + 34} ${x},${y + 4}Z`;
+  const kolumny = ['1. pierwsza farba', '2. druga farba', 'na liściu'];
+  return (
+    <svg viewBox="0 0 900 620" role="img" aria-labelledby="sch-laczenie-t" className="sch--papier">
+      <title id="sch-laczenie-t">
+        Łączenie żółci i błękitu na trzy sposoby. Na sucho: błękit położony na wyschniętej żółci ma ostrą krawędź, a tam, gdzie zachodzi na żółć, widać zieleń. Na mokro: obie farby mokre, przechodzą w siebie miękko przez zieleń. Za wcześnie: błękit na półsuchej żółci tworzy postrzępioną plamę z ciemną obwódką, tak zwany kalafior.
+      </title>
+      <defs>
+        <FiltrAkwareli id="sch-lacz-akw" brzeg={1.4} />
+        <FiltrAkwareli id="sch-lacz-kalafior" brzeg={4.5} ziarno={0.055} />
+        <filter id="sch-lacz-mokro" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves={3} seed={11} result="szum" />
+          <feDisplacementMap in="SourceGraphic" in2="szum" scale={58} xChannelSelector="R" yChannelSelector="G" />
+          <feGaussianBlur stdDeviation={4} />
+        </filter>
+        <linearGradient id="sch-lacz-przejscie">
+          <stop offset="0.3" stopColor={a} />
+          <stop offset="0.5" stopColor={ab} />
+          <stop offset="0.72" stopColor={b} />
+        </linearGradient>
+        <clipPath id="sch-lacz-ksztalt">
+          <path d={plama(470, 266, 172)} />
+        </clipPath>
+        <clipPath id="sch-lacz-lisc">
+          <path d={blaszka(778, 380, 128, 48, 0.45)} />
+        </clipPath>
+      </defs>
+      {kolumny.map((k, i) => (
+        <Tekst key={k} x={[332, 556, 778][i]} y={32}>
+          {k}
+        </Tekst>
+      ))}
+      {SPOSOBY.map((s, i) => {
+        const y = 48 + i * 188;
+        return (
+          <g key={s.id}>
+            <PodpisBoczny x={24} y={y + 44} tytul={s.nazwa} opis={[...s.opis]} />
+            {[232, 456, 678].map((x) => (
+              <rect key={x} x={x} y={y} width={200} height={168} fill="#fffdf6" stroke="#cfc8b6" />
+            ))}
+            <path d={plama(246, y + 34, i === 1 ? 172 : 110)} fill={a} filter="url(#sch-lacz-akw)" />
+            {i === 1 && <path d={`M262,${y + 52} C300,${y + 46} 350,${y + 50} 398,${y + 48}`} fill="none" stroke="#ffffff" strokeWidth={5} strokeLinecap="round" opacity={0.75} />}
+            {s.id === 'sucho' && (
+              <>
+                <path d={plama(470, y + 34, 110)} fill={a} filter="url(#sch-lacz-akw)" />
+                <path d={plama(534, y + 34, 108)} fill={b} filter="url(#sch-lacz-akw)" className="sch__akw" />
+                <path d={blaszka(778, y + 144, 128, 48, 0.45)} fill={a} filter="url(#sch-lacz-akw)" />
+                <path d={`${polowa(778, y + 144, 128, 48, 0.45, 1)} L778,${y + 144}Z`} fill={b} filter="url(#sch-lacz-akw)" className="sch__akw" />
+              </>
+            )}
+            {s.id === 'mokro' && (
+              <>
+                <g clipPath="url(#sch-lacz-ksztalt)">
+                  <rect x={440} y={y - 10} width={232} height={190} fill="url(#sch-lacz-przejscie)" filter="url(#sch-lacz-mokro)" />
+                </g>
+                <g clipPath="url(#sch-lacz-lisc)">
+                  <rect x={706} y={y - 20} width={144} height={200} fill="url(#sch-lacz-przejscie)" filter="url(#sch-lacz-mokro)" />
+                </g>
+              </>
+            )}
+            {s.id === 'polsucho' && (
+              <>
+                <path d={plama(470, y + 34, 172)} fill={a} filter="url(#sch-lacz-akw)" />
+                <circle cx={568} cy={y + 84} r={38} fill={ab} opacity={0.8} filter="url(#sch-lacz-kalafior)" />
+                <path d={blaszka(778, y + 144, 128, 48, 0.45)} fill={a} filter="url(#sch-lacz-akw)" />
+                <circle cx={786} cy={y + 92} r={26} fill={ab} opacity={0.8} filter="url(#sch-lacz-kalafior)" />
+              </>
+            )}
+            <path d={`M778,${y + 158} V${y + 24}`} fill="none" stroke="#55703c" strokeWidth={1.4} strokeLinecap="round" />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+const PAPIERY = [
+  { nazwa: 'satynowany', inne: ['hot press', 'grana satinata'], po: 'cienka kreska, detal, plansze', wys: 0.8, prog: 0 },
+  { nazwa: 'drobnoziarnisty', inne: ['cold press', 'grana fina'], po: 'ćwiczenia, laserunki, gradienty', wys: 5, prog: 1 },
+  { nazwa: 'gruboziarnisty', inne: ['rough, torchon', 'grana grossa'], po: 'swobodny szkic, suchy pędzel', wys: 12, prog: 2 },
+];
+
+/** The same quick stroke on three surfaces, and each sheet cut across: paint settles in the hollows. */
+function Papiery() {
+  const przekroj = (x: number, h: number) =>
+    Array.from({ length: 87 }, (_, i) => `${x + i * 2},${Math.round((236 - h * (0.5 + 0.32 * Math.sin(i * 0.52) + 0.18 * Math.sin(i * 1.13 + 1))) * 10) / 10}`);
+  const kolor = laserunek([{ kolor: ZIELEN_LISCIA, woda: 0.35 }]);
+  return (
+    <svg viewBox="0 0 640 360" role="img" aria-labelledby="sch-papiery-t" className="sch--papier">
+      <title id="sch-papiery-t">
+        Trzy powierzchnie papieru akwarelowego i to samo szybkie pociągnięcie pędzla. Na satynowanym plama jest gładka, na drobnoziarnistym prześwitują drobne białe punkty, na gruboziarnistym jest ich dużo. Pod spodem przekrój: im grubsze ziarno, tym więcej farby zbiera się w zagłębieniach.
+      </title>
+      <defs>
+        {PAPIERY.map((k) => (
+          <filter key={k.nazwa} id={`sch-ziarno-${k.prog}`} x="-5%" y="-10%" width="110%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency={k.prog === 2 ? 0.16 : 0.3} numOctaves={2} seed={8} result="szum" />
+            <feColorMatrix in="szum" type="matrix" values={`0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  ${k.prog === 0 ? '0 0 0 0 1' : k.prog === 1 ? '-14 0 0 0 9.4' : '-14 0 0 0 8'}`} result="ziarno" />
+            <feComposite in="SourceGraphic" in2="ziarno" operator="in" />
+          </filter>
+        ))}
+      </defs>
+      {PAPIERY.map((k, i) => {
+        const x = 24 + i * 210;
+        const p = przekroj(x, k.wys);
+        return (
+          <g key={k.nazwa}>
+            <rect x={x} y={22} width={172} height={130} fill="#fffdf6" stroke="#cfc8b6" />
+            <path d={`M${x + 16},${62} C${x + 60},${50} ${x + 110},${54} ${x + 156},${58} L${x + 158},${112} C${x + 110},${120} ${x + 60},${116} ${x + 14},${118}Z`} fill={kolor} filter={`url(#sch-ziarno-${k.prog})`} />
+            <path d={`M${x},${236 - k.wys * 0.62} H${x + 172} V262 H${x}Z`} fill={kolor} />
+            <path d={`M${p.join(' L')} L${x + 172},262 L${x},262Z`} fill="#fffdf6" stroke="#8d8574" strokeWidth={1.2} strokeLinejoin="round" />
+            <Tekst x={x + 86} y={188} klasa="sch__tekst--duzy">
+              {k.nazwa}
+            </Tekst>
+            <Tekst x={x + 86} y={292} klasa="sch__tekst--kursywa">
+              {k.inne[0]}
+            </Tekst>
+            <Tekst x={x + 86} y={312} klasa="sch__tekst--kursywa">
+              {k.inne[1]}
+            </Tekst>
+            <Tekst x={x + 86} y={340}>
+              {k.po}
+            </Tekst>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 export const schematyAkwarela: Record<string, { rysunek: () => ReactNode; podpis: string }> = {
+  'laczenie-kolorow': { rysunek: LaczenieKolorow, podpis: 'Żółć i błękit: ta sama para farb, a wynik zależy od tego, jak mokra jest pierwsza.' },
+  papiery: { rysunek: Papiery, podpis: 'To samo pociągnięcie na trzech powierzchniach, a pod spodem papier w przekroju. Na bloku znajdziesz nazwę angielską albo włoską.' },
   konsystencje: { rysunek: Konsystencje, podpis: 'Ile wody, tyle światła: cztery konsystencje farby.' },
   'laserunek-lisc': { rysunek: LaserunekLiscia, podpis: 'Trzy przezroczyste warstwy, każda na suchą poprzednią.' },
   gradienty: { rysunek: Gradienty, podpis: 'Płaski, stopniowany i dwubarwny: trzy laserunki, z których zbudujesz każdy płatek.' },

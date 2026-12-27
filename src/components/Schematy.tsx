@@ -23,6 +23,8 @@ import { Przezroczystosc, Rozwidlenia, SymetriaPromienista } from './Interaktywn
 import { schematyMorze } from './SchematyMorze';
 import { BudowaPtaka, SkrzydloRozklad } from './InteraktywnePtaki';
 import { schematyPtaki } from './SchematyPtaki';
+import { BudowaOwada, Kropkowanie, UlozenieMotyla } from './InteraktywneOwady';
+import { schematyOwady } from './SchematyOwady';
 import { Strzalka, Tekst } from './rysunek';
 
 /**
@@ -490,6 +492,10 @@ export const schematy: Record<string, { rysunek: () => ReactNode; podpis: string
   ...schematyGatunek,
   ...schematyMorze,
   ...schematyPtaki,
+  ...schematyOwady,
+  'budowa-owada': { rysunek: BudowaOwada, podpis: 'Chrząszcz, pszczoła i mrówka mają ten sam plan. Rysujesz połowę, drugą odbijasz.' },
+  'ulozenie-motyla': { rysunek: UlozenieMotyla, podpis: 'Ułożony motyl: tylne brzegi przednich skrzydeł w jednej linii, pod kątem prostym do ciała.' },
+  kropkowanie: { rysunek: Kropkowanie, podpis: 'Przesuń światło i zmień odstęp: ton robi gęstość kropek.' },
   'budowa-ptaka': { rysunek: BudowaPtaka, podpis: 'Cztery drapieżniki z tych samych owali. Zmieniają się tylko proporcje.' },
   'skrzydlo-rozklad': { rysunek: SkrzydloRozklad, podpis: 'Rozkładaj skrzydło i wyróżniaj po jednej grupie piór.' },
   rozwidlenia: { rysunek: Rozwidlenia, podpis: 'Dodawaj rozwidlenia: morszczyn rośnie, dzieląc każdy koniec na dwa.' },

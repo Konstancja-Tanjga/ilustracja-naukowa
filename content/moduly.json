@@ -178,7 +178,14 @@
       "krotko": "Okaz, lupa, konwencje ułożenia, grafit i tusz.",
       "praca": "Chrząszcz w puentylizmie.",
       "roslina": "koniczyna-czerwona", "odznaka": "Pod lupą", "patron": "merian",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-budowa-owada", "tytul": "Budowa owada" },
+        { "slug": "02-okaz-i-lupa", "tytul": "Okaz i lupa" },
+        { "slug": "03-polysk-grafitem", "tytul": "Połysk grafitem" },
+        { "slug": "04-puentylizm", "tytul": "Puentylizm" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: chrząszcz w puentylizmie" }
+      ]
     },
     {
       "id": "B6", "sciezka": "B", "slug": "gady-i-plazy", "tytul": "Gady i płazy",

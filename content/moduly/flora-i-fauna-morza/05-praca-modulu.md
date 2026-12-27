@@ -7,6 +7,12 @@ Jeden glon, przeniesiony z wody albo narysowany z okazu, namalowany w trzech war
 <schemat data-id="glon-akwarela">
 </schemat>
 
+<margines>
+
+> **Zdjęcie pracy:** w dziennym świetle, z góry. Jeśli zasuszyłeś okaz, połóż go obok.
+
+</margines>
+
 1. **Okaz:** cały glon od chwytnika po końce, w skali 1:1 albo powiększony.
 2. **Podmalówka:** jedna jasna warstwa na całą plechę.
 3. **Laserunek:** ciemniej przy żeberku i w cieniu rozwidleń.
@@ -14,12 +20,6 @@ Jeden glon, przeniesiony z wody albo narysowany z okazu, namalowany w trzech war
 
 <ryciny data-id="haeckel-fucoideae haeckel-okrzemki haeckel-meduzy haeckel-koralowce">
 </ryciny>
-
-<margines>
-
-> **Zdjęcie pracy:** w dziennym świetle, z góry. Jeśli zasuszyłeś okaz, połóż go obok.
-
-</margines>
 
 ## Dodaj do Moich prac
 

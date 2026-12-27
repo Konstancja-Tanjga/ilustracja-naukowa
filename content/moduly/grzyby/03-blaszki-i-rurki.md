@@ -7,13 +7,13 @@ Spód kapelusza to pierwsze, na co patrzy mykolog. Blaszki, rurki z porami albo 
 <schemat data-id="spod-kapelusza">
 </schemat>
 
-Blaszki nie mają jednej długości: między pełnymi są krótsze, w rytmie długa, ćwierć, pół, ćwierć. Narysuj najpierw pełne jak szprychy, potem wstaw krótsze.
-
 <margines>
 
 > **Ołówkiem, potem tuszem:** blaszki rysuj cienkopisem 0,05, pory jako drobne kółka, nie kropki.
 
 </margines>
+
+Blaszki nie mają jednej długości: między pełnymi są krótsze, w rytmie długa, ćwierć, pół, ćwierć. Narysuj najpierw pełne jak szprychy, potem wstaw krótsze.
 
 ## Od spodu i z boku
 

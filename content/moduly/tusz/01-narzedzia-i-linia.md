@@ -7,13 +7,13 @@ Cienkopis rysuje linią równą, stalówka linią, która oddycha. Obie wymagaj�
 <schemat data-id="narzedzia-tuszu">
 </schemat>
 
-Najcieńsze 0,05 i 0,1 do detali i kropek, 0,3 do konturu, 0,5 do najbliższych krawędzi.
-
 <margines>
 
 > **Fitch rysował od razu na kamieniu.** Przez 40 lat zrobił prawie 10 000 plansz dla Kew, często bez szkicu, bo linię miał w ręce.
 
 </margines>
+
+Najcieńsze 0,05 i 0,1 do detali i kropek, 0,3 do konturu, 0,5 do najbliższych krawędzi.
 
 ## Jedna linia zamiast wielu
 

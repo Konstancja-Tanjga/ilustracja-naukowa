@@ -7,6 +7,12 @@ Osiem stron z co najmniej trzech wyjść w teren. Każda ma nagłówek, a wszyst
 <schemat data-id="praca-szkicownik">
 </schemat>
 
+<margines>
+
+> **Zdjęcia stron:** każda strona osobno, z góry, w dziennym świetle. Rozkładówkę możesz sfotografować razem.
+
+</margines>
+
 1. **Nagłówki:** data, miejsce i pogoda na każdej stronie.
 2. **Tempa:** szkice 30-sekundowe, 2-minutowe i co najmniej trzy 10-minutowe w kolorze.
 3. **Detale:** co najmniej cztery powiększenia w kółkach.
@@ -15,12 +21,6 @@ Osiem stron z co najmniej trzech wyjść w teren. Każda ma nagłówek, a wszyst
 
 <ryciny data-id="durer-darn north-kaktus audubon-sokol-wedrowny durer-zajac">
 </ryciny>
-
-<margines>
-
-> **Zdjęcia stron:** każda strona osobno, z góry, w dziennym świetle. Rozkładówkę możesz sfotografować razem.
-
-</margines>
 
 ## Dodaj do Moich prac
 

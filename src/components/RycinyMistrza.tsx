@@ -28,7 +28,7 @@ export function RycinyMistrza({ id, ryciny }: { id: string; ryciny: Rycina[] }) 
       <div className="ryciny" id={`${id}-ryciny`}>
         {ryciny.map((r, n) => (
           <div key={r.id} className="mistrz__rycina" hidden={!otwarta && n >= NA_POCZATEK}>
-            <RycinaView r={r} />
+            <RycinaView r={r} lista={ryciny} />
           </div>
         ))}
       </div>

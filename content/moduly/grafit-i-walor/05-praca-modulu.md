@@ -7,14 +7,14 @@ Jeden owoc albo szyszka, od bryły do ostatniego akcentu, i skala tonów obok ja
 <schemat data-id="warstwy-tonu">
 </schemat>
 
-1. **Owoc albo szyszka** narysowane ołówkami, w świetle z jednej strony, z cieniem rzuconym.
-2. **Skala dziewięciu tonów** na tej samej kartce, z boku albo pod rysunkiem.
-
 <margines>
 
 > **Zdjęcie pracy:** w dziennym świetle, z góry, bez cienia telefonu i bez błysku grafitu. Lekko przechyl kartkę, jeśli grafit się świeci.
 
 </margines>
+
+1. **Owoc albo szyszka** narysowane ołówkami, w świetle z jednej strony, z cieniem rzuconym.
+2. **Skala dziewięciu tonów** na tej samej kartce, z boku albo pod rysunkiem.
 
 ## Sprawdź tony
 

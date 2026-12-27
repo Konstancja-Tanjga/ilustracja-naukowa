@@ -7,6 +7,12 @@ Jedna plansza kredkami: żaba albo jaszczurka z góry jako okaz główny, z powi
 <schemat data-id="praca-gad">
 </schemat>
 
+<margines>
+
+> **Zdjęcie pracy:** w dziennym świetle, z góry, bez lampy błyskowej, która odbija się od wosku kredek.
+
+</margines>
+
 1. **Gest:** linia kręgosłupa i stawy, ołówkiem 2H.
 2. **Obrys i łuski:** kilka rzędów łusek w świetle, rzędami za ciałem.
 3. **Kredki:** od jasnych do ciemnych, wzór mocno, boki miękko.
@@ -15,12 +21,6 @@ Jedna plansza kredkami: żaba albo jaszczurka z góry jako okaz główny, z powi
 
 <ryciny data-id="haeckel-batrachia haeckel-lacertilia haeckel-chelonia seba-tab-72">
 </ryciny>
-
-<margines>
-
-> **Zdjęcie pracy:** w dziennym świetle, z góry, bez lampy błyskowej, która odbija się od wosku kredek.
-
-</margines>
 
 ## Dodaj do Moich prac
 

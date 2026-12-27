@@ -7,6 +7,12 @@ Jeden gatunek, cała jego historia na jednym arkuszu. Tak wyglądały plansze Ba
 <schemat data-id="plansza-naparstnicy">
 </schemat>
 
+<margines>
+
+> **Zdjęcie pracy:** całą planszę, w dziennym świetle, z góry. Dodaj drugie zdjęcie z bliska, z jednym detalem.
+
+</margines>
+
 1. **Okaz główny:** archetyp z co najmniej pięciu okazów, zmniejszony albo złamany.
 2. **Detale:** co najmniej pięć, każdy z numerem i skalą.
 3. **Kolor:** wierny okazowi, położony na końcu.
@@ -14,12 +20,6 @@ Jeden gatunek, cała jego historia na jednym arkuszu. Tak wyglądały plansze Ba
 
 <ryciny data-id="bauer-banksja kohler-sosna fitch-victoria bauer-echinophora">
 </ryciny>
-
-<margines>
-
-> **Zdjęcie pracy:** całą planszę, w dziennym świetle, z góry. Dodaj drugie zdjęcie z bliska, z jednym detalem.
-
-</margines>
 
 ## Dodaj do Moich prac
 

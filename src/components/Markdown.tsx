@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
 import remarkGfm from 'remark-gfm';
@@ -7,7 +7,7 @@ import { resolveContentHref } from '@/lib/links';
 import { idNaglowkow } from '@/lib/naglowki';
 import { znajdzRycine } from '@/lib/ryciny';
 import { ArticleMargin } from './ds';
-import { Karuzela } from './Karuzela';
+import { Galeria } from './Galeria';
 import { RycinaView } from './RycinaView';
 import { Schemat } from './Schematy';
 
@@ -37,6 +37,8 @@ function rehypeIdNaglowkow() {
   };
 }
 
+const planszePoId = (ids: string) => ids.split(/\s+/).filter(Boolean).map(znajdzRycine);
+
 /**
  * Lesson tags, each with the opening tag on its own line and blank lines
  * inside so the content stays Markdown:
@@ -47,31 +49,14 @@ function rehypeIdNaglowkow() {
  *   <mistrz data-id="durer">       a link card to an illustrator of the gallery
  *   <rycina data-id="…">           a historic plate from content/ryciny.json, with its credit
  *   <ryciny data-id="… …">         several plates side by side (ids separated by spaces)
- *   <karuzela data-id="… …" data-tytul="…">   many plates in a horizontal carousel
+ *   <karuzela data-id="… …" data-tytul="…">   the same with a title
  *   <schemat data-id="…">          an instructional drawing from Schematy.tsx
  */
 const lessonTags = {
   schemat: (props: Attrs) => <Schemat id={attr(props, 'data-id')} />,
   rycina: (props: Attrs) => <RycinaView r={znajdzRycine(attr(props, 'data-id'))} rozmiar="mala" />,
-  ryciny: (props: Attrs) => {
-    const ids = attr(props, 'data-id').split(/\s+/).filter(Boolean);
-    return (
-      <div className="ryciny ryciny--lekcja" style={{ '--ile': ids.length } as CSSProperties}>
-        {ids.map((id) => (
-          <RycinaView key={id} r={znajdzRycine(id)} rozmiar="mala" />
-        ))}
-      </div>
-    );
-  },
-  karuzela: (props: Attrs) => (
-    <Karuzela
-      tytul={attr(props, 'data-tytul')}
-      ryciny={attr(props, 'data-id')
-        .split(/\s+/)
-        .filter(Boolean)
-        .map((id) => znajdzRycine(id))}
-    />
-  ),
+  ryciny: (props: Attrs) => <Galeria ryciny={planszePoId(attr(props, 'data-id'))} />,
+  karuzela: (props: Attrs) => <Galeria tytul={attr(props, 'data-tytul')} ryciny={planszePoId(attr(props, 'data-id'))} />,
   margines: ({ children }: { children?: ReactNode }) => (
     <ArticleMargin>
       <div className="margines">{children}</div>

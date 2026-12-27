@@ -7,6 +7,12 @@ Jeden liść, trzy przezroczyste warstwy. Tak powstaje każda plansza botaniczna
 <schemat data-id="laserunek-lisc">
 </schemat>
 
+<margines>
+
+> **Zdjęcie pracy:** w dziennym świetle, z góry, bez cienia telefonu i bez filtrów. Zdejmij taśmę dopiero, gdy papier wyschnie.
+
+</margines>
+
 1. **Szkic:** lekki kontur ołówkiem 2H, bez cieniowania.
 2. **Laserunek 1:** cały liść herbatą, światło zostawione jako papier.
 3. **Laserunek 2:** strona w cieniu mlekiem, na suchy pierwszy.
@@ -14,12 +20,6 @@ Jeden liść, trzy przezroczyste warstwy. Tak powstaje każda plansza botaniczna
 
 <ryciny data-id="durer-darn bauer-banksja ehret-rododendron kohler-nerecznica">
 </ryciny>
-
-<margines>
-
-> **Zdjęcie pracy:** w dziennym świetle, z góry, bez cienia telefonu i bez filtrów. Zdejmij taśmę dopiero, gdy papier wyschnie.
-
-</margines>
 
 ## Dodaj do Moich prac
 

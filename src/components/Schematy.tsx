@@ -27,6 +27,8 @@ import { BudowaOwada, Kropkowanie, UlozenieMotyla } from './InteraktywneOwady';
 import { schematyOwady } from './SchematyOwady';
 import { PodKapeluszem, RozwojGrzyba, WysypZarodnikow } from './InteraktywneGrzyby';
 import { schematyGrzyby } from './SchematyGrzyby';
+import { LuskiNaWalcu, RuchJaszczurki, WilgotnaSkora } from './InteraktywneGady';
+import { schematyGady } from './SchematyGady';
 import { Strzalka, Tekst } from './rysunek';
 
 /**
@@ -496,12 +498,16 @@ export const schematy: Record<string, { rysunek: () => ReactNode; podpis: string
   ...schematyPtaki,
   ...schematyOwady,
   ...schematyGrzyby,
+  ...schematyGady,
   'budowa-owada': { rysunek: BudowaOwada, podpis: 'Chrząszcz, pszczoła i mrówka mają ten sam plan. Rysujesz połowę, drugą odbijasz.' },
   'ulozenie-motyla': { rysunek: UlozenieMotyla, podpis: 'Ułożony motyl: tylne brzegi przednich skrzydeł w jednej linii, pod kątem prostym do ciała.' },
   kropkowanie: { rysunek: Kropkowanie, podpis: 'Przesuń światło i zmień odstęp: ton robi gęstość kropek.' },
   'rozwoj-grzyba': { rysunek: RozwojGrzyba, podpis: 'Przesuń suwak: z jaja wyrasta muchomor, a z osłon zostają łuski, pierścień i pochwa.' },
   'pod-kapeluszem': { rysunek: PodKapeluszem, podpis: 'Ten sam grzyb z boku, w przekroju i od spodu. Zmień gatunek.' },
   'wysyp-zarodnikow': { rysunek: WysypZarodnikow, podpis: 'Wydłuż czas i zmień papier: jasny wysyp widać tylko na czarnym.' },
+  'ruch-jaszczurki': { rysunek: RuchJaszczurki, podpis: 'Przesuń krok albo włącz chód: kręgosłup faluje, a nogi idą po przekątnej.' },
+  'luski-na-walcu': { rysunek: LuskiNaWalcu, podpis: 'Obracaj walec: łuska zwęża się, kiedy odwraca się od ciebie.' },
+  'wilgotna-skora': { rysunek: WilgotnaSkora, podpis: 'Przesuń światło i wysusz skórę: mokra żaba ma ostre blaski.' },
   'budowa-ptaka': { rysunek: BudowaPtaka, podpis: 'Cztery drapieżniki z tych samych owali. Zmieniają się tylko proporcje.' },
   'skrzydlo-rozklad': { rysunek: SkrzydloRozklad, podpis: 'Rozkładaj skrzydło i wyróżniaj po jednej grupie piór.' },
   rozwidlenia: { rysunek: Rozwidlenia, podpis: 'Dodawaj rozwidlenia: morszczyn rośnie, dzieląc każdy koniec na dwa.' },

@@ -29,6 +29,8 @@ import { PodKapeluszem, RozwojGrzyba, WysypZarodnikow } from './InteraktywneGrzy
 import { schematyGrzyby } from './SchematyGrzyby';
 import { LuskiNaWalcu, RuchJaszczurki, WilgotnaSkora } from './InteraktywneGady';
 import { schematyGady } from './SchematyGady';
+import { CzasSzkicu, LiniaturaNapisu, PodzialkaMapy, StronaSzkicownika } from './InteraktywneSzkicownik';
+import { schematySzkicownik } from './SchematySzkicownik';
 import { Strzalka, Tekst } from './rysunek';
 
 /**
@@ -499,6 +501,7 @@ export const schematy: Record<string, { rysunek: () => ReactNode; podpis: string
   ...schematyOwady,
   ...schematyGrzyby,
   ...schematyGady,
+  ...schematySzkicownik,
   'budowa-owada': { rysunek: BudowaOwada, podpis: 'Chrząszcz, pszczoła i mrówka mają ten sam plan. Rysujesz połowę, drugą odbijasz.' },
   'ulozenie-motyla': { rysunek: UlozenieMotyla, podpis: 'Ułożony motyl: tylne brzegi przednich skrzydeł w jednej linii, pod kątem prostym do ciała.' },
   kropkowanie: { rysunek: Kropkowanie, podpis: 'Przesuń światło i zmień odstęp: ton robi gęstość kropek.' },
@@ -508,6 +511,10 @@ export const schematy: Record<string, { rysunek: () => ReactNode; podpis: string
   'ruch-jaszczurki': { rysunek: RuchJaszczurki, podpis: 'Przesuń krok albo włącz chód: kręgosłup faluje, a nogi idą po przekątnej.' },
   'luski-na-walcu': { rysunek: LuskiNaWalcu, podpis: 'Obracaj walec: łuska zwęża się, kiedy odwraca się od ciebie.' },
   'wilgotna-skora': { rysunek: WilgotnaSkora, podpis: 'Przesuń światło i wysusz skórę: mokra żaba ma ostre blaski.' },
+  'czas-szkicu': { rysunek: CzasSzkicu, podpis: 'Wybierz czas: w 30 sekund zdążysz tylko z gestem, w 10 minut z kolorem.' },
+  'strona-szkicownika': { rysunek: StronaSzkicownika, podpis: 'Włączaj i wyłączaj bloki: strona układa się od nowa, od lewej do prawej.' },
+  'liniatura-napisu': { rysunek: LiniaturaNapisu, podpis: 'Zmień wysokość x i rozstaw: linie pomocnicze idą za napisem.' },
+  'podzialka-mapy': { rysunek: PodzialkaMapy, podpis: 'Zmień skalę mapy: podziałka zawsze pokazuje okrągłą odległość.' },
   'budowa-ptaka': { rysunek: BudowaPtaka, podpis: 'Cztery drapieżniki z tych samych owali. Zmieniają się tylko proporcje.' },
   'skrzydlo-rozklad': { rysunek: SkrzydloRozklad, podpis: 'Rozkładaj skrzydło i wyróżniaj po jednej grupie piór.' },
   rozwidlenia: { rysunek: Rozwidlenia, podpis: 'Dodawaj rozwidlenia: morszczyn rośnie, dzieląc każdy koniec na dwa.' },

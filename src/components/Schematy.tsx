@@ -21,6 +21,8 @@ import { Archetyp, NaArkusz } from './InteraktywneGatunek';
 import { schematyGatunek } from './SchematyGatunek';
 import { Przezroczystosc, Rozwidlenia, SymetriaPromienista } from './InteraktywneMorze';
 import { schematyMorze } from './SchematyMorze';
+import { BudowaPtaka, SkrzydloRozklad } from './InteraktywnePtaki';
+import { schematyPtaki } from './SchematyPtaki';
 import { Strzalka, Tekst } from './rysunek';
 
 /**
@@ -487,6 +489,9 @@ export const schematy: Record<string, { rysunek: () => ReactNode; podpis: string
   ...schematyMorfologia,
   ...schematyGatunek,
   ...schematyMorze,
+  ...schematyPtaki,
+  'budowa-ptaka': { rysunek: BudowaPtaka, podpis: 'Cztery drapieżniki z tych samych owali. Zmieniają się tylko proporcje.' },
+  'skrzydlo-rozklad': { rysunek: SkrzydloRozklad, podpis: 'Rozkładaj skrzydło i wyróżniaj po jednej grupie piór.' },
   rozwidlenia: { rysunek: Rozwidlenia, podpis: 'Dodawaj rozwidlenia: morszczyn rośnie, dzieląc każdy koniec na dwa.' },
   'symetria-promienista': { rysunek: SymetriaPromienista, podpis: 'Wybierz liczbę promieni. Rysujesz jeden wycinek, resztę daje obrót.' },
   przezroczystosc: { rysunek: Przezroczystosc, podpis: 'Im bardziej przezroczysty dzwon, tym więcej rysujesz tego, co za nim.' },

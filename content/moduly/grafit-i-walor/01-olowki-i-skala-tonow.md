@@ -7,13 +7,13 @@ Walor to jasność, bez koloru. Rysunek ołówkiem jest dobry wtedy, gdy ma peł
 <schemat data-id="twardosci-olowkow">
 </schemat>
 
-Twarde H do lekkich linii konstrukcyjnych, HB i 2B do półtonów, miękkie 4B i 6B do najciemniejszych miejsc.
-
 <margines>
 
 > **Papier jest tonem 1.** Najjaśniejsze miejsca nie są rysowane. Zostawiasz je albo wybierasz gumką chlebową.
 
 </margines>
+
+Twarde H do lekkich linii konstrukcyjnych, HB i 2B do półtonów, miękkie 4B i 6B do najciemniejszych miejsc.
 
 ## Skala dziewięciu tonów
 

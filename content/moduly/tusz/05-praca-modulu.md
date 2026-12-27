@@ -7,15 +7,15 @@ Ten sam odcinek liścia paproci narysowany trzy razy. Na jednej kartce widać, c
 <schemat data-id="trzy-techniki">
 </schemat>
 
-1. **Linia:** sam kontur i nerwy, 0,1 i 0,3.
-2. **Kreskowanie:** ten sam kontur i ton z kresek po bryle listka.
-3. **Puentylizm:** ten sam kontur i ton z kropek.
-
 <margines>
 
 > **Zdjęcie pracy:** w dziennym świetle, z góry, bez cienia telefonu. Folię połóż na białej kartce, żeby tusz był dobrze widoczny.
 
 </margines>
+
+1. **Linia:** sam kontur i nerwy, 0,1 i 0,3.
+2. **Kreskowanie:** ten sam kontur i ton z kresek po bryle listka.
+3. **Puentylizm:** ten sam kontur i ton z kropek.
 
 ## Dodaj do Moich prac
 

@@ -7,6 +7,12 @@ Jeden kwiat, cztery widoki, jedna skala. Arkusz jak z podręcznika botaniki.
 <schemat data-id="widoki-arkusz">
 </schemat>
 
+<margines>
+
+> **Zdjęcie pracy:** w dziennym świetle, z góry, bez cienia telefonu. Jeśli masz zasuszony okaz, połóż go obok arkusza na zdjęciu.
+
+</margines>
+
 1. **Z boku:** cały kwiat, z szypułką.
 2. **Z góry:** widać okółki i liczbę części.
 3. **Przekrój:** połówka po cięciu wzdłuż osi, z zalążkami.
@@ -14,12 +20,6 @@ Jeden kwiat, cztery widoki, jedna skala. Arkusz jak z podręcznika botaniki.
 
 <ryciny data-id="ehret-ixia blackwell-tojesc sowerby-krokus besler-irysy">
 </ryciny>
-
-<margines>
-
-> **Zdjęcie pracy:** w dziennym świetle, z góry, bez cienia telefonu. Jeśli masz zasuszony okaz, połóż go obok arkusza na zdjęciu.
-
-</margines>
 
 ## Dodaj do Moich prac
 

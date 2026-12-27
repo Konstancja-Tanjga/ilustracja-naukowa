@@ -7,6 +7,12 @@ Zbierz to, czego nauczył cię warsztat. Jedna plansza: roślina, szczegóły, s
 <schemat data-id="uklad-planszy">
 </schemat>
 
+<margines>
+
+> **Do oceny:** wgraj JPEG ze skanu. Układ, skalę i podpis widać na nim tak, jak zobaczy je czytelnik.
+
+</margines>
+
 1. **Roślina:** narysowana albo przeniesiona z wcześniejszej pracy, technika dowolna.
 2. **Szczegóły:** co najmniej dwa, w kołach, z numerami i skalą.
 3. **Podziałka:** okrągła długość, zgodna ze skalą.
@@ -15,12 +21,6 @@ Zbierz to, czego nauczył cię warsztat. Jedna plansza: roślina, szczegóły, s
 
 <ryciny data-id="sowerby-deren sowerby-krokus blackwell-tojesc ehret-ixia">
 </ryciny>
-
-<margines>
-
-> **Do oceny:** wgraj JPEG ze skanu. Układ, skalę i podpis widać na nim tak, jak zobaczy je czytelnik.
-
-</margines>
 
 ## Dodaj do Moich prac
 

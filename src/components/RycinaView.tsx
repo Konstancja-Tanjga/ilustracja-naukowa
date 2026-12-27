@@ -1,16 +1,18 @@
 'use client';
 
 import { useState } from 'react';
-import { wSzerokosci, type Rycina } from '@/lib/rycina';
-import { Dialog } from './ds';
+import type { Rycina } from '@/lib/rycina';
+import { PodgladRycin } from './PodgladRycin';
+import { ZrodloRyciny } from './ZrodloRyciny';
 
 /**
  * A historic plate with its credit: what it shows, who made it, in which
- * work and year, and a link to its source page, with the licence. A click
- * opens it large in a dialog.
+ * work and year, and a link to its scan. A click opens it over the whole
+ * window; `lista` is the gallery it can be leafed through there.
  */
-export function RycinaView({ r, rozmiar = 'normalna' }: { r: Rycina; rozmiar?: 'normalna' | 'mala' }) {
+export function RycinaView({ r, rozmiar = 'normalna', lista }: { r: Rycina; rozmiar?: 'normalna' | 'mala'; lista?: Rycina[] }) {
   const [otwarta, setOtwarta] = useState(false);
+  const ryciny = lista ?? [r];
   return (
     <figure className={`rycina rycina--${rozmiar}`}>
       <button type="button" className="rycina__przycisk bh-focusable" onClick={() => setOtwarta(true)} aria-label={`Powiększ: ${r.podpis}`}>
@@ -19,29 +21,9 @@ export function RycinaView({ r, rozmiar = 'normalna' }: { r: Rycina; rozmiar?: '
       </button>
       <figcaption className="rycina__podpis">
         <span className="rycina__co">{r.podpis}</span>
-        <Zrodlo r={r} />
+        <ZrodloRyciny r={r} />
       </figcaption>
-      <Dialog open={otwarta} onClose={() => setOtwarta(false)} title={r.podpis} size="lg">
-        <figure className="rycina-duza">
-          {/* eslint-disable-next-line @next/next/no-img-element -- see above */}
-          <img src={wSzerokosci(r, 1920)} alt={r.alt} />
-          <figcaption>
-            <Zrodlo r={r} />
-          </figcaption>
-        </figure>
-      </Dialog>
+      {otwarta && <PodgladRycin ryciny={ryciny} start={ryciny.indexOf(r)} onClose={() => setOtwarta(false)} />}
     </figure>
-  );
-}
-
-function Zrodlo({ r }: { r: Rycina }) {
-  return (
-    <span className="rycina__zrodlo">
-      {r.autor}, <cite>{r.dzielo}</cite>, {r.rok}.{' '}
-      <a href={r.strona} target="_blank" rel="noreferrer">
-        {r.strona.startsWith('https://archive.org/') ? 'Internet Archive' : 'Wikimedia Commons'}
-      </a>
-      , {r.licencja === 'Public domain' ? 'domena publiczna' : r.licencja}.
-    </span>
   );
 }

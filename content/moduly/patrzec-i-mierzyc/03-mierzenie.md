@@ -7,13 +7,13 @@ Oko łatwo się myli co do proporcji, ale ołówek w wyciągniętej ręce i lini
 <schemat data-id="olowek-miarka">
 </schemat>
 
-Ręka zawsze wyprostowana do końca. Jeden zgięty łokieć i wszystkie pomiary się rozjeżdżają.
-
 <margines>
 
 > **Jedna jednostka na cały rysunek.** Wybierz krótki, wyraźny odcinek i porównuj z nim wszystko inne.
 
 </margines>
+
+Ręka zawsze wyprostowana do końca. Jeden zgięty łokieć i wszystkie pomiary się rozjeżdżają.
 
 ## Proporcje, które warto sprawdzać
 

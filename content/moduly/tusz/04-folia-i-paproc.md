@@ -11,6 +11,9 @@ Folia kreślarska przyjmuje tusz i pozwala go zeskrobać żyletką. Szkic pod sp
 
 ## Liść paproci krok po kroku
 
+<schemat data-id="paproc-kroki">
+</schemat>
+
 <margines>
 
 <rycina data-id="kohler-nerecznica">
@@ -19,9 +22,6 @@ Folia kreślarska przyjmuje tusz i pozwala go zeskrobać żyletką. Szkic pod sp
 U Köhlera liść nerecznicy ma obok powiększony odcinek z kupkami zarodni pod spodem.
 
 </margines>
-
-<schemat data-id="paproc-kroki">
-</schemat>
 
 Odcinki idą na przemian, najdłuższe w dolnej trzeciej części liścia. Policz je na swoim okazie, zanim narysujesz pierwszy.
 

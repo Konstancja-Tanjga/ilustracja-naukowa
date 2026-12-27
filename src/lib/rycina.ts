@@ -19,8 +19,11 @@ export type Rycina = {
   wys: number;
 };
 
-/** The same Commons thumbnail at another width (never wider than the original). */
+/** Widths Commons serves thumbnails in. */
+const SZEROKOSCI = [3840, 1920, 1280, 960];
+
+/** The same Commons thumbnail at most `px` wide, in a size Commons serves and the original has. */
 export function wSzerokosci(r: Rycina, px: number) {
-  const w = Math.min(px, r.szer);
-  return w >= r.szer ? r.miniatura : r.miniatura.replace(/\/\d+px-/, `/${w}px-`);
+  const w = SZEROKOSCI.find((s) => s <= px && s < r.szer);
+  return w ? r.miniatura.replace(/\/\d+px-/, `/${w}px-`) : r.miniatura;
 }

@@ -7,13 +7,13 @@ Każdy owoc, pąk i szyszka to bryła w świetle. Kula pokazuje wszystkie strefy
 <schemat data-id="kula-swiatlo">
 </schemat>
 
-**Blik** to najjaśniejsze miejsce, **półton** przejście, **granica cienia** najciemniejszy pas na samej bryle, **refleks** światło odbite od stołu, a **cień rzucony** leży na stole i jest najciemniejszy tam, gdzie bryła go dotyka.
-
 <margines>
 
 > **Jedno światło.** W ilustracji naukowej pada zwykle z lewej i z góry. Ustaw lampkę tak samo i nie ruszaj jej do końca rysunku.
 
 </margines>
+
+**Blik** to najjaśniejsze miejsce, **półton** przejście, **granica cienia** najciemniejszy pas na samej bryle, **refleks** światło odbite od stołu, a **cień rzucony** leży na stole i jest najciemniejszy tam, gdzie bryła go dotyka.
 
 ## Refleks nie jest jasny
 

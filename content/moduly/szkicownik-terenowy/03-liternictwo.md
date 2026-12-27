@@ -17,13 +17,13 @@ Każdy rodzaj ma jedno zadanie i jedno miejsce na planszy. Nie mieszaj ich.
 <schemat data-id="liniatura-napisu">
 </schemat>
 
-Linie rysujesz ołówkiem 2H i lekko, a po napisaniu wycierasz. Wysokość x, czyli wysokość małej litery x, ustal raz dla całego szkicownika.
-
 <margines>
 
 > **Nazwa łacińska:** rodzaj wielką literą, gatunek małą, całość kursywą. Na końcu skrót autora nazwy, np. „L.” dla Linneusza.
 
 </margines>
+
+Linie rysujesz ołówkiem 2H i lekko, a po napisaniu wycierasz. Wysokość x, czyli wysokość małej litery x, ustal raz dla całego szkicownika.
 
 <karuzela data-tytul="Napisy na dawnych planszach" data-id="fitch-victoria besler-narcyzy blackwell-tojesc sowerby-krokus kohler-sosna audubon-protonotaria haeckel-lacertilia">
 </karuzela>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { asystentWlaczony } from '@/lib/content';
+import { KONTA_WLACZONE } from '@/lib/flagi';
 import { AUTORKA, NAZWA } from '@/lib/marka';
 
 export const metadata: Metadata = { title: 'O projekcie' };
@@ -23,6 +24,7 @@ export default function OProjekciePage() {
       <h2>Twoje dane</h2>
       <p>
         Postęp i zdjęcia prac zostają w tej przeglądarce.
+        {KONTA_WLACZONE && ' Po zalogowaniu zapisują się też na Twoim koncie (Supabase, serwer w Londynie). Inni użytkownicy ich nie widzą, dostęp techniczny ma tylko osoba, która prowadzi kurs.'}
         {asystentWlaczony &&
           ' Zdjęcie wysłane do asystenta idzie na serwer tylko po to, żeby model mógł je ocenić, i nie jest tam zapisywane.'}
       </p>

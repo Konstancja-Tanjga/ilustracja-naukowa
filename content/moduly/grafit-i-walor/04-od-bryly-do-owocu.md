@@ -16,6 +16,9 @@ Ciemne akcenty dopiero na końcu. Wtedy wiesz już, gdzie naprawdę są potrzebn
 
 ## Szyszka ma porządek
 
+<schemat data-id="szyszka-spirale">
+</schemat>
+
 <margines>
 
 <rycina data-id="kohler-sosna">
@@ -24,9 +27,6 @@ Ciemne akcenty dopiero na końcu. Wtedy wiesz już, gdzie naprawdę są potrzebn
 U Köhlera szyszka sosny jest narysowana łuska po łusce, a obok rozłożone są jej części.
 
 </margines>
-
-<schemat data-id="szyszka-spirale">
-</schemat>
 
 Łuski nie leżą przypadkiem. Zanim narysujesz pierwszą, policz spirale na swojej szyszce i zaznacz dwie lekko ołówkiem 2H.
 

@@ -12,6 +12,12 @@ Jedna plansza muchomora czerwonego: dojrzały owocnik w kolorze, młody w osłon
 <schemat data-id="muchomor-akwarela">
 </schemat>
 
+<margines>
+
+> **Zdjęcie pracy:** w dziennym świetle, z góry, bez cienia ręki. Zrób też zbliżenie kapelusza.
+
+</margines>
+
 1. **Szkic:** wszystkie widoki na jednej linii ziemi, w jednej skali. Łuski zamaskuj płynem albo omijaj pędzlem.
 2. **Pierwsza warstwa:** czerwień z odrobiną żółci, mokre w mokre, jaśniej na środku kapelusza.
 3. **Druga warstwa:** ciemniejsza czerwień przy brzegu, żeby kapelusz się zaokrąglił.
@@ -20,12 +26,6 @@ Jedna plansza muchomora czerwonego: dojrzały owocnik w kolorze, młody w osłon
 
 <ryciny data-id="haeckel-basimycetes haeckel-ascomycetes haeckel-mycetozoa">
 </ryciny>
-
-<margines>
-
-> **Zdjęcie pracy:** w dziennym świetle, z góry, bez cienia ręki. Zrób też zbliżenie kapelusza.
-
-</margines>
 
 ## Dodaj do Moich prac
 

@@ -4,12 +4,15 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { useKonto } from '@/lib/konto';
-import { dzisiaj } from '@/lib/magazyn';
-import { dodajPrace, przygotujZdjecie, usePrace, usunPrace, usunTylkoStad, zapiszNaTymKoncie, type Praca } from '@/lib/prace';
+import { usePrace, usunPrace, usunTylkoStad, zapiszNaTymKoncie, type Praca } from '@/lib/prace';
 import { useStanSynchronizacji } from '@/lib/synchronizacja';
-import { Badge, Button, Dialog, FileDropzone, Input, Select, StateBlock, Textarea, useToast } from './ds';
+import { Badge, Button, Dialog, StateBlock, useToast } from './ds';
+import { FormularzPracy } from './FormularzPracy';
 import { KopiaPrac } from './KopiaPrac';
 import { Markdown } from './Markdown';
+import { NaglowekStrony } from './NaglowekStrony';
+import { IKONY, PrzyciskIkona } from './PrzyciskIkona';
+import { RysunekWyroznienia } from './RysunekWyroznienia';
 
 type Opcja = { value: string; label: string };
 
@@ -44,7 +47,10 @@ function GdzieSaPrace({ prace }: { prace: Praca[] }) {
   );
 }
 
-function KartaPracy({ p, nazwaModulu, asystent }: { p: Praca; nazwaModulu: string; asystent: boolean }) {
+function KartaPracy({ p, moduly, asystent }: { p: Praca; moduly: Opcja[]; asystent: boolean }) {
+  const nazwaModulu = moduly.find((m) => m.value === p.modul)?.label ?? '';
+  const tytul = p.tytul || 'Bez tytułu';
+  const [edytuje, setEdytuje] = useState(false);
   const [pytaOUsuniecie, setPytaOUsuniecie] = useState(false);
   const konto = useKonto();
   const zInnegoKonta = konto.stan === 'zalogowana' && !!p.konto && p.konto !== konto.uzytkownik.id;
@@ -57,7 +63,13 @@ function KartaPracy({ p, nazwaModulu, asystent }: { p: Praca; nazwaModulu: strin
         <img src={url} alt={p.tytul || 'Moja praca'} />
       </a>
       <div className="praca__opis">
-        <p className="praca__tytul">{p.tytul || 'Bez tytułu'}</p>
+        <div className="praca__gora">
+          <p className="praca__tytul">{tytul}</p>
+          <div className="praca__ikony">
+            <PrzyciskIkona ikona="edytuj" nazwa={`Edytuj: ${tytul}`} onClick={() => setEdytuje(true)} />
+            <PrzyciskIkona ikona="usun" nazwa={`Usuń: ${tytul}`} onClick={() => setPytaOUsuniecie(true)} />
+          </div>
+        </div>
         <p className="praca__meta">
           {p.data}
           {nazwaModulu && ` · ${nazwaModulu}`}
@@ -79,30 +91,30 @@ function KartaPracy({ p, nazwaModulu, asystent }: { p: Praca; nazwaModulu: strin
             <Markdown source={p.ocena.tekst} baseDir="" />
           </details>
         )}
-        <div className="praca__akcje">
-          {asystent && (
-            <Link className="bh-button bh-button--secondary bh-button--sm bh-focusable button-link" href={`/asystent?praca=${p.id}${p.modul ? `&modul=${p.modul}` : ''}`}>
-              {p.ocena ? 'Oceń jeszcze raz' : 'Oceń z asystentem'}
-            </Link>
-          )}
-          {zInnegoKonta && (
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() =>
-                zapiszNaTymKoncie(p.id).catch((e) => {
-                  console.error('[prace] moving a work to this account failed', e);
-                  notify({ tone: 'critical', title: 'Nie udało się zapisać pracy na tym koncie', description: 'Przeglądarka odmówiła zapisu.', duration: null });
-                })
-              }
-            >
-              Zapisz na tym koncie
-            </Button>
-          )}
-          <Button variant="ghost" size="sm" onClick={() => setPytaOUsuniecie(true)}>
-            Usuń
-          </Button>
-        </div>
+        {(asystent || zInnegoKonta) && (
+          <div className="praca__akcje">
+            {asystent && (
+              <Link className="bh-button bh-button--secondary bh-button--sm bh-focusable button-link" href={`/asystent?praca=${p.id}${p.modul ? `&modul=${p.modul}` : ''}`}>
+                {p.ocena ? 'Oceń jeszcze raz' : 'Oceń z asystentem'}
+              </Link>
+            )}
+            {zInnegoKonta && (
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() =>
+                  zapiszNaTymKoncie(p.id).catch((e) => {
+                    console.error('[prace] moving a work to this account failed', e);
+                    notify({ tone: 'critical', title: 'Nie udało się zapisać pracy na tym koncie', description: 'Przeglądarka odmówiła zapisu.', duration: null });
+                  })
+                }
+              >
+                Zapisz na tym koncie
+              </Button>
+            )}
+          </div>
+        )}
+        {edytuje && <FormularzPracy moduly={moduly} praca={p} onClose={() => setEdytuje(false)} />}
         <Dialog
           open={pytaOUsuniecie}
           onClose={() => setPytaOUsuniecie(false)}
@@ -147,110 +159,51 @@ export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent:
   const prace = usePrace();
   const parametry = useSearchParams();
   // A link from a lesson or the herbarium names the module: it comes to add a work.
-  const [modul, setModul] = useState(parametry.get('modul') ?? '');
   const [dodaje, setDodaje] = useState(parametry.has('modul'));
-  const [blad, setBlad] = useState('');
-  const [tytul, setTytul] = useState('');
-  const [notatka, setNotatka] = useState('');
-  const [plik, setPlik] = useState<File | null>(null);
-  const [zapisuje, setZapisuje] = useState(false);
-  const { notify } = useToast();
-  const nazwa = (slug: string) => moduly.find((m) => m.value === slug)?.label ?? '';
-
-  async function dodaj() {
-    if (!plik) return;
-    setBlad('');
-    setZapisuje(true);
-    try {
-      const obraz = await przygotujZdjecie(plik);
-      // Asks the browser not to clear the gallery when it runs short of space; it may refuse.
-      void navigator.storage?.persist?.().catch(() => false);
-      await dodajPrace({ id: crypto.randomUUID(), modul, tytul: tytul.trim(), notatka: notatka.trim(), data: dzisiaj(), obraz });
-      setPlik(null);
-      setTytul('');
-      setNotatka('');
-      setDodaje(false);
-      notify({ tone: 'success', title: 'Praca dodana do galerii' });
-    } catch (e) {
-      console.error('[prace] zapis się nie udał', e);
-      setBlad('Nie udało się zapisać pracy: przeglądarka odmówiła zapisu. Spróbuj mniejszego zdjęcia.');
-    } finally {
-      setZapisuje(false);
-    }
-  }
 
   return (
     <>
+      <NaglowekStrony tytul="Moje prace" />
       <section aria-labelledby="galeria">
         <h2 id="galeria" className="visually-hidden">
           Galeria
         </h2>
-        <div className="moje-prace__pasek">
-          <GdzieSaPrace prace={prace ?? []} />
-          <Button onClick={() => setDodaje(true)}>Dodaj pracę</Button>
-        </div>
         {prace === null ? (
           <StateBlock state="loading" title="Wczytywanie prac" />
         ) : prace.length === 0 ? (
-          <StateBlock state="empty" title="Jeszcze nie ma prac" description="Pierwsza praca to arkusz liści z modułu A1." />
+          <div className="moje-prace__pusto">
+            <RysunekWyroznienia id="pierwsza-praca" zdobyte={false} />
+            <StateBlock
+              state="empty"
+              title="Tu zawiśnie Twoja pierwsza praca"
+              description="Na początek dobry będzie arkusz liści z modułu A1."
+              action={<Button onClick={() => setDodaje(true)}>Dodaj nową pracę</Button>}
+            />
+          </div>
         ) : (
           <ul className="galeria-prac">
+            <li className="dodaj-prace">
+              <button type="button" onClick={() => setDodaje(true)}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={IKONY.dodaj} />
+                </svg>
+                Dodaj nową pracę
+              </button>
+            </li>
             {prace.map((p) => (
-              <KartaPracy key={p.id} p={p} nazwaModulu={nazwa(p.modul)} asystent={asystent} />
+              <KartaPracy key={p.id} p={p} moduly={moduly} asystent={asystent} />
             ))}
           </ul>
         )}
       </section>
 
-      <Dialog
-        open={dodaje}
-        // closing would not stop a save already on its way, and would hide its failure
-        onClose={() => !zapisuje && setDodaje(false)}
-        title="Dodaj pracę"
-        size="lg"
-        footer={
-          <>
-            <Button variant="secondary" disabled={zapisuje} onClick={() => setDodaje(false)}>
-              Anuluj
-            </Button>
-            <Button onClick={dodaj} disabled={!plik || zapisuje}>
-              {zapisuje ? 'Zapisuję…' : 'Dodaj do galerii'}
-            </Button>
-          </>
-        }
-      >
-        <div className="dodaj-prace">
-          <div className="dodaj-prace__zdjecie">
-            <FileDropzone
-              prompt={plik ? 'Zmień zdjęcie' : 'Upuść zdjęcie tutaj albo wybierz z urządzenia'}
-              label="Zdjęcie pracy"
-              description="Z góry, w dziennym świetle. Zmniejszamy je do 1600 px i usuwamy dane GPS."
-              accept="image/*"
-              onFiles={(f) => {
-                setBlad('');
-                setPlik(f[0] ?? null);
-              }}
-            />
-            {plik && (
-              <p className="dodaj-prace__plik" role="status">
-                Wybrane: {plik.name}
-              </p>
-            )}
-          </div>
-          <div className="dodaj-prace__pola">
-            <Select label="Moduł" options={[{ value: '', label: 'Poza kursem' }, ...moduly]} value={modul} onChange={(e) => setModul(e.target.value)} />
-            <Input label="Tytuł" maxLength={300} value={tytul} onChange={(e) => setTytul(e.target.value)} placeholder="np. Liść klonu, grafit" />
-            <Textarea label="Notatka" maxLength={10000} rows={2} value={notatka} onChange={(e) => setNotatka(e.target.value)} description="Okaz, materiały, czas, co było trudne." />
-          </div>
-          {blad && (
-            <p className="dodaj-prace__blad" role="alert">
-              {blad}
-            </p>
-          )}
-        </div>
-      </Dialog>
+      {dodaje && <FormularzPracy moduly={moduly} modulNaStart={parametry.get('modul') ?? ''} onClose={() => setDodaje(false)} />}
 
-      {prace !== null && <KopiaPrac ile={prace.length} />}
+      {prace !== null && (
+        <KopiaPrac ile={prace.length}>
+          <GdzieSaPrace prace={prace} />
+        </KopiaPrac>
+      )}
     </>
   );
 }

@@ -1398,51 +1398,85 @@ li {
 }
 
 /* ---------- My works ---------- */
-.moje-prace__pasek {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--bh-gap-normal) var(--bh-gap-loose);
-  margin-bottom: var(--bh-gap-loose);
-}
-.moje-prace__pasek > button {
-  margin-inline-start: auto;
-}
-.moje-prace__pasek .gdzie-prace {
-  margin: 0;
-}
-.dodaj-prace {
+.moje-prace__pusto {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: var(--bh-gap-loose);
+  justify-items: center;
+  padding: var(--bh-padding-section);
+  border: 1px dashed var(--in-linia);
+  border-radius: var(--in-radius);
 }
-.dodaj-prace__zdjecie,
-.dodaj-prace__pola {
+.formularz-pracy {
   display: grid;
-  align-content: start;
   gap: var(--bh-gap-normal);
 }
-.dodaj-prace__blad {
-  grid-column: 1 / -1;
+.formularz-pracy__plik,
+.formularz-pracy__blad {
   margin: 0;
-  color: var(--bh-status-critical-fg);
-}
-.dodaj-prace__plik {
-  margin: 0;
-  color: var(--bh-text-secondary);
   overflow-wrap: anywhere;
+}
+.formularz-pracy__plik {
+  color: var(--bh-text-secondary);
+}
+.formularz-pracy__blad {
+  color: var(--bh-status-critical-fg);
 }
 .galeria-prac {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
   gap: var(--bh-gap-loose);
   margin: 0;
   padding: 0;
   list-style: none;
 }
+/* The first place on the wall is empty: it adds a work. */
+.dodaj-prace button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bh-gap-normal);
+  width: 100%;
+  height: 100%;
+  min-height: 16rem;
+  padding: var(--bh-padding-section);
+  border: 1px dashed var(--in-linia);
+  border-radius: var(--in-radius);
+  background: none;
+  color: var(--bh-text-link);
+  font: inherit;
+  font-weight: var(--bh-text-weight-emphasis);
+  cursor: pointer;
+}
+.dodaj-prace button:hover {
+  border-color: currentColor;
+  background: var(--bh-fill-hover);
+}
+.dodaj-prace button:focus-visible {
+  outline: 2px solid var(--bh-border-focus);
+  outline-offset: 2px;
+}
+.dodaj-prace svg {
+  width: 2.5rem;
+  height: 2.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+/* On a phone it is a row, so the works stay on the first screen. */
+@media (max-width: 600px) {
+  .dodaj-prace button {
+    flex-direction: row;
+    min-height: 0;
+  }
+  .dodaj-prace svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
 .praca {
   display: grid;
+  align-content: start;
   overflow: hidden;
   border: 1px solid var(--in-linia);
   border-radius: var(--in-radius);
@@ -1452,7 +1486,7 @@ li {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  object-fit: contain;
   background: var(--in-papier);
 }
 .praca__opis {
@@ -1463,7 +1497,48 @@ li {
 .praca__opis p {
   margin: 0;
 }
+.praca__gora {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--bh-gap-normal);
+}
+.praca__ikony {
+  display: flex;
+  flex: none;
+  margin: calc(-1 * var(--bh-gap-snug)) calc(-1 * var(--bh-gap-snug)) 0 0;
+}
+.przycisk-ikona {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--bh-radius-control);
+  background: none;
+  color: var(--bh-text-secondary);
+  cursor: pointer;
+}
+.przycisk-ikona:hover {
+  background: var(--bh-fill-hover);
+  color: var(--bh-text-primary);
+}
+.przycisk-ikona:focus-visible {
+  outline: 2px solid var(--bh-border-focus);
+  outline-offset: -2px;
+}
+.przycisk-ikona svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .praca__tytul {
+  overflow-wrap: anywhere;
   font-family: var(--in-font-display);
   font-size: var(--bh-text-size-heading);
 }
@@ -2042,18 +2117,27 @@ path.sch__olowkowy { fill: none; stroke: #9c978c; stroke-width: 1.4; stroke-line
 /* ---------- Moje prace: where they are kept, the backup ---------- */
 .gdzie-prace {
   max-width: 40rem;
-  margin: 0 0 var(--bh-gap-loose);
+  margin: 0;
   color: var(--bh-text-secondary);
 }
 .gdzie-prace a {
   color: var(--bh-text-link);
 }
 .kopia-prac {
-  display: grid;
-  gap: var(--bh-gap-normal);
-  max-width: 40rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bh-gap-normal) var(--bh-gap-loose);
   margin-top: var(--in-space-block);
+  padding-top: var(--bh-gap-loose);
+  border-top: 1px solid var(--in-linia);
 }
 .kopia-prac p {
   margin: 0;
+}
+.kopia-prac__akcje {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bh-gap-snug);
 }

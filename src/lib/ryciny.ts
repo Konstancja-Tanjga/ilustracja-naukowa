@@ -8,8 +8,7 @@ export type { Rycina };
  * CC0) and comes from Wikimedia Commons, which records where the scan was
  * made (a library or museum), or, where Commons has none, from a scanned book
  * on the Internet Archive, cropped to the picture in public/ryciny/. Each carries its author, work, year and a link
- * to its Commons page, shown with the plate. scripts/ryciny.py makes the
- * entries; nothing else should be added by hand.
+ * to its source page, shown with the plate.
  */
 export const ryciny = rycinyJson.ryciny as Rycina[];
 

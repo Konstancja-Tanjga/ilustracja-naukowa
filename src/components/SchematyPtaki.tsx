@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { GATUNKI, pioro, skrzydlo, uklad, type Gatunek, type Pioro } from '@/lib/ptaki';
+import { GATUNKI, pioro, skrzydlo, szkieletSkrzydla, uklad, type Gatunek, type Pioro } from '@/lib/ptaki';
 import { Tekst } from './rysunek';
 
 /**
@@ -120,53 +120,82 @@ export function Ptak({ g, x, y, L, postawa, upierzenie = 'samiec', owale = false
 
 const KOLOR_GRUPY: Record<Pioro['grupa'], string> = { lotki1: '#3f2c22', lotki2: '#6b4a32', pokrywy: '#b8673a' };
 
-/** A spread or folding wing, feather by feather. `wyroznij` fades every other group. */
+/** A spread or folding wing seen from above, feather by feather. `wyroznij` fades every other group. */
 export function Skrzydlo({ x, y, dl, otwarcie, wyroznij }: { x: number; y: number; dl: number; otwarcie: number; wyroznij?: Pioro['grupa'] }) {
   const piora = skrzydlo(x, y, dl, otwarcie);
-  const kolejnosc: Pioro['grupa'][] = ['lotki1', 'lotki2', 'pokrywy'];
-  const pokrywy = piora.filter((p) => p.grupa === 'pokrywy');
-  // the two covert rows: [greater, median]; together they make one scaly band over the bases
-  const polowa = pokrywy.length - 12;
-  const wieksze = pokrywy.slice(0, polowa);
-  const mniejsze = pokrywy.slice(polowa);
-  const koniec = (p: Pioro, k = 1) => {
+  const s = szkieletSkrzydla(x, y, dl, otwarcie);
+  const przygas = (g: Pioro['grupa']) => (wyroznij && wyroznij !== g ? 0.25 : 1);
+  const wzdluz = (p: Pioro, k: number) => {
     const a = (p.kat * Math.PI) / 180;
     return { x: z(p.x + Math.cos(a) * p.dl * k), y: z(p.y + Math.sin(a) * p.dl * k) };
   };
-  const pas = [...mniejsze.map((p) => ({ x: p.x, y: z(p.y - 2) })), ...[...wieksze].reverse().map((p) => koniec(p))];
-  const lotki = kolejnosc.filter((g) => g !== 'pokrywy');
+  const lotka = (p: Pioro, i: number, kolor: string) => {
+    const f = pioro(p.x, p.y, p.kat, p.dl, p.szer, p.grupa === 'pokrywy' ? 0.15 : 0.4, p.wciecie ?? 0);
+    return (
+      <g key={i}>
+        <path d={f.d} fill={kolor} stroke="#2b2420" strokeWidth={0.6} strokeLinejoin="round" />
+        <path d={f.stosina} stroke={p.grupa === 'pokrywy' ? '#5a2f18' : '#d9c9ad'} strokeWidth={0.5} opacity={0.75} />
+      </g>
+    );
+  };
+  const lotki1 = piora.filter((p) => p.grupa === 'lotki1');
+  const lotki2 = piora.filter((p) => p.grupa === 'lotki2');
+  const pokrywy = piora.filter((p) => p.grupa === 'pokrywy');
+  const wieksze = pokrywy.filter((p) => p.rzad === 'wieksze');
+  const srednie = pokrywy.filter((p) => p.rzad === 'srednie');
+  const skrzydelko = pokrywy.filter((p) => p.rzad === 'skrzydelko');
+  // the primary coverts are the first ten greater coverts; in a kestrel they are dark like the primaries
+  const nadLotkami1 = (p: Pioro) => wieksze.indexOf(p) < 10;
+  // the lesser coverts: one band from the leading edge back over the bases of the median row
+  // the lesser coverts: a rufous band from the leading edge (shoulder to wrist) back over the median row
+  const tyl = srednie.map((p) => wzdluz(p, 0.4));
+  const pas = [s.krawedz[0], s.krawedz[1], ...tyl];
+  // on the hand the leading edge is dark, down to the middle of the primary coverts
+  const dlon = [s.krawedz[1], s.krawedz[2], s.krawedz[3], ...wieksze.slice(0, 10).map((p) => wzdluz(p, 0.2))];
+  // rows of small scales inside the band, between its back edge and the leading edge
+  const [a0, a1] = [s.krawedz[0], s.krawedz[1]];
+  const naKrawedzi = (q: { x: number; y: number }) => {
+    const dx = a1.x - a0.x;
+    const dy = a1.y - a0.y;
+    const t = Math.max(0, Math.min(1, ((q.x - a0.x) * dx + (q.y - a0.y) * dy) / (dx * dx + dy * dy)));
+    return { x: a0.x + dx * t, y: a0.y + dy * t };
+  };
+  const luski = [0.3, 0.6].map((k) =>
+    tyl.map((q) => {
+      const e = naKrawedzi(q);
+      return { x: z(q.x + (e.x - q.x) * k), y: z(q.y + (e.y - q.y) * k) };
+    }),
+  );
   return (
     <g>
-      {lotki.map((gr) => (
-        <g key={gr} opacity={wyroznij && wyroznij !== gr ? 0.25 : 1}>
-          {piora
-            .filter((p) => p.grupa === gr)
-            .reverse()
-            .map((p, i) => {
-              const f = pioro(p.x, p.y, p.kat, p.dl, p.szer, 0.45);
-              return (
-                <g key={i}>
-                  <path d={f.d} fill={KOLOR_GRUPY[gr]} stroke="#2b2420" strokeWidth={0.6} strokeLinejoin="round" />
-                  <path d={f.stosina} stroke="#e9dcc4" strokeWidth={0.5} opacity={0.7} />
-                </g>
-              );
-            })}
-        </g>
-      ))}
-      <g opacity={wyroznij && wyroznij !== 'pokrywy' ? 0.25 : 1}>
+      <g opacity={przygas('lotki1')}>{lotki1.map((p, i) => lotka(p, i, KOLOR_GRUPY.lotki1))}</g>
+      <g opacity={przygas('lotki2')}>
+        {lotki2.map((p, i) => lotka(p, i, i < 12 ? KOLOR_GRUPY.lotki2 : '#8a5a38'))}
+      </g>
+      <g opacity={przygas('pokrywy')}>
+        {wieksze.map((p, i) => lotka(p, i, nadLotkami1(p) ? '#4a3426' : KOLOR_GRUPY.pokrywy))}
+        {srednie.map((p, i) => lotka(p, i + 100, KOLOR_GRUPY.pokrywy))}
+        {/* kestrel coverts carry a dark arrowhead near the tip */}
+        {[...wieksze.filter((p) => !nadLotkami1(p)), ...srednie].map((p, i) => {
+          const a = wzdluz(p, p.rzad === 'srednie' ? 0.66 : 0.7);
+          const b = wzdluz(p, p.rzad === 'srednie' ? 0.8 : 0.78);
+          return <path key={i} d={`M${a.x},${a.y} L${b.x},${b.y}`} stroke="#2b2420" strokeWidth={z(p.szer * (p.rzad === 'srednie' ? 0.26 : 0.5))} strokeLinecap={p.rzad === 'srednie' ? 'round' : 'butt'} opacity={0.85} />;
+        })}
         <path d={`M${pas.map((q) => `${q.x},${q.y}`).join(' L')}Z`} fill={KOLOR_GRUPY.pokrywy} stroke="#2b2420" strokeWidth={0.8} strokeLinejoin="round" />
-        {[wieksze, mniejsze].map((rzad, r) =>
-          rzad.slice(0, -1).map((p, i) => {
-            const k = koniec(p, r ? 0.9 : 0.98);
-            const n = koniec(rzad[i + 1], r ? 0.9 : 0.98);
+        <path d={`M${dlon.map((q) => `${q.x},${q.y}`).join(' L')}Z`} fill="#4a3426" stroke="#2b2420" strokeWidth={0.8} strokeLinejoin="round" />
+        {[tyl, ...luski].map((rzad, r) =>
+          rzad.slice(0, -1).map((k, i) => {
+            const n = rzad[i + 1];
+            const sr = { x: z((k.x + n.x) / 2), y: z((k.y + n.y) / 2) };
             return (
               <g key={`${r}${i}`}>
-                <path d={`M${k.x},${k.y} Q${z((k.x + n.x) / 2)},${z((k.y + n.y) / 2 + p.szer * 0.6)} ${n.x},${n.y}`} fill="none" stroke="#7a3f22" strokeWidth={0.7} />
-                <circle cx={z((k.x + n.x) / 2)} cy={z((k.y + n.y) / 2 - p.szer * 0.15)} r={z(p.szer * 0.13)} fill="#2b2420" />
+                <path d={`M${k.x},${k.y} Q${sr.x},${z(sr.y + dl * 0.01)} ${n.x},${n.y}`} fill="none" stroke="#7a3f22" strokeWidth={0.7} />
+                {r > 0 && <circle cx={sr.x} cy={z(sr.y - dl * 0.003)} r={z(dl * 0.0035)} fill="#2b2420" />}
               </g>
             );
           }),
         )}
+        {skrzydelko.map((p, i) => lotka(p, i + 200, '#4a3426'))}
       </g>
     </g>
   );

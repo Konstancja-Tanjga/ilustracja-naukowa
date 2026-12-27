@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useKonto } from '@/lib/konto';
 import { magazynPostepu } from '@/lib/postep';
+import { naZmianePrac } from '@/lib/prace';
 import { synchronizuj, zapomnijStan } from '@/lib/synchronizacja';
 
 const PO_ZMIANIE_MS = 3000;
@@ -29,6 +30,7 @@ export function Synchronizator() {
       opoznienie = setTimeout(() => void synchronizuj(), PO_ZMIANIE_MS);
     };
     const przestan = magazynPostepu.subskrybuj(poZmianie);
+    const przestanPrace = naZmianePrac(poZmianie);
     const naWidoku = () => {
       if (document.visibilityState === 'visible') void synchronizuj();
     };
@@ -39,6 +41,7 @@ export function Synchronizator() {
     return () => {
       clearTimeout(opoznienie);
       przestan();
+      przestanPrace();
       window.removeEventListener('online', online);
       document.removeEventListener('visibilitychange', naWidoku);
       clearInterval(zegar);

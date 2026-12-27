@@ -2,6 +2,7 @@
 
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 import { useEffect, useState } from 'react';
+import { KONTA_WLACZONE } from './flagi';
 
 /*
  * Accounts are an extra: the course works signed out, everything stays in
@@ -16,10 +17,6 @@ import { useEffect, useState } from 'react';
 const URL_SUPABASE = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KLUCZ = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 export const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? '';
-
-/** Sign-in is shown only when the flag is on and both services are configured. */
-export const KONTA_WLACZONE =
-  process.env.NEXT_PUBLIC_ACCOUNTS_ENABLED === 'true' && Boolean(URL_SUPABASE && KLUCZ && GOOGLE_CLIENT_ID);
 
 let klient: SupabaseClient | null = null;
 

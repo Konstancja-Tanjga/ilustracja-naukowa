@@ -6,7 +6,7 @@ Kurs online rysunku i malarstwa przyrody tak, jak robią to ilustratorzy naukowi
 
 **Na żywo: [worldofsketches.com](https://www.worldofsketches.com)**
 
-| 15 gotowych modułów | 75 lekcji | 117 rysunków instruktażowych | 61 ćwiczeń | 240 pytań w quizach | 59 dawnych rycin |
+| 16 gotowych modułów | 80 lekcji | 127 rysunków instruktażowych | 65 ćwiczeń | 256 pytań w quizach | 59 dawnych rycin |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 
 ## Najpierw obraz, potem słowa
@@ -43,7 +43,7 @@ Lekcja to kilka rysunków, z których część reaguje na suwaki i przełącznik
 | A5&nbsp;[Akwarela](content/moduly/akwarela/README.md) | B5&nbsp;[Owady](content/moduly/owady/README.md) |
 | A6&nbsp;[Kredki](content/moduly/kredki/README.md) | B6&nbsp;[Grzyby](content/moduly/grzyby/README.md) |
 | A7&nbsp;[Tekstury](content/moduly/tekstury/README.md) | B7&nbsp;[Gady i płazy](content/moduly/gady-i-plazy/README.md) |
-| A8&nbsp;[Kompozycja i skan](content/moduly/kompozycja-i-skan/README.md) | B8&nbsp;Szkicownik terenowy (w przygotowaniu) |
+| A8&nbsp;[Kompozycja i skan](content/moduly/kompozycja-i-skan/README.md) | B8&nbsp;[Szkicownik terenowy](content/moduly/szkicownik-terenowy/README.md) |
 
 Na końcu będzie projekt końcowy (w przygotowaniu): jedna plansza naukowa z własnego okazu, od dokumentacji do skanu. Każdy moduł kończy się pracą, np. liściem w trzech laserunkach albo chrząszczem w puentylizmie.
 

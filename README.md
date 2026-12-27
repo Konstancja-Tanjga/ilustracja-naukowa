@@ -68,7 +68,7 @@ Asystent (Claude) ma oceniać zdjęcie pracy według listy kontrolnej lekcji i p
 - **Treść to dane.** Lekcje to pliki Markdown, a moduły, mistrzowie i ryciny to pliki JSON w [`content/`](content/). Aplikacja je wyświetla.
 - **Rysunki z kodu.** Kształty liczą czyste funkcje w [`src/lib/`](src/lib/) (filotaksja, łuski, mieszanie farb, pióra), sprawdzane testami, a komponenty React rysują z nich SVG.
 - **Dane zostają u Ciebie.** Postęp jest w `localStorage`, zdjęcia prac w IndexedDB, zmniejszone i bez EXIF i GPS. Zdjęcie wysłane do asystenta trafi przez Vercel AI Gateway do modelu Claude tylko do oceny; kurs go nie zapisuje.
-- **Design system.** Interfejs stoi na [Big Hat](https://konstancja-tanjga.github.io/bighat-design-system/), który zaprojektowałam. Kurs nadaje mu własne motywy: jasny „Zielnik” i ciemny „Pracownia nocą”. Tytuły są złożone Półtawskim Nowym.
+- **Design system.** Interfejs stoi na [Big Hat](https://konstancja-tanjga.github.io/bighat-design-system/), który zaprojektowałam. Kurs nadaje mu własne motywy: jasny „Zielnik” i ciemny „Pracownia nocą”. Tytuły są złożone Półtawskim Nowym, a tekst Brygadą 1918.
 - **Stos.** Next.js 16 (App Router), React 19, TypeScript, AI SDK. Wdrożenie na Vercelu.
 
 ## Uruchamianie

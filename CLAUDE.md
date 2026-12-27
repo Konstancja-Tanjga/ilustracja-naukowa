@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A personal online course in scientific illustration: drawing and painting nature (plants, the sea, birds, insects, reptiles) the way scientific illustrators do. Built like World of Raptors (same stack, same Big Hat design system, Półtawski Nowy for titles). The owner writes and reads in Polish: all course content and UI copy are Polish; code, comments and commit messages are English; PR descriptions are Polish. The course name lives in one place, `src/lib/marka.ts` (`NAZWA`).
+A personal online course in scientific illustration: drawing and painting nature (plants, the sea, birds, insects, reptiles) the way scientific illustrators do. Built like World of Raptors (same stack, same Big Hat design system, Półtawski Nowy for titles, Brygada 1918 for reading text). The owner writes and reads in Polish: all course content and UI copy are Polish; code, comments and commit messages are English; PR descriptions are Polish. The course name lives in one place, `src/lib/marka.ts` (`NAZWA`).
 
 ## Commands
 
@@ -32,7 +32,7 @@ Verify changes with `tsc`, `lint`, `npm test` and `npm run build`, then check th
 - `## … Quiz (próg zaliczenia: N%)`: numbered questions with an indented `a) … b) … c) …` line, the correct option in **bold**; becomes `QuizKrokowy`. Passing marks the lesson finished.
 - `## Lista kontrolna`: bullet list of what a good piece of work shows. It is taken out of the text and shown at the end of the lesson, and the assistant grades photos against it.
 
-**State is local-first.** Progress is in localStorage (`src/lib/postep.ts`, key `in:postep:v1`), the works gallery ("Moje prace") in IndexedDB (`src/lib/prace.ts`; photos re-encoded to JPEG, max 1600 px, which drops EXIF/GPS). Accounts (Supabase, Google login, sync) are planned as in World of Raptors.
+**State is local-first.** Progress is in localStorage (`src/lib/postep.ts`, key `in:postep:v1`), the works gallery ("Moje prace") in IndexedDB (`src/lib/prace.ts`; photos re-encoded to JPEG, max 1600 px, which drops EXIF/GPS). Accounts (behind `NEXT_PUBLIC_ACCOUNTS_ENABLED`): Google sign-in through Google's own button (`PrzyciskGoogle`, an ID token with a nonce handed to Supabase `signInWithIdToken`), session in localStorage, so pages stay static. Finished lessons sync to `lesson_progress` (Supabase project `nueseambjqqutandcsav`, migration in `supabase/migrations/`, RLS on own rows, newer change wins in a trigger). The merge rules are pure and tested in `src/lib/scalanie.ts`; each lesson's last change time is kept in `in:postep:slady:v1`. `Synchronizator` runs a pass after sign-in, a few seconds after a change, on reconnect or tab focus, and every 5 minutes. Works (IndexedDB) stay on the device.
 
 **Gamification** (`src/lib/odznaki.ts`, pure and tested): a finished module makes its plant bloom in the herbarium (`/zielnik`); its technique badge needs a work from that module in the gallery too; weekly streaks count weeks with at least one work; achievements are in `wyroznienia()`.
 

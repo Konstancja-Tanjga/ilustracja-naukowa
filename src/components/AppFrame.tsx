@@ -8,6 +8,7 @@ import { SkipLink } from './ds';
 import { Nawigacja } from './Nawigacja';
 import { PasekModulu } from './PasekModulu';
 import { Stopka } from './Stopka';
+import { Synchronizator } from './Synchronizator';
 
 if (typeof window !== 'undefined') odpornoscNaTlumacza();
 
@@ -46,6 +47,7 @@ export function AppFrame({ moduly, asystent, children }: { moduly: ModulNawigacj
         {children}
       </main>
       <Stopka asystent={asystent} />
+      <Synchronizator />
     </Konspekt>
   );
 }

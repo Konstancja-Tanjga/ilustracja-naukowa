@@ -1803,3 +1803,38 @@ path.sch__olowkowy { fill: none; stroke: #9c978c; stroke-width: 1.4; stroke-line
   font-family: var(--in-font-text);
   font-style: italic;
 }
+
+/* ---------- Konto ---------- */
+.stack {
+  display: grid;
+  gap: var(--bh-gap-normal);
+}
+.konto {
+  display: grid;
+  gap: var(--bh-gap-loose);
+  max-width: 40rem;
+}
+.konto p {
+  margin: 0;
+}
+.konto__drobne,
+.konto__stan {
+  color: var(--bh-text-secondary);
+  font-size: var(--bh-text-size-caption);
+}
+.konto__dane {
+  display: grid;
+  gap: var(--bh-gap-snug);
+  margin: 0;
+}
+.konto__dane div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: var(--bh-gap-normal);
+}
+.konto__dane dt {
+  color: var(--bh-text-muted);
+}
+.konto__dane dd {
+  margin: 0;
+}

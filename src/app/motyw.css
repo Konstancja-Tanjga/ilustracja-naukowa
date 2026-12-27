@@ -56,7 +56,7 @@
   --bh-text-size-display: 22px;
 
   --in-font-display: var(--font-poltawski), 'Iowan Old Style', Georgia, serif;
-  --in-font-text: var(--font-newsreader), 'Iowan Old Style', Georgia, serif;
+  --in-font-text: var(--font-brygada), 'Iowan Old Style', Georgia, serif;
   --in-font-ui: var(--bh-font-family-sans);
   --in-size-hero: clamp(3rem, 1.6rem + 6.4vw, 8rem);
   --in-size-title: clamp(2.1rem, 1.6rem + 2.2vw, 3.6rem);

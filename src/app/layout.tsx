@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Newsreader, Poltawski_Nowy } from 'next/font/google';
+import { Brygada_1918, Poltawski_Nowy } from 'next/font/google';
 import '@bighat/ui/styles.css';
 import './motyw.css';
 import './globals.css';
@@ -16,12 +16,12 @@ const poltawski = Poltawski_Nowy({
   display: 'swap',
 });
 
-// Reading: optical sizes from captions to display, and an italic for Latin names.
-const newsreader = Newsreader({
+// Reading: a Polish serif from 1918, revived by the team behind Półtawski Nowy,
+// with a true italic for Latin names.
+const brygada = Brygada_1918({
   subsets: ['latin', 'latin-ext'],
   style: ['normal', 'italic'],
-  axes: ['opsz'],
-  variable: '--font-newsreader',
+  variable: '--font-brygada',
   display: 'swap',
 });
 
@@ -46,7 +46,7 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="pl" className={`${poltawski.variable} ${newsreader.variable}`}>
+    <html lang="pl" className={`${poltawski.variable} ${brygada.variable}`}>
       <body className="bh-root">
         <ToastProvider>
           <AppFrame moduly={await konspekt()} asystent={asystentWlaczony}>{children}</AppFrame>

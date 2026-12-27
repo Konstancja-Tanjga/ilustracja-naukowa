@@ -5,7 +5,7 @@ import './motyw.css';
 import './globals.css';
 import { AppFrame } from '@/components/AppFrame';
 import { ToastProvider } from '@/components/ds';
-import { konspekt } from '@/lib/content';
+import { asystentWlaczony, konspekt } from '@/lib/content';
 import { ADRES, AUTORKA, NAZWA, X } from '@/lib/marka';
 
 // Titles: an antiqua drawn for Polish, its diacritics designed in from the start.
@@ -49,7 +49,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="pl" className={`${poltawski.variable} ${newsreader.variable}`}>
       <body className="bh-root">
         <ToastProvider>
-          <AppFrame moduly={await konspekt()}>{children}</AppFrame>
+          <AppFrame moduly={await konspekt()} asystent={asystentWlaczony}>{children}</AppFrame>
         </ToastProvider>
       </body>
     </html>

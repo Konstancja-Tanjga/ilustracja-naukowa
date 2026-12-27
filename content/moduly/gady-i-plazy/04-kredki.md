@@ -4,17 +4,19 @@ Kredki kładziesz warstwami: od najjaśniejszych do najciemniejszych, lekkim nac
 
 ## Cztery warstwy
 
-<schemat data-id="kredki-jaszczurka">
-</schemat>
-
-<schemat data-id="warstwy-kredek">
-</schemat>
-
 <margines>
 
 > **Kolory zwinki:** jasna żółć, zieleń trawiasta, oliwkowa, brąz van Dyck, czerń. Samiec wiosną ma zielone boki, samica brązowe.
 
 </margines>
+
+Przejścia między barwami robią same warstwy: każda następna przykrywa tylko część poprzedniej.
+
+<schemat data-id="kredki-jaszczurka">
+</schemat>
+
+<schemat data-id="warstwy-kredek">
+</schemat>
 
 ## Nacisk
 

@@ -25,7 +25,7 @@ export function PodgladRycin({ ryciny, start, onClose }: { ryciny: Rycina[]; sta
 
   useEffect(() => {
     const d = okno.current;
-    d?.showModal();
+    if (d && !d.open) d.showModal();
     const zmiana = () => setPelny(document.fullscreenElement !== null);
     document.addEventListener('fullscreenchange', zmiana);
     return () => {
@@ -43,6 +43,8 @@ export function PodgladRycin({ ryciny, start, onClose }: { ryciny: Rycina[]; sta
     const k = POWIEKSZENIA[nowy] / zoom;
     const cel = { left: (p.scrollLeft + x) * k - x, top: (p.scrollTop + y) * k - y };
     setStopien(nowy);
+    // The button that reached the limit is disabled now; keep the keyboard in the window.
+    if (nowy === 0 || nowy === POWIEKSZENIA.length - 1) p.focus({ preventScroll: true });
     requestAnimationFrame(() => p.scrollTo(cel));
   }
   function idz(o: number) {
@@ -72,7 +74,7 @@ export function PodgladRycin({ ryciny, start, onClose }: { ryciny: Rycina[]; sta
   }
 
   return (
-    <dialog ref={okno} className="podglad" aria-label={r.podpis} onClose={onClose} onKeyDown={klawisz}>
+    <dialog ref={okno} className="podglad" aria-label={r.podpis} onClose={() => !okno.current?.open && onClose()} onKeyDown={klawisz}>
       <div ref={calosc} className="podglad__calosc">
         <div className="podglad__pasek">
           <p className="podglad__podpis" aria-live="polite">

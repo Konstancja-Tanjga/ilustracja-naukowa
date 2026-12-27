@@ -22,6 +22,9 @@ Refleks jest jaśniejszy od granicy cienia, ale zawsze ciemniejszy od półtonu.
 <karuzela data-tytul="Owoce jako bryły w świetle" data-id="ehret-gujawa merian-ananas north-mangostan redoute-rosa-kamtschatica merian-banan kohler-sosna">
 </karuzela>
 
+<schemat data-id="przyklad-jajko">
+</schemat>
+
 <zadanie data-czas="40 min">
 
 Postaw jajko albo białą kulę przy lampce z lewej strony. Narysuj kontur, potem zaznacz lekko granicę cienia i kształt cienia rzuconego. Ton buduj od najjaśniejszych do najciemniejszych, sprawdzając skalę z lekcji 1.

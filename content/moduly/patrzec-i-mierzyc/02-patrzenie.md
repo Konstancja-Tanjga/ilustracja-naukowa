@@ -38,6 +38,9 @@ U Sowerby'ego każdy liść derenia jest inny: wygięte nerwy, nierówne połów
 
 Ćwiczenie, które wydaje się dziwne, ale działa: rysujesz kontur, patrząc wyłącznie na okaz, nie na kartkę. Ręka podąża za wzrokiem. Wynik wygląda krzywo, ale oko uczy się przesuwać po krawędzi powoli i naprawdę ją widzieć.
 
+<schemat data-id="przyklad-kontur">
+</schemat>
+
 <zadanie data-czas="20 min">
 
 Trzy liście, po jednym rysunku konturowym na każdy, bez patrzenia na kartkę. Każdy rysunek rób przez co najmniej 3 minuty. Potem narysuj ten sam liść jeszcze raz, tym razem patrząc i na liść, i na kartkę. Porównaj, co zauważyłaś za drugim razem.
@@ -47,6 +50,12 @@ Trzy liście, po jednym rysunku konturowym na każdy, bez patrzenia na kartkę. 
 ## Szkice dwuminutowe
 
 Krótki czas zmusza do wybrania tego, co najważniejsze. W 2 minuty nie narysujesz każdego ząbka, ale narysujesz obrys, oś, najszersze miejsce i charakter brzegu. To jest szkielet każdej późniejszej planszy.
+
+<schemat data-id="przyklad-dwie-minuty">
+</schemat>
+
+<schemat data-id="przyklad-arkusz-szkicow">
+</schemat>
 
 <zadanie data-czas="40 min">
 

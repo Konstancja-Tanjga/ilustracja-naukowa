@@ -19,6 +19,9 @@ Malarze mówią o nich jak o kuchni: herbata, mleko, śmietana, masło. Zanim do
 
 Dürer malował trawę i sierść cienkim pędzlem, warstwa po warstwie. Jasne miejsca to czysty papier.
 
+<schemat data-id="przyklad-konsystencje">
+</schemat>
+
 <zadanie data-czas="30 min">
 
 Przyklej papier taśmą do deski. Zieloną mieszaniną z modułu A4 namaluj cztery pociągnięcia: herbatę, mleko, śmietanę i masło. Podpisz każde ołówkiem.

@@ -6,7 +6,7 @@ Kurs online rysunku i malarstwa przyrody tak, jak robią to ilustratorzy naukowi
 
 **Na żywo: [worldofsketches.com](https://www.worldofsketches.com)**
 
-| 16 gotowych modułów | 80 lekcji | 127 rysunków instruktażowych | 65 ćwiczeń | 256 pytań w quizach | 59 dawnych rycin |
+| 16 gotowych modułów | 80 lekcji | 128 rysunków instruktażowych | 65 ćwiczeń | 256 pytań w quizach | 59 dawnych rycin |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 
 ## Najpierw obraz, potem słowa

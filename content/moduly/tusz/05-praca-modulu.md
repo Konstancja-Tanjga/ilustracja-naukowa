@@ -19,7 +19,7 @@ Ten sam odcinek liścia paproci narysowany trzy razy. Na jednej kartce widać, c
 
 ## Dodaj do Moich prac
 
-Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=tusz) z modułem A3 i poproś asystenta o ocenę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku wyrośnie paproć orlica i dostaniesz odznakę „Kropka i kreska”.
+Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=tusz) z modułem A3 i sprawdź pracę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku wyrośnie paproć orlica i dostaniesz odznakę „Kropka i kreska”.
 
 ## Lista kontrolna
 

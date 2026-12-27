@@ -20,4 +20,4 @@
 
 ## Praca modułu
 
-Fiołek trójbarwny kredkami na gładkim papierze. Wrzuć zdjęcie do Moich prac i daj je do oceny asystentowi.
+Fiołek trójbarwny kredkami na gładkim papierze. Wrzuć zdjęcie do Moich prac i sprawdź pracę według listy kontrolnej.

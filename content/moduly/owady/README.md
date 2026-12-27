@@ -20,4 +20,4 @@
 
 ## Praca modułu
 
-Chrząszcz w puentylizmie. Wrzuć zdjęcie do Moich prac i daj je do oceny asystentowi.
+Chrząszcz w puentylizmie. Wrzuć zdjęcie do Moich prac i sprawdź pracę według listy kontrolnej.

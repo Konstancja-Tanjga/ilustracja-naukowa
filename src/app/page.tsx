@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ButtonLink } from '@/components/ButtonLink';
 import { Roslina } from '@/components/Roslina';
 import { StartKursu } from '@/components/StartKursu';
-import { gotoweModuly, moduly } from '@/lib/content';
+import { asystentWlaczony, gotoweModuly, moduly } from '@/lib/content';
 import { AUTORKA, NAZWA } from '@/lib/marka';
 
 export const metadata: Metadata = {
@@ -54,7 +54,11 @@ export default function Home() {
           <li>
             <span className="kroki__nr">3</span>
             <span className="kroki__tytul">Korekta</span>
-            <span className="kroki__opis">Asystent ocenia pracę według listy kontrolnej lekcji i daje jedno ćwiczenie na dalej.</span>
+            <span className="kroki__opis">
+              {asystentWlaczony
+                ? 'Asystent ocenia pracę według listy kontrolnej lekcji i daje jedno ćwiczenie na dalej.'
+                : 'Sprawdzasz pracę według listy kontrolnej lekcji. Asystent, który ją oceni, jest w przygotowaniu.'}
+            </span>
           </li>
           <li>
             <span className="kroki__nr">4</span>

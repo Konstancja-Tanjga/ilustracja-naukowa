@@ -20,4 +20,4 @@
 
 ## Praca modułu
 
-Owoc albo szyszka w pełnym walorze, ze skalą dziewięciu tonów obok. Wrzuć zdjęcie do Moich prac i daj je do oceny asystentowi.
+Owoc albo szyszka w pełnym walorze, ze skalą dziewięciu tonów obok. Wrzuć zdjęcie do Moich prac i sprawdź pracę według listy kontrolnej.

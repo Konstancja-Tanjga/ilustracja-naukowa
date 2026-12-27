@@ -23,7 +23,7 @@ Jeden drapieżnik, taki jak w World of Raptors, narysowany jak na planszy: okaz,
 
 ## Dodaj do Moich prac
 
-Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=ptaki) z modułem B4 i poproś asystenta o ocenę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie wrzos i dostaniesz odznakę „Pióro”.
+Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=ptaki) z modułem B4 i sprawdź pracę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie wrzos i dostaniesz odznakę „Pióro”.
 
 ## Lista kontrolna
 

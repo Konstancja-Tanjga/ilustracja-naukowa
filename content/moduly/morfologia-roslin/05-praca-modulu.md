@@ -23,7 +23,7 @@ Jeden kwiat, cztery widoki, jedna skala. Arkusz jak z podręcznika botaniki.
 
 ## Dodaj do Moich prac
 
-Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=morfologia-roslin) z modułem B1 i poproś asystenta o ocenę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie tulipan leśny i dostaniesz odznakę „Sekcja”.
+Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=morfologia-roslin) z modułem B1 i sprawdź pracę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie tulipan leśny i dostaniesz odznakę „Sekcja”.
 
 ## Lista kontrolna
 

@@ -3,13 +3,24 @@ import { ROSLINY, type Lisc } from '@/lib/rosliny';
 /**
  * A herbarium plant drawn from its traits (src/lib/rosliny.ts): a stem,
  * leaves along it and the flower on top, as a pressed specimen. Not yet
- * earned, it is the faint pencil outline the plate starts as.
+ * earned, it is the faint pencil outline the plate starts as. `barwy` replaces
+ * the theme's inks where CSS variables do not reach (the share card).
  */
-export function Roslina({ id, kwitnie, klasa = 'roslina' }: { id: string; kwitnie: boolean; klasa?: string }) {
+export function Roslina({
+  id,
+  kwitnie,
+  klasa = 'roslina',
+  barwy = { tusz: 'var(--in-tusz)', olowek: 'var(--in-olowek)', ziel: 'var(--in-ziel)' },
+}: {
+  id: string;
+  kwitnie: boolean;
+  klasa?: string;
+  barwy?: { tusz: string; olowek: string; ziel: string };
+}) {
   const r = ROSLINY[id];
   if (!r) throw new Error(`Nieznana roślina zielnika: ${id}`);
-  const tusz = kwitnie ? 'var(--in-tusz)' : 'var(--in-olowek)';
-  const ziel = kwitnie ? 'var(--in-ziel)' : 'none';
+  const tusz = kwitnie ? barwy.tusz : barwy.olowek;
+  const ziel = kwitnie ? barwy.ziel : 'none';
   const W = 120;
   const H = 200;
   const lodyga = `M60 192 C 58 150, 63 110, 60 ${r.kwiat ? 52 : 26}`;

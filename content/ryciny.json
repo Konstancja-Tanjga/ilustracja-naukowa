@@ -669,6 +669,62 @@
       "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Haeckel_Tetracoralla.jpg/960px-Haeckel_Tetracoralla.jpg",
       "szer": 960,
       "wys": 1359
+    },
+    {
+      "id": "audubon-krogulec-cooperi",
+      "mistrz": "audubon",
+      "podpis": "Krogulec Coopera (Stanley Hawk)",
+      "alt": "Dwa jastrzębie: jeden z rozłożonymi skrzydłami i prążkowanym ogonem, drugi na pniu, nad nimi niebieski ptak",
+      "autor": "John James Audubon",
+      "dzielo": "The Birds of America",
+      "rok": "1827–1838",
+      "licencja": "Public domain",
+      "strona": "https://commons.wikimedia.org/wiki/File:Stanley_Hawk_(Audubon).jpg",
+      "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Stanley_Hawk_%28Audubon%29.jpg/960px-Stanley_Hawk_%28Audubon%29.jpg",
+      "szer": 960,
+      "wys": 1428
+    },
+    {
+      "id": "audubon-sokol-wedrowny",
+      "mistrz": "audubon",
+      "podpis": "Sokół wędrowny (Great-footed Hawk)",
+      "alt": "Dwa sokoły wędrowne nad upolowanymi kaczkami, z uniesionymi skrzydłami i ciemnym wąsem pod okiem",
+      "autor": "John James Audubon",
+      "dzielo": "The Birds of America",
+      "rok": "1827–1838",
+      "licencja": "Public domain",
+      "strona": "https://commons.wikimedia.org/wiki/File:Great-footed_Hawk_(Audubon).jpg",
+      "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Great-footed_Hawk_%28Audubon%29.jpg/960px-Great-footed_Hawk_%28Audubon%29.jpg",
+      "szer": 960,
+      "wys": 630
+    },
+    {
+      "id": "audubon-myszolow-rdzawoskrzydly",
+      "mistrz": "audubon",
+      "podpis": "Myszołów rdzawoskrzydły (Red-shouldered Hawk)",
+      "alt": "Dwa myszołowy na gałęziach, jeden z rozchylonymi skrzydłami, prążkowane ogony i rdzawe barki",
+      "autor": "John James Audubon",
+      "dzielo": "The Birds of America",
+      "rok": "1827–1838",
+      "licencja": "Public domain",
+      "strona": "https://commons.wikimedia.org/wiki/File:Red-shouldered_Hawk_(Audubon).jpg",
+      "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Red-shouldered_Hawk_%28Audubon%29.jpg/960px-Red-shouldered_Hawk_%28Audubon%29.jpg",
+      "szer": 960,
+      "wys": 1407
+    },
+    {
+      "id": "audubon-myszolow-rdzawosterny",
+      "mistrz": "audubon",
+      "podpis": "Myszołów rdzawosterny (Red-tailed Hawk)",
+      "alt": "Dwa myszołowy rdzawosterne splecione szponami w locie, z zającem w szponach, rdzawe ogony rozłożone w wachlarz",
+      "autor": "John James Audubon",
+      "dzielo": "The Birds of America",
+      "rok": "1827–1838",
+      "licencja": "Public domain",
+      "strona": "https://commons.wikimedia.org/wiki/File:Red-tailed_Hawk_(Audubon).jpg",
+      "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Red-tailed_Hawk_%28Audubon%29.jpg/960px-Red-tailed_Hawk_%28Audubon%29.jpg",
+      "szer": 960,
+      "wys": 1450
     }
   ]
 }

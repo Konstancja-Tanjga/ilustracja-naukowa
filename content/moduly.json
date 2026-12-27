@@ -164,7 +164,14 @@
       "krotko": "Budowa, pióra, oko i dziób, archetyp gatunku.",
       "praca": "Ptak drapieżny z World of Raptors.",
       "roslina": "wrzos", "odznaka": "Pióro", "patron": "audubon",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-budowa-z-owali", "tytul": "Budowa z owali" },
+        { "slug": "02-skrzydlo-i-piora", "tytul": "Skrzydło i pióra" },
+        { "slug": "03-glowa-dziob-szpony", "tytul": "Głowa, dziób i szpony" },
+        { "slug": "04-upierzenie", "tytul": "Upierzenie" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: ptak drapieżny" }
+      ]
     },
     {
       "id": "B5", "sciezka": "B", "slug": "owady", "tytul": "Owady",

@@ -19,6 +19,8 @@ import { CzesciKwiatu, DiagramyKwiatowe, ObrotKwiatu } from './InteraktywneMorfo
 import { schematyMorfologia } from './SchematyMorfologia';
 import { Archetyp, NaArkusz } from './InteraktywneGatunek';
 import { schematyGatunek } from './SchematyGatunek';
+import { Przezroczystosc, Rozwidlenia, SymetriaPromienista } from './InteraktywneMorze';
+import { schematyMorze } from './SchematyMorze';
 import { Strzalka, Tekst } from './rysunek';
 
 /**
@@ -484,6 +486,10 @@ export const schematy: Record<string, { rysunek: () => ReactNode; podpis: string
   ...schematyPlansza,
   ...schematyMorfologia,
   ...schematyGatunek,
+  ...schematyMorze,
+  rozwidlenia: { rysunek: Rozwidlenia, podpis: 'Dodawaj rozwidlenia: morszczyn rośnie, dzieląc każdy koniec na dwa.' },
+  'symetria-promienista': { rysunek: SymetriaPromienista, podpis: 'Wybierz liczbę promieni. Rysujesz jeden wycinek, resztę daje obrót.' },
+  przezroczystosc: { rysunek: Przezroczystosc, podpis: 'Im bardziej przezroczysty dzwon, tym więcej rysujesz tego, co za nim.' },
   archetyp: { rysunek: Archetyp, podpis: 'Dodawaj okazy: archetyp przestaje skakać i ustala się.' },
   'na-arkusz': { rysunek: NaArkusz, podpis: 'Wysoka roślina na polu 45 cm: zmniejsz ją albo złam łodygę.' },
   'czesci-kwiatu': { rysunek: CzesciKwiatu, podpis: 'Wybierz część kwiatu: reszta przekroju zbladnie.' },

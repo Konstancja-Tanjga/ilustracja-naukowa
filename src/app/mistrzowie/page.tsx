@@ -14,7 +14,7 @@ export default function MistrzowiePage() {
     <div className="page mistrzowie">
       <NaglowekStrony
         tytul="Mistrzowie"
-        lead="Każdy moduł otwiera ktoś, kto robił to przed nami. Ich plansze są w domenie publicznej: kliknij, żeby obejrzeć je powiększone, zanim zaczniesz ćwiczyć. Pod każdą jest autor, dzieło i źródło skanu."
+        lead="Każdy moduł otwiera ktoś, kto robił to przed nami. Kliknij planszę, żeby obejrzeć ją powiększoną, zanim zaczniesz ćwiczyć."
       />
       <ul className="mistrzowie__lista">
         {mistrzowie.map((m) => {

@@ -109,17 +109,17 @@ export function SkrzydloRozklad() {
         className="sch--papier"
       >
         <Skrzydlo
-          x={40}
-          y={60}
-          dl={380}
+          x={30}
+          y={50}
+          dl={440}
           otwarcie={otwarcie / 100}
           wyroznij={grupa === "wszystkie" ? undefined : grupa}
         />
-        <Tekst x={530} y={70} klasa="sch__tekst--duzy">
+        <Tekst x={565} y={70} klasa="sch__tekst--duzy">
           {otwarcie < 20 ? "złożone" : otwarcie > 80 ? "rozłożone" : "w ruchu"}
         </Tekst>
         {OPIS_GRUPY[grupa].split(", ").map((c, i) => (
-          <Tekst key={c} x={530} y={98 + i * 20}>
+          <Tekst key={c} x={565} y={98 + i * 20}>
             {c}
           </Tekst>
         ))}

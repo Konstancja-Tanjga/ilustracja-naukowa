@@ -59,7 +59,8 @@ export function stanModulow(moduly: ModulGry[], postep: Record<string, string>, 
   });
 }
 
-export function wyroznienia(postep: Record<string, string>, prace: PracaGry[], dzis: string): Wyroznienie[] {
+/** `asystent`: whether the assistant is on; while it is off, its achievement shows only if already earned. */
+export function wyroznienia(postep: Record<string, string>, prace: PracaGry[], dzis: string, asystent = true): Wyroznienie[] {
   const lekcje = Object.keys(postep).length;
   const s = seria(prace.map((p) => p.data), dzis);
   return [
@@ -69,5 +70,5 @@ export function wyroznienia(postep: Record<string, string>, prace: PracaGry[], d
     { id: 'pierwsza-korekta', nazwa: 'Pierwsza korekta', opis: 'Poproś asystenta o ocenę pracy.', zdobyte: prace.some((p) => p.ocena) },
     { id: 'seria-4', nazwa: 'Cztery tygodnie', opis: 'Dodawaj pracę co tydzień przez cztery tygodnie z rzędu.', zdobyte: s >= 4 },
     { id: 'seria-12', nazwa: 'Kwartał przy desce', opis: 'Dodawaj pracę co tydzień przez dwanaście tygodni z rzędu.', zdobyte: s >= 12 },
-  ];
+  ].filter((w) => asystent || w.id !== 'pierwsza-korekta' || w.zdobyte);
 }

@@ -23,7 +23,7 @@ Jeden chrząszcz z góry, w powiększeniu, wycieniowany samymi kropkami tuszu.
 
 ## Dodaj do Moich prac
 
-Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=owady) z modułem B5 i poproś asystenta o ocenę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie koniczyna łąkowa i dostaniesz odznakę „Pod lupą”.
+Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=owady) z modułem B5 i sprawdź pracę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie koniczyna łąkowa i dostaniesz odznakę „Pod lupą”.
 
 ## Lista kontrolna
 

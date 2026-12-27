@@ -2,14 +2,14 @@ import Link from 'next/link';
 import { NAZWA } from '@/lib/marka';
 
 /** The footer: where things are, and the colophon. */
-export function Stopka() {
+export function Stopka({ asystent }: { asystent: boolean }) {
   return (
     <footer className="stopka">
       <div className="stopka__wnetrze">
         <div className="stopka__marka">
           <p className="stopka__nazwa">{NAZWA}</p>
           <p className="stopka__opis">
-            Prywatny kurs ilustracji naukowej: rysunek i malarstwo roślin, ptaków, owadów i życia morza, od pierwszego
+            Kurs ilustracji naukowej: rysunek i malarstwo roślin, ptaków, owadów i życia morza, od pierwszego
             szkicu do planszy gotowej do druku.
           </p>
           <p className="stopka__autorzy">
@@ -23,7 +23,7 @@ export function Stopka() {
             <li><Link href="/plan">Plan kursu</Link></li>
             <li><Link href="/mistrzowie">Mistrzowie</Link></li>
             <li><Link href="/moje-prace">Moje prace</Link></li>
-            <li><Link href="/asystent">Asystent</Link></li>
+            {asystent && <li><Link href="/asystent">Asystent</Link></li>}
             <li><Link href="/zielnik">Zielnik</Link></li>
             <li><Link href="/o-projekcie">O projekcie</Link></li>
           </ul>

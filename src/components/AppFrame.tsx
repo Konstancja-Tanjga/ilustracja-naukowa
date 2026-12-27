@@ -26,8 +26,9 @@ export function useKonspekt() {
  * The frame around every page: the global navigation, the module bar on
  * module and lesson pages, the content and the footer. The landmarks Big Hat's
  * AppShell would provide are here by hand: header, nav, main and footer.
+ * `asystent`: whether the assistant is on; while it is off, no link leads to it.
  */
-export function AppFrame({ moduly, children }: { moduly: ModulNawigacji[]; children: ReactNode }) {
+export function AppFrame({ moduly, asystent, children }: { moduly: ModulNawigacji[]; asystent: boolean; children: ReactNode }) {
   const pathname = usePathname();
   const { zapamietaj } = useOstatniaLekcja();
   const biezacy = moduly.find((m) => pathname === `/moduly/${m.slug}` || pathname.startsWith(`/moduly/${m.slug}/`));
@@ -40,12 +41,12 @@ export function AppFrame({ moduly, children }: { moduly: ModulNawigacji[]; child
   return (
     <Konspekt value={moduly}>
       <SkipLink>Przejdź do treści</SkipLink>
-      <Nawigacja moduly={moduly} />
+      <Nawigacja moduly={moduly} asystent={asystent} />
       {biezacy && <PasekModulu modul={biezacy} lekcja={lekcja} />}
       <main id="main-content" tabIndex={-1} className="tresc">
         {children}
       </main>
-      <Stopka />
+      <Stopka asystent={asystent} />
       <Synchronizator />
     </Konspekt>
   );

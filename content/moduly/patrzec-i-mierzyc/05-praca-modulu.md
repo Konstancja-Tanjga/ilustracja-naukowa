@@ -15,13 +15,13 @@ Wyjmij liść narysowany w lekcji 1, przed wszystkimi ćwiczeniami. Połóż go 
 
 <margines>
 
-> **Zdjęcie pracy:** w dziennym świetle, z góry, bez cienia telefonu, cała kartka w kadrze. Asystent ocenia tylko to, co widać na zdjęciu.
+> **Zdjęcie pracy:** w dziennym świetle, z góry, bez cienia telefonu, cała kartka w kadrze. Oceniasz tylko to, co widać na zdjęciu.
 
 </margines>
 
 ## Dodaj do Moich prac
 
-Zrób zdjęcie obu prac. Dodaj je w [Moich pracach](/moje-prace?modul=patrzec-i-mierzyc) z modułem A1. Potem poproś asystenta o ocenę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie babka lancetowata i dostaniesz odznakę „Oko i miara”.
+Zrób zdjęcie obu prac. Dodaj je w [Moich pracach](/moje-prace?modul=patrzec-i-mierzyc) z modułem A1. Potem sprawdź prace według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie babka lancetowata i dostaniesz odznakę „Oko i miara”.
 
 ## Lista kontrolna
 

@@ -22,7 +22,7 @@ Zmruż oczy i porównaj rysunek ze skalą. Na rysunku muszą być ton 1 (blik) i
 
 ## Dodaj do Moich prac
 
-Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=grafit-i-walor) z modułem A2 i poproś asystenta o ocenę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku wyrośnie sosna zwyczajna i dostaniesz odznakę „Dziewięć tonów”.
+Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=grafit-i-walor) z modułem A2 i sprawdź pracę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku wyrośnie sosna zwyczajna i dostaniesz odznakę „Dziewięć tonów”.
 
 ## Lista kontrolna
 

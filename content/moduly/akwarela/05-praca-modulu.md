@@ -23,7 +23,7 @@ Jeden liść, trzy przezroczyste warstwy. Tak powstaje każda plansza botaniczna
 
 ## Dodaj do Moich prac
 
-Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=akwarela) z modułem A5 i poproś asystenta o ocenę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie mak polny i dostaniesz odznakę „Laserunek”.
+Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=akwarela) z modułem A5 i sprawdź pracę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie mak polny i dostaniesz odznakę „Laserunek”.
 
 ## Lista kontrolna
 

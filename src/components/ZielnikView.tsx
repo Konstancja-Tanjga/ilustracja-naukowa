@@ -9,7 +9,7 @@ import { nazwaRosliny } from '@/lib/rosliny';
 import { Badge, Progress, StateBlock } from './ds';
 import { Roslina } from './Roslina';
 
-export function ZielnikView({ moduly }: { moduly: (ModulGry & { gotowy: boolean })[] }) {
+export function ZielnikView({ moduly, asystent }: { moduly: (ModulGry & { gotowy: boolean })[]; asystent: boolean }) {
   const { postep } = usePostep();
   const prace = usePrace();
   if (!postep || !prace) return <StateBlock state="loading" title="Wczytywanie zielnika" />;
@@ -66,7 +66,7 @@ export function ZielnikView({ moduly }: { moduly: (ModulGry & { gotowy: boolean 
 
       <h2 className="sekcja__tytul">Wyróżnienia</h2>
       <ul className="wyroznienia">
-        {wyroznienia(postep, prace, dzis).map((w) => (
+        {wyroznienia(postep, prace, dzis, asystent).map((w) => (
           <li key={w.id} data-zdobyte={w.zdobyte ? '' : undefined}>
             <span className="wyroznienia__znak" aria-hidden="true">{w.zdobyte ? '★' : '☆'}</span>
             <span className="wyroznienia__nazwa">{w.nazwa}</span>

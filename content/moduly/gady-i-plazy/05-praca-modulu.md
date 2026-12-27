@@ -24,7 +24,7 @@ Jedna plansza kredkami: żaba albo jaszczurka z góry jako okaz główny, z powi
 
 ## Dodaj do Moich prac
 
-Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=gady-i-plazy) z modułem B7 i poproś asystenta o ocenę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie kosaciec żółty i dostaniesz odznakę „Łuska”.
+Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=gady-i-plazy) z modułem B7 i sprawdź pracę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie kosaciec żółty i dostaniesz odznakę „Łuska”.
 
 ## Lista kontrolna
 

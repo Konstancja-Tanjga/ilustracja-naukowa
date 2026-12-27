@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { NaglowekStrony } from '@/components/NaglowekStrony';
 import { ZielnikView } from '@/components/ZielnikView';
-import { gotoweModuly, moduly } from '@/lib/content';
+import { asystentWlaczony, gotoweModuly, moduly } from '@/lib/content';
 
 export const metadata: Metadata = { title: 'Zielnik', description: 'Rośliny, odznaki i seria tygodni: mój postęp w kursie.' };
 
@@ -13,6 +13,7 @@ export default function ZielnikPage() {
         lead="Każdy zaliczony moduł dodaje roślinę. Odznaka techniki wymaga jeszcze pracy z tego modułu w Moich pracach."
       />
       <ZielnikView
+        asystent={asystentWlaczony}
         moduly={moduly.map((m) => ({
           slug: m.slug,
           id: m.id,

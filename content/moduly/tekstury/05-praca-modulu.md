@@ -25,7 +25,7 @@ Jeden okaz, sześć zbliżeń. Arkusz jak w notesie przyrodnika: każde koło po
 
 ## Dodaj do Moich prac
 
-Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=tekstury) z modułem A7 i poproś asystenta o ocenę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie dziewanna i dostaniesz odznakę „Faktura”.
+Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=tekstury) z modułem A7 i sprawdź pracę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie dziewanna i dostaniesz odznakę „Faktura”.
 
 ## Lista kontrolna
 

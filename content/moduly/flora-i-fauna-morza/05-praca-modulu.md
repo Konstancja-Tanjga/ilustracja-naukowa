@@ -23,7 +23,7 @@ Jeden glon, przeniesiony z wody albo narysowany z okazu, namalowany w trzech war
 
 ## Dodaj do Moich prac
 
-Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=flora-i-fauna-morza) z modułem B3 i poproś asystenta o ocenę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie morszczyn i dostaniesz odznakę „Pod wodą”.
+Dodaj zdjęcie w [Moich pracach](/moje-prace?modul=flora-i-fauna-morza) z modułem B3 i sprawdź pracę według listy poniżej. Gdy praca jest w galerii, a wszystkie lekcje są ukończone, w zielniku zakwitnie morszczyn i dostaniesz odznakę „Pod wodą”.
 
 ## Lista kontrolna
 

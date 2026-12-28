@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Roslina } from '@/components/Roslina';
+import { StanModulu } from '@/components/StanModulu';
 import { moduly, sciezki } from '@/lib/content';
 
 export const metadata: Metadata = { title: 'Plan kursu', description: 'Dwie ścieżki, szesnaście modułów i projekt końcowy.' };
@@ -32,7 +33,7 @@ export default function PlanPage() {
                     <span className="karta-modulu__tytul">{m.tytul}</span>
                     <span className="karta-modulu__krotko">{m.krotko}</span>
                     <span className="karta-modulu__praca">Praca: {m.praca}</span>
-                    {!m.gotowy && <span className="karta-modulu__stan">W przygotowaniu</span>}
+                    {m.gotowy && m.lekcje ? <StanModulu slug={m.slug} lekcje={m.lekcje.map((l) => l.slug)} /> : <span className="karta-modulu__stan">W przygotowaniu</span>}
                   </>
                 );
                 return (

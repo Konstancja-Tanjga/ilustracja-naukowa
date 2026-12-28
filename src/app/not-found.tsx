@@ -5,7 +5,7 @@ export default function NotFound() {
     <div className="page">
       <h1 className="naglowek-kursu__tytul">Nie ma takiej strony</h1>
       <p>Może ten moduł jest jeszcze w przygotowaniu.</p>
-      <ButtonLink href="/plan">Plan kursu</ButtonLink>
+      <ButtonLink variant="secondary" href="/plan">Plan kursu</ButtonLink>
     </div>
   );
 }

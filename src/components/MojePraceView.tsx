@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useKonto } from '@/lib/konto';
 import { usePrace, usunPrace, usunTylkoStad, zapiszNaTymKoncie, type Praca } from '@/lib/prace';
 import { useStanSynchronizacji } from '@/lib/synchronizacja';
@@ -47,10 +47,9 @@ function GdzieSaPrace({ prace }: { prace: Praca[] }) {
   );
 }
 
-function KartaPracy({ p, moduly, asystent }: { p: Praca; moduly: Opcja[]; asystent: boolean }) {
+function KartaPracy({ p, moduly, asystent, onEdytuj }: { p: Praca; moduly: Opcja[]; asystent: boolean; onEdytuj: () => void }) {
   const nazwaModulu = moduly.find((m) => m.value === p.modul)?.label ?? '';
   const tytul = p.tytul || 'Bez tytułu';
-  const [edytuje, setEdytuje] = useState(false);
   const [pytaOUsuniecie, setPytaOUsuniecie] = useState(false);
   const konto = useKonto();
   const zInnegoKonta = konto.stan === 'zalogowana' && !!p.konto && p.konto !== konto.uzytkownik.id;
@@ -66,7 +65,7 @@ function KartaPracy({ p, moduly, asystent }: { p: Praca; moduly: Opcja[]; asyste
         <div className="praca__gora">
           <p className="praca__tytul">{tytul}</p>
           <div className="praca__ikony">
-            <PrzyciskIkona ikona="edytuj" nazwa={`Edytuj: ${tytul}`} onClick={() => setEdytuje(true)} />
+            <PrzyciskIkona ikona="edytuj" nazwa={`Edytuj: ${tytul}`} onClick={onEdytuj} />
             <PrzyciskIkona ikona="usun" nazwa={`Usuń: ${tytul}`} onClick={() => setPytaOUsuniecie(true)} />
           </div>
         </div>
@@ -114,7 +113,6 @@ function KartaPracy({ p, moduly, asystent }: { p: Praca; moduly: Opcja[]; asyste
             )}
           </div>
         )}
-        {edytuje && <FormularzPracy moduly={moduly} praca={p} onClose={() => setEdytuje(false)} />}
         <Dialog
           open={pytaOUsuniecie}
           onClose={() => setPytaOUsuniecie(false)}
@@ -159,7 +157,23 @@ export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent:
   const prace = usePrace();
   const parametry = useSearchParams();
   // A link from a lesson or the herbarium names the module: it comes to add a work.
-  const [dodaje, setDodaje] = useState(parametry.has('modul'));
+  // The edited work is held here, not in its card: the form outlives a card that another tab or a sync removes, and can say so.
+  const [okno, setOkno] = useState<{ praca?: Praca } | null>(parametry.has('modul') ? {} : null);
+  const otwarloOkno = useRef<Element | null>(null);
+
+  const otworz = (praca?: Praca) => {
+    otwarloOkno.current = document.activeElement;
+    setOkno({ praca });
+  };
+  // The form is unmounted, so the browser does not give the focus back by itself.
+  const zamknij = () => {
+    setOkno(null);
+    requestAnimationFrame(() => {
+      const skad = otwarloOkno.current;
+      const cel = skad?.isConnected && skad !== document.body ? skad : document.getElementById('dodaj-prace');
+      if (cel instanceof HTMLElement) cel.focus({ preventScroll: true });
+    });
+  };
 
   return (
     <>
@@ -177,13 +191,13 @@ export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent:
               state="empty"
               title="Tu zawiśnie Twoja pierwsza praca"
               description="Na początek dobry będzie arkusz liści z modułu A1."
-              action={<Button onClick={() => setDodaje(true)}>Dodaj nową pracę</Button>}
+              action={<Button variant="secondary" onClick={() => otworz()}>Dodaj nową pracę</Button>}
             />
           </div>
         ) : (
           <ul className="galeria-prac">
             <li className="dodaj-prace">
-              <button type="button" onClick={() => setDodaje(true)}>
+              <button type="button" id="dodaj-prace" onClick={() => otworz()}>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d={IKONY.dodaj} />
                 </svg>
@@ -191,13 +205,13 @@ export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent:
               </button>
             </li>
             {prace.map((p) => (
-              <KartaPracy key={p.id} p={p} moduly={moduly} asystent={asystent} />
+              <KartaPracy key={p.id} p={p} moduly={moduly} asystent={asystent} onEdytuj={() => otworz(p)} />
             ))}
           </ul>
         )}
       </section>
 
-      {dodaje && <FormularzPracy moduly={moduly} modulNaStart={parametry.get('modul') ?? ''} onClose={() => setDodaje(false)} />}
+      {okno && <FormularzPracy moduly={moduly} praca={okno.praca} modulNaStart={parametry.get('modul') ?? ''} onClose={zamknij} />}
 
       {prace !== null && (
         <KopiaPrac ile={prace.length}>

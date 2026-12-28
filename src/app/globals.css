@@ -910,6 +910,10 @@ li {
 .naglowek-kursu {
   margin-bottom: var(--in-space-block);
 }
+/* One or two sentences, as wide as the page, like the leads of the other pages. */
+.naglowek-kursu__lead {
+  max-width: none;
+}
 .sciezka__tytul {
   margin: var(--in-space-block) 0 var(--bh-gap-snug);
   font-family: var(--in-font-display);

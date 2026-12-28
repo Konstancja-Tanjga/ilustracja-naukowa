@@ -9,6 +9,9 @@ import type { ModulNawigacji } from './AppFrame';
 import { Znak } from './Znak';
 import { NAZWA } from '@/lib/marka';
 
+/** Pages with a primary button of their own: a view has only one, so there the bar's is secondary. */
+const maGlownyPrzycisk = (sciezka: string) => sciezka === '/' || sciezka.startsWith('/moduly/') || sciezka.startsWith('/asystent');
+
 /** The global navigation: the course's mark, its sections and "Kontynuuj". On a phone the sections fold into a menu. */
 export function Nawigacja({ moduly, asystent }: { moduly: ModulNawigacji[]; asystent: boolean }) {
   const pathname = usePathname();
@@ -44,8 +47,7 @@ export function Nawigacja({ moduly, asystent }: { moduly: ModulNawigacji[]; asys
           </ul>
         </nav>
         {dokad && (
-          // secondary: the one primary button of a view belongs to its page
-          <Link href={dokad.href} className="bh-button bh-button--secondary bh-button--sm bh-focusable nav__dalej" title={dokad.opis}>
+          <Link href={dokad.href} className={`bh-button bh-button--${maGlownyPrzycisk(pathname) ? 'secondary' : 'primary'} bh-button--sm bh-focusable nav__dalej`} title={dokad.opis}>
             {dokad.etykieta}
           </Link>
         )}

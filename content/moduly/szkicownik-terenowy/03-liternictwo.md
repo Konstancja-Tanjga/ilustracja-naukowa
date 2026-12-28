@@ -25,6 +25,11 @@ Każdy rodzaj ma jedno zadanie i jedno miejsce na planszy. Nie mieszaj ich.
 
 Linie rysujesz ołówkiem 2H i lekko, a po napisaniu wycierasz. Wysokość x, czyli wysokość małej litery x, ustal raz dla całego szkicownika.
 
+Duży napis też jest częścią rysunku. Zostaw na niego miejsce już w szkicu ołówkiem.
+
+<karuzela data-tytul="Tytuły ze szkicownika autorki" data-id="crassula oliwka">
+</karuzela>
+
 <karuzela data-tytul="Napisy na dawnych planszach" data-id="tonge-gekon fitch-victoria besler-narcyzy blackwell-tojesc sowerby-krokus kohler-sosna audubon-protonotaria haeckel-lacertilia">
 </karuzela>
 

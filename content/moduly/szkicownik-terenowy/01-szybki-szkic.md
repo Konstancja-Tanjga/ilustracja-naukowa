@@ -17,6 +17,11 @@ Jeśli zwierzę się ruszy, nie poprawiaj. Zacznij obok nowy szkic: strona pełn
 <mistrz data-id="holden">
 </mistrz>
 
+W podróży wystarczy pióro: kontur, trochę kreskowania, nazwa miejsca i data.
+
+<karuzela data-tytul="Dwa dni ze szkicownika autorki" data-id="cuenca-kordoba">
+</karuzela>
+
 Conrad Martens rysował tak podczas rejsu okrętu Beagle, tego samego, którym płynął Karol Darwin. Bananowiec to kilka pewnych linii, a las to już dłuższe studium.
 
 <karuzela data-tytul="Strony ze szkicownika z wyprawy Beagle" data-id="martens-banan martens-racznik martens-las">

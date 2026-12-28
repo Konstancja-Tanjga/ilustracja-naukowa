@@ -1330,6 +1330,75 @@
       "miniatura": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Martens%2C_Volcano_of_Osorno%2C_from_Chilo%C3%A9_%28image_35%2C_page_23r%29.jpg/960px-Martens%2C_Volcano_of_Osorno%2C_from_Chilo%C3%A9_%28image_35%2C_page_23r%29.jpg",
       "szer": 1500,
       "wys": 836
+    },
+    {
+      "id": "plaza-luty",
+      "podpis": "Co znalazłam na plaży: pióro, trzcina, rozdymka, sepia",
+      "alt": "Rozkładówka szkicownika: akwarele znalezisk z plaży, między innymi głowa ryby, muszle, pióro, trzcina, rozdymka i sepia, przy nich krótkie opisy ze strzałkami",
+      "autor": "Konstancja Tanjga-Nawrot",
+      "dzielo": "Szkicownik autorki",
+      "rok": "luty 2026",
+      "licencja": "© Konstancja Tanjga-Nawrot",
+      "miniatura": "/szkicowniki/960px-plaza-luty.jpg",
+      "szer": 2290,
+      "wys": 1615
+    },
+    {
+      "id": "plaza-8-lutego",
+      "podpis": "Znalezione w niedzielę: ryby, muszle, flara i sieweczka obrożna",
+      "alt": "Rozkładówka szkicownika: akwarele różowej ryby, muszli, wodorostów, obrośniętej flary, łańcucha, kamieni, sieweczki obrożnej i długiej fioletowej ryby, z opisami i datą",
+      "autor": "Konstancja Tanjga-Nawrot",
+      "dzielo": "Szkicownik autorki",
+      "rok": "8 lutego 2026",
+      "licencja": "© Konstancja Tanjga-Nawrot",
+      "miniatura": "/szkicowniki/960px-plaza-8-lutego.jpg",
+      "szer": 2290,
+      "wys": 1645
+    },
+    {
+      "id": "karob",
+      "podpis": "Karob: liść, kwiaty, nasiona, strąki i próbki kolorów",
+      "alt": "Strona szkicownika: akwarele liścia szarańczynu, powiększenia nerwów, pszczoły, kwiatostanu, nasion i strąków, na dole próbki kolorów i odręczne notatki",
+      "autor": "Konstancja Tanjga-Nawrot",
+      "dzielo": "Szkicownik autorki",
+      "licencja": "© Konstancja Tanjga-Nawrot",
+      "miniatura": "/szkicowniki/960px-karob.jpg",
+      "szer": 2300,
+      "wys": 1619
+    },
+    {
+      "id": "crassula",
+      "podpis": "Crassula: cała roślina, pęd, liść i jego powiększenie",
+      "alt": "Strona szkicownika: akwarele rozety liści, pojedynczego liścia z powiększoną powierzchnią, gałązki, pnia i małego drzewka, na dole duży ręczny napis Crassula",
+      "autor": "Konstancja Tanjga-Nawrot",
+      "dzielo": "Szkicownik autorki",
+      "licencja": "© Konstancja Tanjga-Nawrot",
+      "miniatura": "/szkicowniki/960px-crassula.jpg",
+      "szer": 2300,
+      "wys": 1603
+    },
+    {
+      "id": "oliwka",
+      "podpis": "Oliwka: gałązka, owoce i drzewo wokół napisu",
+      "alt": "Strona szkicownika: akwarele gałązki z oliwkami, butelki, amfory i starego drzewa, na środku niebieski ręczny napis Olive, na stronie leży ołówek",
+      "autor": "Konstancja Tanjga-Nawrot",
+      "dzielo": "Szkicownik autorki",
+      "licencja": "© Konstancja Tanjga-Nawrot",
+      "miniatura": "/szkicowniki/960px-oliwka.jpg",
+      "szer": 2211,
+      "wys": 1632
+    },
+    {
+      "id": "cuenca-kordoba",
+      "podpis": "Dwa dni w podróży: Albarracín, Cuenca, Kordoba, Almodóvar del Río",
+      "alt": "Rozkładówka szkicownika podróżnego: szybkie rysunki piórkiem domów, katedry, mostu i zamku, podpisane nazwami miejsc, na górze daty 16 i 17 listopada",
+      "autor": "Konstancja Tanjga-Nawrot",
+      "dzielo": "Szkicownik autorki",
+      "rok": "16–17 listopada",
+      "licencja": "© Konstancja Tanjga-Nawrot",
+      "miniatura": "/szkicowniki/960px-cuenca-kordoba.jpg",
+      "szer": 2315,
+      "wys": 1625
     }
   ]
 }

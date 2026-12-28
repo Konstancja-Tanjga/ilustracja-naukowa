@@ -177,7 +177,7 @@ export function MojePraceView({ moduly, asystent }: { moduly: Opcja[]; asystent:
               state="empty"
               title="Tu zawiśnie Twoja pierwsza praca"
               description="Na początek dobry będzie arkusz liści z modułu A1."
-              action={<Button onClick={() => setDodaje(true)}>Dodaj nową pracę</Button>}
+              action={<Button variant="secondary" onClick={() => setDodaje(true)}>Dodaj nową pracę</Button>}
             />
           </div>
         ) : (

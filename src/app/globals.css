@@ -936,7 +936,7 @@ li {
   position: relative;
   display: grid;
   grid-template-columns: 4.5rem minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto auto 1fr auto auto;
   column-gap: var(--bh-gap-normal);
   row-gap: var(--bh-gap-tight);
   height: 100%;
@@ -986,6 +986,40 @@ li {
   color: var(--bh-text-muted);
   font-size: var(--bh-text-size-dense);
   font-weight: var(--bh-text-weight-emphasis);
+}
+/* Finished lessons on a module's card; a finished module's card is green. */
+.stan-modulu {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bh-gap-tight) var(--bh-gap-snug);
+  margin-top: var(--bh-gap-snug);
+  color: var(--bh-text-secondary);
+  font-size: var(--bh-text-size-caption);
+  font-weight: var(--bh-text-weight-emphasis);
+}
+.stan-modulu__kropki {
+  display: flex;
+  gap: var(--bh-gap-tight);
+}
+.stan-modulu__kropki > span {
+  box-sizing: border-box;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1px solid var(--bh-border-strong);
+  border-radius: var(--bh-radius-pill);
+}
+.stan-modulu__kropki > [data-gotowa] {
+  border-color: var(--in-akcent);
+  background: var(--in-akcent);
+}
+.stan-modulu[data-zaliczony] {
+  color: var(--in-akcent);
+}
+.karta-modulu > a:has([data-zaliczony]) {
+  border-color: var(--in-akcent);
+  background: color-mix(in srgb, var(--in-akcent) 9%, var(--bh-surface-raised));
 }
 
 /* ---------- Module ---------- */

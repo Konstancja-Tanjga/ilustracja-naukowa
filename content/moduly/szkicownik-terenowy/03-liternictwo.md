@@ -25,7 +25,7 @@ Każdy rodzaj ma jedno zadanie i jedno miejsce na planszy. Nie mieszaj ich.
 
 Linie rysujesz ołówkiem 2H i lekko, a po napisaniu wycierasz. Wysokość x, czyli wysokość małej litery x, ustal raz dla całego szkicownika.
 
-<karuzela data-tytul="Napisy na dawnych planszach" data-id="fitch-victoria besler-narcyzy blackwell-tojesc sowerby-krokus kohler-sosna audubon-protonotaria haeckel-lacertilia">
+<karuzela data-tytul="Napisy na dawnych planszach" data-id="tonge-gekon fitch-victoria besler-narcyzy blackwell-tojesc sowerby-krokus kohler-sosna audubon-protonotaria haeckel-lacertilia">
 </karuzela>
 
 <zadanie data-czas="30 min">

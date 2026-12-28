@@ -14,6 +14,11 @@ Strona to kilka bloków: nagłówek, główny szkic, detal, notatki i mapka. Ka�
 
 Każda strona ma tę samą siatkę: nagłówek na górze, główny szkic po lewej, kolumna detali i kolorów po prawej, notatki na dole. Dzięki temu cały szkicownik wygląda spójnie.
 
+Nie zdążysz z farbami? Zapisz kolory słowami. Przy taro z Tahiti Martens zanotował między innymi: wierzch liścia ciemnozielony, spód żółty, brzeg jasnożółty.
+
+<karuzela data-tytul="Jak zapełniano stronę" data-id="martens-taro martens-okaz martens-kolory burkhardt-zolwie">
+</karuzela>
+
 <karuzela data-tytul="Kilka widoków na jednej stronie" data-id="ehret-ixia merian-ananas kohler-nerecznica sowerby-deren bauer-banksja besler-irysy">
 </karuzela>
 

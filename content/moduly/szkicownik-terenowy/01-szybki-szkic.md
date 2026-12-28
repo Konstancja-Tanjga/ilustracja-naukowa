@@ -17,6 +17,11 @@ Jeśli zwierzę się ruszy, nie poprawiaj. Zacznij obok nowy szkic: strona pełn
 <mistrz data-id="holden">
 </mistrz>
 
+Conrad Martens rysował tak podczas rejsu okrętu Beagle, tego samego, którym płynął Karol Darwin. Bananowiec to kilka pewnych linii, a las to już dłuższe studium.
+
+<karuzela data-tytul="Strony ze szkicownika z wyprawy Beagle" data-id="martens-banan martens-racznik martens-las">
+</karuzela>
+
 <karuzela data-tytul="Rysowane z natury" data-id="durer-darn durer-zajac audubon-sokol-wedrowny audubon-krogulec-cooperi audubon-myszolow-rdzawoskrzydly merian-plansza-7">
 </karuzela>
 

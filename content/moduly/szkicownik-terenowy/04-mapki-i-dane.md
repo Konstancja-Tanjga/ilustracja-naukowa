@@ -19,6 +19,11 @@ Mapka nie musi być dokładna. Musi mieć północ, podziałkę i numery punktó
 <schemat data-id="notatka-terenowa">
 </schemat>
 
+Jacques Burkhardt rysował ryby w Brazylii i na arkuszu zapisywał miejscową nazwę, miejsce i dzień. Dlatego te rysunki są też danymi.
+
+<karuzela data-tytul="Miejsce, data i światło zapisane przy rysunku" data-id="burkhardt-akara burkhardt-sumy martens-osorno">
+</karuzela>
+
 <karuzela data-tytul="Okaz w swoim siedlisku" data-id="north-dzbanecznik north-kaktus north-mangostan merian-banan audubon-protonotaria audubon-indyk">
 </karuzela>
 

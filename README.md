@@ -96,6 +96,8 @@ Szczegóły techniczne: [CLAUDE.md](CLAUDE.md).
 
 Dawne plansze pochodzą z Wikimedia Commons, a kilka (Edith Holden) z książki zeskanowanej przez Internet Archive i są w domenie publicznej albo na licencji CC0. Pod każdą są autor, dzieło, rok i link do źródła.
 
+Strony z własnych szkicowników autorki (`public/szkicowniki/`) są objęte prawem autorskim: © Konstancja Tanjga-Nawrot.
+
 ## Rodzina kursów
 
 - [World of Raptors](https://www.worldofraptors.com) o ptakach drapieżnych i sowach ([repozytorium](https://github.com/Konstancja-Tanjga/world-of-raptors))

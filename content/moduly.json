@@ -234,7 +234,14 @@
       "krotko": "Jedna plansza naukowa z własnego okazu.",
       "praca": "Plansza: dokumentacja, szkic, archetyp, wykonanie, podpisy i skan.",
       "roslina": "storczyk", "odznaka": "Ilustratorka naukowa", "patron": "north",
-      "gotowy": false
+      "gotowy": true,
+      "lekcje": [
+        { "slug": "01-okaz-i-plan", "tytul": "Okaz i plan" },
+        { "slug": "02-kompozycja", "tytul": "Kompozycja" },
+        { "slug": "03-archetyp-i-rysunek", "tytul": "Archetyp i rysunek" },
+        { "slug": "04-wykonanie-i-podpisy", "tytul": "Wykonanie i podpisy" },
+        { "slug": "05-praca-modulu", "tytul": "Praca modułu: plansza naukowa" }
+      ]
     }
   ]
 }

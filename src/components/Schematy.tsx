@@ -32,6 +32,8 @@ import { LuskiNaWalcu, RuchJaszczurki, WilgotnaSkora } from './InteraktywneGady'
 import { schematyGady } from './SchematyGady';
 import { CzasSzkicu, LiniaturaNapisu, PodzialkaMapy, StronaSzkicownika } from './InteraktywneSzkicownik';
 import { schematySzkicownik } from './SchematySzkicownik';
+import { HarmonogramProjektu, PlanszaProjektu } from './InteraktywneProjekt';
+import { schematyProjekt } from './SchematyProjekt';
 import { schematyCwiczenia } from './SchematyCwiczenia';
 import { Strzalka, Tekst } from './rysunek';
 
@@ -505,6 +507,7 @@ export const schematy: Record<string, { rysunek: () => ReactNode; podpis: string
   ...schematyGrzyby,
   ...schematyGady,
   ...schematySzkicownik,
+  ...schematyProjekt,
   'budowa-owada': { rysunek: BudowaOwada, podpis: 'Chrząszcz, pszczoła i mrówka mają ten sam plan. Rysujesz połowę, drugą odbijasz.' },
   'ulozenie-motyla': { rysunek: UlozenieMotyla, podpis: 'Ułożony motyl: tylne brzegi przednich skrzydeł w jednej linii, pod kątem prostym do ciała.' },
   kropkowanie: { rysunek: Kropkowanie, podpis: 'Przesuń światło i zmień odstęp: ton robi gęstość kropek.' },
@@ -515,8 +518,10 @@ export const schematy: Record<string, { rysunek: () => ReactNode; podpis: string
   'luski-na-walcu': { rysunek: LuskiNaWalcu, podpis: 'Obracaj walec: łuska zwęża się, kiedy odwraca się od ciebie.' },
   'wilgotna-skora': { rysunek: WilgotnaSkora, podpis: 'Przesuń światło i wysusz skórę: mokra żaba ma ostre blaski.' },
   'czas-szkicu': { rysunek: CzasSzkicu, podpis: 'Wybierz czas: w 30 sekund zdążysz tylko z gestem, w 10 minut z kolorem.' },
-  'strona-szkicownika': { rysunek: StronaSzkicownika, podpis: 'Włączaj i wyłączaj bloki: strona układa się od nowa, od lewej do prawej.' },
+  'strona-szkicownika': { rysunek: StronaSzkicownika, podpis: 'Włączaj i wyłączaj bloki: strona wypełnia tę samą siatkę od nowa.' },
   'liniatura-napisu': { rysunek: LiniaturaNapisu, podpis: 'Zmień wysokość x i rozstaw: linie pomocnicze idą za napisem.' },
+  'harmonogram-projektu': { rysunek: HarmonogramProjektu, podpis: 'Ustaw, ile masz tygodni: plan dzieli je między etapy, najwięcej daje na wykonanie.' },
+  'plansza-projektu': { rysunek: PlanszaProjektu, podpis: 'Wybierz widoki: plansza układa się na siatce i sama numeruje figury.' },
   'podzialka-mapy': { rysunek: PodzialkaMapy, podpis: 'Zmień skalę mapy: podziałka zawsze pokazuje okrągłą odległość.' },
   'budowa-ptaka': { rysunek: BudowaPtaka, podpis: 'Cztery drapieżniki z tych samych owali. Zmieniają się tylko proporcje.' },
   'skrzydlo-rozklad': { rysunek: SkrzydloRozklad, podpis: 'Rozkładaj skrzydło i wyróżniaj po jednej grupie piór.' },
